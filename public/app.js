@@ -931,7 +931,15 @@ function initAdminMap(homeGeo) {
   mapInstance = L.map('adminMap', { zoomControl: false, attributionControl: false })
     .setView([(homeGeo && homeGeo.lat) || 50.45, (homeGeo && homeGeo.lon) || 30.52], 4);
   L.control.zoom({ position: 'bottomleft' }).addTo(mapInstance);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapInstance);
+  // OSM tile policy: requests must carry a Referer and the map must show attribution.
+  // The page itself uses "Referrer-Policy: no-referrer" (keeps ?pin= links private),
+  // so tiles override it and send only the origin.
+  L.control.attribution({ position: 'topright', prefix: false }).addTo(mapInstance);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    referrerPolicy: 'strict-origin-when-cross-origin',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  }).addTo(mapInstance);
 }
 
 function dotIcon(color, size) {
