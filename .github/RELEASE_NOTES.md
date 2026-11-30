@@ -2,10 +2,14 @@
 
 | Platform | File | How to run |
 |----------|------|------------|
-| **Windows** | `iDispenser-2.0.0-win-x64.zip` | Unpack → run **`iDispenser.exe`**. No Node.js and no installation needed. SmartScreen may say "unknown publisher": *More info → Run anyway*. |
-| Linux | `iDispenser-2.0.0-linux-x64.zip` | Unpack → `./iDispenser` |
+| **Windows** | `iDispenser-2.0.1-win-x64.zip` | Unpack → run **`iDispenser.exe`**. No Node.js and no installation needed. SmartScreen may say "unknown publisher": *More info → Run anyway*. |
+| Linux | `iDispenser-2.0.1-linux-x64.zip` | Unpack → `./iDispenser` |
 
 Running from source? `run.bat` now downloads a portable Node.js automatically if it is missing.
+
+## 🐞 2.0.1 — bug fix
+
+* **Admin map showed "Access blocked" (403) instead of the map.** OpenStreetMap requires a Referer header on tile requests; tiles now send the site origin (the rest of the page still sends no referrer, so `?pin=` links stay private). The required © OpenStreetMap attribution is shown on the map.
 
 ## ✨ What's new in 2.0
 
