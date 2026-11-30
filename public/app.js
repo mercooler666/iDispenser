@@ -1,1739 +1,1226 @@
 // ========================================================
-// iDispenser - Multi-language File Sharing & Admin Hub
+// iDispenser - client (translations live in i18n.js / i18n-extra.js)
 // ========================================================
+'use strict';
 
-const translations = {
-  en: {
-    pageTitle: "iDispenser - Fast File Sharing",
-    subtitle: "Gigabit Wi-Fi transfer & 1-click internet access",
-    roleAdmin: "🛡️ Administrator",
-    roleUser: "👤 User",
-    syncActive: "Shared folder active",
-    wifiBadge: "Local Wi-Fi",
-    speedHint: "🚀 Up to 1 Gbps",
-    copy: "Copy",
-    wifiDesc: "All devices on the local Wi-Fi network automatically receive Administrator rights.",
-    tunnelBadge: "Internet Access",
-    tunnelOff: "Off",
-    tunnelConnecting: "Connecting...",
-    tunnelActive: "Active",
-    tunnelTurnOn: "Turn On in 1-Click",
-    tunnelTurnOff: "Turn Off",
-    tunnelService: "Tunnel service:",
-    tunnelLink: "Link",
-    friendPin: "PIN for friend:",
-    copyAll: "Copy All",
-    startingTunnel: "Starting tunnel...",
-    adminTitle: "🛡️ Connection & User Monitoring",
-    adminBadge: "Administrator",
-    statOnline: "👥 Online:",
-    statLocal: "🏠 Local:",
-    statExternal: "🌐 External:",
-    legendServer: "Server (You)",
-    legendGuest: "Connected Users",
-    sessionsTitle: "Real-time active sessions:",
-    noActiveConnections: "No active connections",
-    localWifiAdmin: "Local Wi-Fi (Admin)",
-    revokeAdmin: "Revoke Admin",
-    makeAdmin: "🛡️ Make Admin",
-    connectedAt: "Connected:",
-    dropTitle: "Drag and drop files here or <span class=\"accent-text\">browse from disk</span>",
-    dropSubtitle: "Files are saved to shared storage and instantly available to all connected peers",
-    uploading: "Uploading:",
-    remaining: "remaining",
-    retrying: "Retrying chunk...",
-    uploadSuccess: "Upload completed successfully!",
-    uploadFailed: "Upload failed",
-    filesAdminTitle: "File & Folder Management",
-    filesUserTitle: "Available Files & Folders",
-    searchPlaceholder: "Search in current folder...",
-    emptyShared: "This folder is empty. Drag and drop files here or create a new folder!",
-    distributing: "🟢 Distributing",
-    hidden: "⏸️ Hidden",
-    hide: "⏸️ Hide",
-    distribute: "▶️ Distribute",
-    download: "Download",
-    deleteConfirm: "Delete file \"{name}\" from disk?",
-    deleteFolderConfirm: "Delete folder \"{name}\" and all its files from disk?",
-    deleteError: "Delete error",
-    linkCopied: "Link copied to clipboard!",
-    directLinkCopied: "Direct file download link copied!",
-    shareCopied: "Share message with link and PIN copied!",
-    qrLocalTitle: "Local Wi-Fi (Mac / iPhone)",
-    qrTunnelTitle: "Internet Link (Tunnel)",
-    qrSub: "Opens download and upload interface",
-    close: "Close",
-    pinTitle: "Access Protected",
-    pinDesc: "Enter the 4-digit PIN code provided by the host:",
-    btnSubmitPin: "Access Files",
-    pinError: "Invalid PIN code",
-    serverMarker: "Your iDispenser Server",
-    device: "Device:",
-    role: "Role:",
-    network: "Network:",
-    homeWifi: "Home Wi-Fi",
-    internet: "Internet",
-    you: "(You)",
-    ping: "Ping",
-    newFolder: "+ New Folder",
-    createFolderTitle: "📁 Create Shared Folder",
-    createFolderSub: "Enter folder name to share with everyone:",
-    folderNamePlaceholder: "Folder name...",
-    renameTitle: "✏️ Rename",
-    renameSub: "Enter new name:",
-    create: "Create",
-    rename: "Rename",
-    cancel: "Cancel",
-    open: "Open",
-    folder: "Folder",
-    itemsCount: "{count} items",
-    home: "Shared (Root)",
-    uploadTarget: "Uploading to:",
-    donate: "Donate",
-    donateTitle: "Support Developer via PayPal",
-    donateSub: "If you find iDispenser helpful, consider supporting its active development!",
-    copyEmail: "Copy",
-    emailCopied: "PayPal email copied: mercooler666@gmail.com",
-    openPaypal: "💛 Open PayPal ($ USD)",
-    transferUploading: "Uploading",
-    transferDownloading: "Downloading",
-    idle: "Idle",
-    statTransfers: "⚡ Transfers:",
-    footerDonate: "💛 Support Developer (PayPal)"
-  },
-  uk: {
-    pageTitle: "iDispenser - Швидкий обмін файлами",
-    subtitle: "Гігабітний Wi-Fi обмін & 1-клік інтернет-доступ",
-    roleAdmin: "🛡️ Адміністратор",
-    roleUser: "👤 Користувач",
-    syncActive: "Спільна папка активна",
-    wifiBadge: "Локальний Wi-Fi",
-    speedHint: "🚀 До 1 Гбіт/с",
-    copy: "Копіювати",
-    wifiDesc: "Всі пристрої в локальній Wi-Fi мережі автоматично отримують права Адміністратора.",
-    tunnelBadge: "Інтернет доступ",
-    tunnelOff: "Вимкнено",
-    tunnelConnecting: "Підключення...",
-    tunnelActive: "Активний",
-    tunnelTurnOn: "Увімкнути в 1 клік",
-    tunnelTurnOff: "Вимкнути",
-    tunnelService: "Сервіс тунелю:",
-    tunnelLink: "Посилання",
-    friendPin: "PIN для друга:",
-    copyAll: "Копіювати все",
-    startingTunnel: "Запуск тунелю...",
-    adminTitle: "🛡️ Моніторинг підключень і користувачів",
-    adminBadge: "Адміністратор",
-    statOnline: "👥 Онлайн:",
-    statLocal: "🏠 Локальні:",
-    statExternal: "🌐 Зовнішні:",
-    legendServer: "Сервер (Ви)",
-    legendGuest: "Підключені користувачі",
-    sessionsTitle: "Активні сесії в реальному часі:",
-    noActiveConnections: "Немає активних підключень",
-    localWifiAdmin: "Локальний Wi-Fi (Адмін)",
-    revokeAdmin: "Скинути права адміна",
-    makeAdmin: "🛡️ Зробити адміном",
-    connectedAt: "Підключено:",
-    dropTitle: "Перетягніть файли сюди або <span class=\"accent-text\">виберіть з диска</span>",
-    dropSubtitle: "Файли зберігаються у спільній пам'яті та миттєво доступні всім підключеним",
-    uploading: "Завантаження:",
-    remaining: "залишилось",
-    retrying: "Повторна спроба...",
-    uploadSuccess: "Завантаження успішно завершено!",
-    uploadFailed: "Помилка завантаження",
-    filesAdminTitle: "Керування файлами та папками",
-    filesUserTitle: "Доступні файли та папки",
-    searchPlaceholder: "Пошук у поточній папці...",
-    emptyShared: "Ця папка порожня. Перетягніть сюди файли або створіть нову папку!",
-    distributing: "🟢 В роздачі",
-    hidden: "⏸️ Приховано",
-    hide: "⏸️ Приховати",
-    distribute: "▶️ Роздавати",
-    download: "Завантажити",
-    deleteConfirm: "Видалити файл \"{name}\" з диска?",
-    deleteFolderConfirm: "Видалити папку \"{name}\" та всі файли в ній з диска?",
-    deleteError: "Помилка видалення",
-    linkCopied: "Посилання скопійовано!",
-    directLinkCopied: "Пряме посилання на файл скопійовано!",
-    shareCopied: "Повідомлення з посиланням та PIN скопійовано!",
-    qrLocalTitle: "Локальний Wi-Fi (Mac / iPhone)",
-    qrTunnelTitle: "Інтернет посилання (Тунель)",
-    qrSub: "Відкриється інтерфейс завантаження та скачування",
-    close: "Закрити",
-    pinTitle: "Доступ захищено",
-    pinDesc: "Введіть 4-значний PIN-код, отриманий від власника:",
-    btnSubmitPin: "Увійти до файлів",
-    pinError: "Невірний PIN-код",
-    serverMarker: "Ваш сервер iDispenser",
-    device: "Пристрій:",
-    role: "Роль:",
-    network: "Мережа:",
-    homeWifi: "Домашній Wi-Fi",
-    internet: "Інтернет",
-    you: "(Ви)",
-    ping: "Пінг",
-    newFolder: "+ Нова папка",
-    createFolderTitle: "📁 Створити спільну папку",
-    createFolderSub: "Введіть назву папки для спільного доступу:",
-    folderNamePlaceholder: "Назва папки...",
-    renameTitle: "✏️ Перейменувати",
-    renameSub: "Введіть нову назву:",
-    create: "Створити",
-    rename: "Перейменувати",
-    cancel: "Скасувати",
-    open: "Відкрити",
-    folder: "Папка",
-    itemsCount: "{count} файл(ів)",
-    home: "Спільна (Корінь)",
-    uploadTarget: "Завантаження у:",
-    donate: "Підтримати",
-    donateTitle: "Підтримати автора iDispenser",
-    donateSub: "Якщо вам подобається iDispenser, ваша підтримка допомагає розвивати проект та додавати нові функції!",
-    copyEmail: "Копіювати",
-    emailCopied: "PayPal email скопійовано: mercooler666@gmail.com",
-    openPaypal: "💛 Відкрити PayPal ($ USD)",
-    transferUploading: "Завантаження",
-    transferDownloading: "Вивантаження",
-    idle: "Очікування",
-    statTransfers: "⚡ Передачі:",
-    footerDonate: "💛 Підтримати автора (PayPal)"
-  },
-  ru: {
-    pageTitle: "iDispenser - Быстрый обмен файлами",
-    subtitle: "Гигабитный Wi-Fi обмен & 1-клик интернет-доступ",
-    roleAdmin: "🛡️ Администратор",
-    roleUser: "👤 Пользователь",
-    syncActive: "Общая папка активна",
-    wifiBadge: "Локальный Wi-Fi",
-    speedHint: "🚀 До 1 Гбит/с",
-    copy: "Копировать",
-    wifiDesc: "Все устройства в локальной Wi-Fi сети автоматически получают права Администратора.",
-    tunnelBadge: "Интернет доступ",
-    tunnelOff: "Выключен",
-    tunnelConnecting: "Подключение...",
-    tunnelActive: "Активен",
-    tunnelTurnOn: "Включить в 1 клик",
-    tunnelTurnOff: "Выключить",
-    tunnelService: "Сервис туннеля:",
-    tunnelLink: "Ссылка",
-    friendPin: "PIN для друга:",
-    copyAll: "Копировать все",
-    startingTunnel: "Запуск туннеля...",
-    adminTitle: "🛡️ Мониторинг подключений и пользователей",
-    adminBadge: "Администратор",
-    statOnline: "👥 Онлайн:",
-    statLocal: "🏠 Локальные:",
-    statExternal: "🌐 Внешние:",
-    legendServer: "Сервер (Вы)",
-    legendGuest: "Подключенные пользователи",
-    sessionsTitle: "Активные сессии в реальном времени:",
-    noActiveConnections: "Нет активных подключений",
-    localWifiAdmin: "Локальный Wi-Fi (Админ)",
-    revokeAdmin: "Снять права админа",
-    makeAdmin: "🛡️ Сделать админом",
-    connectedAt: "Подключен:",
-    dropTitle: "Перетащите файлы сюда или <span class=\"accent-text\">выберите с диска</span>",
-    dropSubtitle: "Файлы сохраняются в общее хранилище и мгновенно доступны всем подключенным",
-    uploading: "Загрузка:",
-    remaining: "осталось",
-    retrying: "Повторная попытка...",
-    uploadSuccess: "Загрузка успешно завершена!",
-    uploadFailed: "Ошибка загрузки",
-    filesAdminTitle: "Управление файлами и папками",
-    filesUserTitle: "Доступные файлы и папки",
-    searchPlaceholder: "Поиск в текущей папке...",
-    emptyShared: "Эта папка пуста. Перетащите сюда файлы или создайте новую папку!",
-    distributing: "🟢 В раздаче",
-    hidden: "⏸️ Скрыт",
-    hide: "⏸️ Скрыть",
-    distribute: "▶️ Раздавать",
-    download: "Скачать",
-    deleteConfirm: "Удалить файл \"{name}\" с диска?",
-    deleteFolderConfirm: "Удалить папку \"{name}\" и все файлы внутри с диска?",
-    deleteError: "Ошибка удаления",
-    linkCopied: "Ссылка скопирована!",
-    directLinkCopied: "Прямая ссылка на файл скопирована!",
-    shareCopied: "Сообщение со ссылкой и PIN-кодом скопировано в буфер!",
-    qrLocalTitle: "Локальный Wi-Fi (Mac / iPhone)",
-    qrTunnelTitle: "Интернет ссылка (Туннель)",
-    qrSub: "Откроется интерфейс скачивания и загрузки",
-    close: "Закрыть",
-    pinTitle: "Доступ защищен",
-    pinDesc: "Введите 4-значный PIN-код, полученный от владельца:",
-    btnSubmitPin: "Войти к файлам",
-    pinError: "Неверный PIN-код",
-    serverMarker: "Ваш сервер iDispenser",
-    device: "Устройство:",
-    role: "Роль:",
-    network: "Сеть:",
-    homeWifi: "Домашний Wi-Fi",
-    internet: "Интернет",
-    you: "(Вы)",
-    ping: "Пинг",
-    newFolder: "+ Новая папка",
-    createFolderTitle: "📁 Создать общую папку",
-    createFolderSub: "Введите название папки для общего доступа:",
-    folderNamePlaceholder: "Название папки...",
-    renameTitle: "✏️ Переименовать",
-    renameSub: "Введите новое название:",
-    create: "Создать",
-    rename: "Переименовать",
-    cancel: "Отмена",
-    open: "Открыть",
-    folder: "Папка",
-    itemsCount: "{count} файл(ов)",
-    home: "Общая (Корень)",
-    uploadTarget: "Загрузка в:",
-    donate: "Поддержать",
-    donateTitle: "Поддержать автора iDispenser",
-    donateSub: "Если вам нравится iDispenser, ваша поддержка помогает развивать проект и добавлять новые функции!",
-    copyEmail: "Копировать",
-    emailCopied: "PayPal email скопирован: mercooler666@gmail.com",
-    openPaypal: "💛 Открыть PayPal ($ USD)",
-    transferUploading: "Загрузка",
-    transferDownloading: "Скачивание",
-    idle: "Ожидание",
-    statTransfers: "⚡ Передачи:",
-    footerDonate: "💛 Поддержать автора (PayPal)"
-  },
-  de: {
-    pageTitle: "iDispenser - Schnelle Dateifreigabe",
-    subtitle: "Gigabit Wi-Fi-Freigabe & 1-Klick-Internetzugang",
-    roleAdmin: "🛡️ Administrator",
-    roleUser: "👤 Benutzer",
-    syncActive: "Freigegebener Ordner aktiv",
-    wifiBadge: "Lokales WLAN",
-    speedHint: "🚀 Bis zu 1 Gbit/s",
-    copy: "Kopieren",
-    wifiDesc: "Alle Geräte im lokalen WLAN-Netzwerk erhalten automatisch Administratorrechte.",
-    tunnelBadge: "Internetzugang",
-    tunnelOff: "Aus",
-    tunnelConnecting: "Verbinden...",
-    tunnelActive: "Aktiv",
-    tunnelTurnOn: "In 1-Klick aktivieren",
-    tunnelTurnOff: "Ausschalten",
-    tunnelService: "Tunnel-Dienst:",
-    tunnelLink: "Link",
-    friendPin: "PIN für Freund:",
-    copyAll: "Alles kopieren",
-    startingTunnel: "Tunnel wird gestartet...",
-    adminTitle: "🛡️ Verbindungs- & Benutzerüberwachung",
-    adminBadge: "Administrator",
-    statOnline: "👥 Online:",
-    statLocal: "🏠 Lokal:",
-    statExternal: "🌐 Extern:",
-    legendServer: "Server (Sie)",
-    legendGuest: "Verbundene Benutzer",
-    sessionsTitle: "Aktive Sitzungen in Echtzeit:",
-    noActiveConnections: "Keine aktiven Verbindungen",
-    localWifiAdmin: "Lokales WLAN (Admin)",
-    revokeAdmin: "Admin entziehen",
-    makeAdmin: "🛡️ Zum Admin machen",
-    connectedAt: "Verbunden:",
-    dropTitle: "Dateien hierher ziehen oder <span class=\"accent-text\">von der Festplatte wählen</span>",
-    dropSubtitle: "Dateien werden gespeichert und sofort für alle geteilt",
-    uploading: "Hochladen:",
-    remaining: "verbleibend",
-    retrying: "Wiederholung...",
-    uploadSuccess: "Upload erfolgreich abgeschlossen!",
-    uploadFailed: "Upload fehlgeschlagen",
-    filesAdminTitle: "Datei- und Ordnerverwaltung",
-    filesUserTitle: "Verfügbare Dateien und Ordner",
-    searchPlaceholder: "Im aktuellen Ordner suchen...",
-    emptyShared: "Dieser Ordner ist leer. Dateien hierher ziehen oder neuen Ordner erstellen!",
-    distributing: "🟢 Freigegeben",
-    hidden: "⏸️ Ausgeblendet",
-    hide: "⏸️ Ausblenden",
-    distribute: "▶️ Freigeben",
-    download: "Herunterladen",
-    deleteConfirm: "Datei \"{name}\" von der Festplatte löschen?",
-    deleteFolderConfirm: "Ordner \"{name}\" und alle Inhalte von der Festplatte löschen?",
-    deleteError: "Fehler beim Löschen",
-    linkCopied: "Link in die Zwischenablage kopiert!",
-    directLinkCopied: "Direkter Download-Link kopiert!",
-    shareCopied: "Freigabenachricht mit Link und PIN kopiert!",
-    qrLocalTitle: "Lokales WLAN (Mac / iPhone)",
-    qrTunnelTitle: "Internet-Link (Tunnel)",
-    qrSub: "Öffnet die Benutzeroberfläche zum Herunterladen",
-    close: "Schließen",
-    pinTitle: "Zugriff geschützt",
-    pinDesc: "Geben Sie die 4-stellige PIN des Hosts ein:",
-    btnSubmitPin: "Zu den Dateien",
-    pinError: "Ungültiger PIN-Code",
-    serverMarker: "Ihr iDispenser Server",
-    device: "Gerät:",
-    role: "Rolle:",
-    network: "Netzwerk:",
-    homeWifi: "Heim-WLAN",
-    internet: "Internet",
-    you: "(Sie)",
-    ping: "Ping",
-    newFolder: "+ Neuer Ordner",
-    createFolderTitle: "📁 Freigegebenen Ordner erstellen",
-    createFolderSub: "Geben Sie den Ordnernamen ein:",
-    folderNamePlaceholder: "Ordnername...",
-    renameTitle: "✏️ Umbenennen",
-    renameSub: "Neuen Namen eingeben:",
-    create: "Erstellen",
-    rename: "Umbenennen",
-    cancel: "Abbrechen",
-    open: "Öffnen",
-    folder: "Ordner",
-    itemsCount: "{count} Elemente",
-    home: "Freigegeben (Root)",
-    uploadTarget: "Hochladen nach:",
-    donate: "Spenden",
-    donateTitle: "iDispenser-Entwickler unterstützen",
-    donateSub: "Wenn dir iDispenser gefällt, hilft deine Spende bei der Weiterentwicklung und neuen Features!",
-    copyEmail: "Kopieren",
-    emailCopied: "PayPal-E-Mail kopiert: mercooler666@gmail.com",
-    openPaypal: "💛 PayPal öffnen ($ USD)",
-    transferUploading: "Hochladen",
-    transferDownloading: "Herunterladen",
-    idle: "Inaktiv",
-    statTransfers: "⚡ Übertragungen:",
-    footerDonate: "💛 Entwickler unterstützen (PayPal)"
-  },
-  it: {
-    pageTitle: "iDispenser - Condivisione rapida file",
-    subtitle: "Condivisione Wi-Fi gigabit & accesso internet in 1 clic",
-    roleAdmin: "🛡️ Amministratore",
-    roleUser: "👤 Utente",
-    syncActive: "Cartella condivisa attiva",
-    wifiBadge: "Wi-Fi locale",
-    speedHint: "🚀 Fino a 1 Gbps",
-    copy: "Copia",
-    wifiDesc: "Tutti i dispositivi nella rete Wi-Fi locale ricevono automaticamente i diritti di amministratore.",
-    tunnelBadge: "Accesso a Internet",
-    tunnelOff: "Disattivato",
-    tunnelConnecting: "Connessione...",
-    tunnelActive: "Attivo",
-    tunnelTurnOn: "Attiva in 1 clic",
-    tunnelTurnOff: "Disattiva",
-    tunnelService: "Servizio tunnel:",
-    tunnelLink: "Link",
-    friendPin: "PIN per l'amico:",
-    copyAll: "Copia tutto",
-    startingTunnel: "Avvio del tunnel...",
-    adminTitle: "🛡️ Monitoraggio connessioni e utenti",
-    adminBadge: "Amministratore",
-    statOnline: "👥 Online:",
-    statLocal: "🏠 Locali:",
-    statExternal: "🌐 Esterni:",
-    legendServer: "Server (Tu)",
-    legendGuest: "Utenti connessi",
-    sessionsTitle: "Sessioni attive in tempo reale:",
-    noActiveConnections: "Nessuna connessione attiva",
-    localWifiAdmin: "Wi-Fi locale (Admin)",
-    revokeAdmin: "Revoca admin",
-    makeAdmin: "🛡️ Rendi admin",
-    connectedAt: "Connesso:",
-    dropTitle: "Trascina i file qui o <span class=\"accent-text\">seleziona dal disco</span>",
-    dropSubtitle: "I file vengono salvati nello spazio condiviso e resi subito disponibili a tutti",
-    uploading: "Caricamento:",
-    remaining: "rimanente",
-    retrying: "Nuovo tentativo...",
-    uploadSuccess: "Caricamento completato con successo!",
-    uploadFailed: "Caricamento non riuscito",
-    filesAdminTitle: "Gestione file e cartelle",
-    filesUserTitle: "File e cartelle disponibili",
-    searchPlaceholder: "Cerca nella cartella corrente...",
-    emptyShared: "Questa cartella è vuota. Trascina i file qui o crea una nuova cartella!",
-    distributing: "🟢 In condivisione",
-    hidden: "⏸️ Nascosto",
-    hide: "⏸️ Nascondi",
-    distribute: "▶️ Condividi",
-    download: "Scarica",
-    deleteConfirm: "Eliminare il file \"{name}\" dal disco?",
-    deleteFolderConfirm: "Eliminare la cartella \"{name}\" e tutti i file contenuti?",
-    deleteError: "Errore durante l'eliminazione",
-    linkCopied: "Link copiato negli appunti!",
-    directLinkCopied: "Link di download diretto copiato!",
-    shareCopied: "Messaggio con link e PIN copiato!",
-    qrLocalTitle: "Wi-Fi locale (Mac / iPhone)",
-    qrTunnelTitle: "Link Internet (Tunnel)",
-    qrSub: "Scansiona con il telefono per accedere ai file",
-    close: "Chiudi",
-    pinTitle: "Accesso protetto",
-    pinDesc: "Inserisci il codice PIN a 4 cifre fornito dall'host:",
-    btnSubmitPin: "Accedi ai file",
-    pinError: "Codice PIN non valido",
-    serverMarker: "Il tuo server iDispenser",
-    device: "Dispositivo:",
-    role: "Ruolo:",
-    network: "Rete:",
-    homeWifi: "Wi-Fi domestico",
-    internet: "Internet",
-    you: "(Tu)",
-    ping: "Ping",
-    newFolder: "+ Nuova cartella",
-    createFolderTitle: "📁 Crea cartella condivisa",
-    createFolderSub: "Inserisci il nome della cartella da condividere:",
-    folderNamePlaceholder: "Nome cartella...",
-    renameTitle: "✏️ Rinomina",
-    renameSub: "Inserisci il nuovo nome:",
-    create: "Crea",
-    rename: "Rinomina",
-    cancel: "Annulla",
-    open: "Apri",
-    folder: "Cartella",
-    itemsCount: "{count} elementi",
-    home: "Condivisa (Root)",
-    uploadTarget: "Caricamento in:",
-    donate: "Dona",
-    donateTitle: "Sostieni lo sviluppatore di iDispenser",
-    donateSub: "Se ti piace iDispenser, il tuo supporto aiuta a mantenere e sviluppare nuove funzionalità!",
-    copyEmail: "Copia",
-    emailCopied: "Email PayPal copiata: mercooler666@gmail.com",
-    openPaypal: "💛 Apri PayPal ($ USD)",
-    transferUploading: "Caricamento",
-    transferDownloading: "Scaricamento",
-    idle: "Inattivo",
-    statTransfers: "⚡ Trasferimenti:",
-    footerDonate: "💛 Sostieni il creatore (PayPal)"
-  }
-};
-
+// ---------------------------------------------------------------------------
+// i18n
+// ---------------------------------------------------------------------------
 let currentLang = 'en';
 
-function t(key) {
+function t(key, vars) {
   const dict = translations[currentLang] || translations.en;
-  return dict[key] || translations.en[key] || key;
+  let s = dict[key] || translations.en[key] || key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(v);
+  return s;
 }
 
 function detectLanguage(countryCode) {
   const saved = localStorage.getItem('dispenser_lang');
   if (saved && translations[saved]) return saved;
-
   const code = (countryCode || '').toUpperCase();
   if (code === 'UA') return 'uk';
   if (['RU', 'BY', 'KZ', 'KG', 'TJ', 'UZ'].includes(code)) return 'ru';
   if (['DE', 'AT', 'CH'].includes(code)) return 'de';
   if (['IT', 'SM', 'VA'].includes(code)) return 'it';
-
-  const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-  if (navLang.startsWith('uk')) return 'uk';
-  if (navLang.startsWith('ru')) return 'ru';
-  if (navLang.startsWith('de')) return 'de';
-  if (navLang.startsWith('it')) return 'it';
-
+  const nav = (navigator.language || '').toLowerCase();
+  for (const l of ['uk', 'ru', 'de', 'it']) if (nav.startsWith(l)) return l;
   return 'en';
+}
+
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function setText(id, text) {
+  const el = $(id);
+  if (el) el.textContent = text;
 }
 
 function setLanguage(lang) {
   if (!translations[lang]) lang = 'en';
   currentLang = lang;
   localStorage.setItem('dispenser_lang', lang);
-
-  const langSelect = document.getElementById('langSelect');
-  if (langSelect && langSelect.value !== lang) {
-    langSelect.value = lang;
-  }
-
+  if ($('langSelect').value !== lang) $('langSelect').value = lang;
   applyTranslations();
-  updateRoleUI(currentUserIsAdmin);
-  renderBreadcrumbs(currentBreadcrumbs);
-  renderFiles(currentFiles);
-  if (serverStatus && serverStatus.tunnel) {
-    updateTunnelStatusUI(serverStatus.tunnel);
-  }
-  if (currentUserIsAdmin && lastUsersList) {
-    renderAdminUsers(lastUsersList);
-    updateMapMarkers(lastUsersList, lastHomeGeo);
-  }
+  updateRoleUI();
+  renderFileView();
+  if (serverStatus) updateTunnelStatusUI(serverStatus.tunnel);
+  if (state.isAdmin && lastAdminStats) renderAdminStats(lastAdminStats);
 }
 
 function applyTranslations() {
   document.title = t('pageTitle');
   document.documentElement.lang = currentLang;
+  const pairs = {
+    headerSubtitle: 'subtitle', syncText: 'syncActive', lblWifiBadge: 'wifiBadge', lblSpeedHint: 'speedHint',
+    btnCopyLocal: 'copy', lblWifiDesc: 'wifiDesc', tunnelBadge: 'tunnelBadge', lblTunnelProvider: 'tunnelService',
+    btnCopyTunnelUrl: 'tunnelLink', lblFriendPin: 'friendPin', btnCopyShare: 'copyAll', lblAdminTitle: 'adminTitle',
+    lblAdminBadge: 'adminBadge', lblStatActive: 'statOnline', lblStatLocal: 'statLocal', lblStatGuest: 'statExternal',
+    lblStatTransfers: 'statTransfers', lblDonate: 'donate', lblSessionsTitle: 'sessionsTitle', lblNewFolder: 'newFolder',
+    lblCreateFolderTitle: 'createFolderTitle', lblCreateFolderSub: 'createFolderSub', btnCancelFolder: 'cancel',
+    btnSubmitFolder: 'create', lblRenameTitle: 'renameTitle', lblRenameSub: 'renameSub', btnCancelRename: 'cancel',
+    btnSubmitRename: 'rename', qrModalSub: 'qrSub', btnQrClose: 'close', lblPinTitle: 'pinTitle', lblPinDesc: 'pinDescAny',
+    btnSubmitPin: 'btnSubmitPin', lblDonateModalTitle: 'donateTitle', lblDonateModalSub: 'donateSub',
+    tabShare: 'tabShare', tabDownload: 'tabDownload', lblSelectAll: 'selectAll', btnBulkDownload: 'bulkDownload',
+    btnBulkPublish: 'bulkPublish', btnBulkHide: 'bulkHide', btnBulkShow: 'bulkShow', btnBulkDelete: 'bulkDelete',
+    btnBulkClear: 'clearSelection', btnCancelUpload: 'cancelUpload', btnCancelDownload: 'cancelUpload'
+  };
+  for (const [id, key] of Object.entries(pairs)) setText(id, t(key));
 
-  const headerSub = document.getElementById('headerSubtitle');
-  if (headerSub) headerSub.innerText = t('subtitle');
-
-  const syncText = document.getElementById('syncText');
-  if (syncText) syncText.innerText = t('syncActive');
-
-  const wifiBadge = document.getElementById('lblWifiBadge');
-  if (wifiBadge) wifiBadge.innerText = t('wifiBadge');
-
-  const speedHint = document.getElementById('lblSpeedHint');
-  if (speedHint) speedHint.innerText = t('speedHint');
-
-  const btnCopyLocal = document.getElementById('btnCopyLocal');
-  if (btnCopyLocal) btnCopyLocal.innerText = t('copy');
-
-  const wifiDesc = document.getElementById('lblWifiDesc');
-  if (wifiDesc) wifiDesc.innerText = t('wifiDesc');
-
-  const tunnelBadge = document.getElementById('tunnelBadge');
-  if (tunnelBadge) tunnelBadge.innerText = t('tunnelBadge');
-
-  const lblTunnelProvider = document.getElementById('lblTunnelProvider');
-  if (lblTunnelProvider) lblTunnelProvider.innerText = t('tunnelService');
-
-  const btnCopyTunnelUrl = document.getElementById('btnCopyTunnelUrl');
-  if (btnCopyTunnelUrl) btnCopyTunnelUrl.innerText = t('tunnelLink');
-
-  const lblFriendPin = document.getElementById('lblFriendPin');
-  if (lblFriendPin) lblFriendPin.innerText = t('friendPin');
-
-  const btnCopyShare = document.getElementById('btnCopyShare');
-  if (btnCopyShare) btnCopyShare.innerText = t('copyAll');
-
-  const tunnelLoadingMsg = document.getElementById('tunnelLoadingMsg');
-  if (tunnelLoadingMsg) tunnelLoadingMsg.innerText = t('startingTunnel');
-
-  const lblAdminTitle = document.getElementById('lblAdminTitle');
-  if (lblAdminTitle) lblAdminTitle.innerText = t('adminTitle');
-
-  const lblAdminBadge = document.getElementById('lblAdminBadge');
-  if (lblAdminBadge) lblAdminBadge.innerText = t('adminBadge');
-
-  const lblStatActive = document.getElementById('lblStatActive');
-  if (lblStatActive) lblStatActive.innerText = t('statOnline');
-
-  const lblStatLocal = document.getElementById('lblStatLocal');
-  if (lblStatLocal) lblStatLocal.innerText = t('statLocal');
-
-  const lblStatGuest = document.getElementById('lblStatGuest');
-  if (lblStatGuest) lblStatGuest.innerText = t('statExternal');
-
-  const lblStatTransfers = document.getElementById('lblStatTransfers');
-  if (lblStatTransfers) lblStatTransfers.innerText = t('statTransfers');
-
-  const lblDonate = document.getElementById('lblDonate');
-  if (lblDonate) lblDonate.innerText = t('donate');
-
-  const lblLegendServer = document.getElementById('lblLegendServer');
-  if (lblLegendServer) {
-    lblLegendServer.innerHTML = `<span class="dot-legend dot-home"></span> ${t('legendServer')}`;
-  }
-
-  const lblLegendGuest = document.getElementById('lblLegendGuest');
-  if (lblLegendGuest) {
-    lblLegendGuest.innerHTML = `<span class="dot-legend dot-guest"></span> ${t('legendGuest')}`;
-  }
-
-  const lblSessionsTitle = document.getElementById('lblSessionsTitle');
-  if (lblSessionsTitle) lblSessionsTitle.innerText = t('sessionsTitle');
-
-  const dropTitle = document.getElementById('dropTitle');
-  if (dropTitle) dropTitle.innerHTML = t('dropTitle');
-
+  $('lblLegendServer').innerHTML = `<span class="dot-legend dot-home"></span> ${escapeHtml(t('legendServer'))}`;
+  $('lblLegendGuest').innerHTML = `<span class="dot-legend dot-guest"></span> ${escapeHtml(t('legendGuest'))}`;
+  $('dropTitle').innerHTML = t('dropTitle'); // trusted static string with markup
+  $('searchInput').placeholder = t('searchPlaceholder');
+  $('folderNameInput').placeholder = t('folderNamePlaceholder');
+  $('btnGoPaypal').innerHTML = `<span>${escapeHtml(t('openPaypal'))}</span>`;
+  $('btnCopyDonateEmail').textContent = `📋 ${t('copyEmail')}`;
+  $('btnFooterDonate').innerHTML = `<span>${escapeHtml(t('footerDonate'))}</span>`;
   updateDropSubtitle();
-
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) searchInput.placeholder = t('searchPlaceholder');
-
-  const lblNewFolder = document.getElementById('lblNewFolder');
-  if (lblNewFolder) lblNewFolder.innerText = t('newFolder');
-
-  const lblCreateFolderTitle = document.getElementById('lblCreateFolderTitle');
-  if (lblCreateFolderTitle) lblCreateFolderTitle.innerText = t('createFolderTitle');
-
-  const lblCreateFolderSub = document.getElementById('lblCreateFolderSub');
-  if (lblCreateFolderSub) lblCreateFolderSub.innerText = t('createFolderSub');
-
-  const folderNameInput = document.getElementById('folderNameInput');
-  if (folderNameInput) folderNameInput.placeholder = t('folderNamePlaceholder');
-
-  const btnCancelFolder = document.getElementById('btnCancelFolder');
-  if (btnCancelFolder) btnCancelFolder.innerText = t('cancel');
-
-  const btnSubmitFolder = document.getElementById('btnSubmitFolder');
-  if (btnSubmitFolder) btnSubmitFolder.innerText = t('create');
-
-  const lblRenameTitle = document.getElementById('lblRenameTitle');
-  if (lblRenameTitle) lblRenameTitle.innerText = t('renameTitle');
-
-  const lblRenameSub = document.getElementById('lblRenameSub');
-  if (lblRenameSub) lblRenameSub.innerText = t('renameSub');
-
-  const btnCancelRename = document.getElementById('btnCancelRename');
-  if (btnCancelRename) btnCancelRename.innerText = t('cancel');
-
-  const btnSubmitRename = document.getElementById('btnSubmitRename');
-  if (btnSubmitRename) btnSubmitRename.innerText = t('rename');
-
-  const qrModalSub = document.getElementById('qrModalSub');
-  if (qrModalSub) qrModalSub.innerText = t('qrSub');
-
-  const btnQrClose = document.getElementById('btnQrClose');
-  if (btnQrClose) btnQrClose.innerText = t('close');
-
-  const lblPinTitle = document.getElementById('lblPinTitle');
-  if (lblPinTitle) lblPinTitle.innerText = t('pinTitle');
-
-  const lblPinDesc = document.getElementById('lblPinDesc');
-  if (lblPinDesc) lblPinDesc.innerText = t('pinDesc');
-
-  const btnSubmitPin = document.getElementById('btnSubmitPin');
-  if (btnSubmitPin) btnSubmitPin.innerText = t('btnSubmitPin');
-
-  const pinError = document.getElementById('pinError');
-  if (pinError) pinError.innerText = t('pinError');
-
-  const lblDonateModalTitle = document.getElementById('lblDonateModalTitle');
-  if (lblDonateModalTitle) lblDonateModalTitle.innerText = t('donateTitle');
-
-  const lblDonateModalSub = document.getElementById('lblDonateModalSub');
-  if (lblDonateModalSub) lblDonateModalSub.innerText = t('donateSub');
-
-  const btnGoPaypal = document.getElementById('btnGoPaypal');
-  if (btnGoPaypal) btnGoPaypal.innerHTML = `<span>${t('openPaypal')}</span>`;
-
-  const btnCopyDonateEmail = document.getElementById('btnCopyDonateEmail');
-  if (btnCopyDonateEmail) btnCopyDonateEmail.innerText = `📋 ${t('copyEmail')}`;
-
-  const btnFooterDonate = document.getElementById('btnFooterDonate');
-  if (btnFooterDonate) btnFooterDonate.innerHTML = `<span>${t('footerDonate')}</span>`;
 }
 
-function updateDropSubtitle() {
-  const dropSubtitle = document.getElementById('dropSubtitle');
-  if (!dropSubtitle) return;
-  const folderDisplay = currentFolder ? ` / ${currentFolder}` : ` / ${t('home')}`;
-  dropSubtitle.innerHTML = `${t('dropSubtitle')} • <strong>${t('uploadTarget')} ${folderDisplay}</strong>`;
-}
-
-// Global State
-let currentFiles = [];
-let currentFolder = '';
-let currentBreadcrumbs = [{ name: 'Shared', path: '' }];
+// ---------------------------------------------------------------------------
+// State & API
+// ---------------------------------------------------------------------------
+const state = {
+  root: localStorage.getItem('dispenser_root') === 'download' ? 'download' : 'share',
+  folder: '',
+  items: [],
+  breadcrumbs: [],
+  totalSize: '',
+  isAdmin: false,
+  selection: new Set(),
+  filter: ''
+};
 let serverStatus = null;
-let savedPin = localStorage.getItem('dispenser_pin') || '';
-let currentUserIsAdmin = false;
+let lastAdminStats = null;
 let mySessionId = null;
 let mapInstance = null;
 let mapMarkers = [];
-let lastUsersList = null;
-let lastHomeGeo = null;
 
-// Ping Latency Tracking
-let currentPing = null;
-let pingInterval = null;
-
-function getPingClass(ping) {
-  if (typeof ping !== 'number' || ping <= 0) return 'ping-good';
-  if (ping < 50) return 'ping-good';
-  if (ping < 150) return 'ping-fair';
-  return 'ping-poor';
-}
-
-function updatePingUI(ping) {
-  const badge = document.getElementById('pingBadge');
-  const val = document.getElementById('pingValue');
-  if (!badge || !val) return;
-
-  val.innerText = `${ping} ms`;
-  badge.classList.remove('ping-good', 'ping-fair', 'ping-poor');
-  badge.classList.add(getPingClass(ping));
-}
-
-function startPingProbe() {
-  if (pingInterval) clearInterval(pingInterval);
-  pingInterval = setInterval(() => {
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({
-        type: 'client_ping',
-        t: Date.now(),
-        ping: currentPing
-      }));
-    }
-  }, 3000);
-}
-
-// Extract PIN from URL parameter if present
-const urlParams = new URLSearchParams(window.location.search);
-const queryPin = urlParams.get('pin') || window.location.hash.replace('#pin=', '');
-if (queryPin) {
-  savedPin = queryPin;
-  localStorage.setItem('dispenser_pin', queryPin);
-}
-
-// Setup Language Switcher listener
-const langSelect = document.getElementById('langSelect');
-if (langSelect) {
-  langSelect.addEventListener('change', (e) => {
-    setLanguage(e.target.value);
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    credentials: 'same-origin',
+    headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+    body: body !== undefined ? JSON.stringify(body) : undefined
   });
+  let data = null;
+  try { data = await res.json(); } catch (_) { /* empty body */ }
+  if (!res.ok) {
+    if (res.status === 401) showPinModal();
+    const err = new Error((data && data.error) || `HTTP ${res.status}`);
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
 }
 
-// Icon helper by extension
+function itemUrl(root, rel) {
+  return `/api/dl/${root}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+// Over the internet, downloads go through the service worker (sw.js), which fetches the file
+// as short retried Range requests - free tunnels cut long single responses.
+function useResumable() {
+  return !!(serverStatus && serverStatus.isExternal && navigator.serviceWorker && navigator.serviceWorker.controller);
+}
+
+function itemHref(root, rel) {
+  const direct = itemUrl(root, rel);
+  return useResumable() ? direct.replace('/api/dl/', '/__resumable/') : direct;
+}
+
+function toast(message) {
+  let el = $('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 3500);
+}
+
+function reportResults(results) {
+  const failed = (results || []).filter((r) => !r.ok);
+  if (failed.length) alert(`${t('partialFail')}\n${failed.map((f) => `• ${f.path}: ${f.error}`).join('\n')}`);
+}
+
+// ---------------------------------------------------------------------------
+// Files
+// ---------------------------------------------------------------------------
+let fetchSeq = 0;
+async function fetchFiles() {
+  const seq = ++fetchSeq;
+  try {
+    const data = await api('GET', `/api/files?root=${state.root}&folder=${encodeURIComponent(state.folder)}`);
+    if (seq !== fetchSeq) return; // a newer navigation already happened
+    state.items = data.items || [];
+    state.folder = data.folder || '';
+    state.breadcrumbs = data.breadcrumbs || [];
+    state.totalSize = data.totalSize || '';
+    state.isAdmin = !!data.isAdmin;
+    const present = new Set(state.items.map((i) => i.path));
+    for (const p of state.selection) if (!present.has(p)) state.selection.delete(p);
+    updateRoleUI();
+    renderFileView();
+  } catch (e) {
+    if (seq !== fetchSeq) return;
+    if (e.status === 404 && (state.folder || state.root !== 'share')) {
+      // Folder vanished or is not visible any more: go back to the share root.
+      if (state.folder) state.folder = '';
+      else switchRoot('share');
+      return fetchFiles();
+    }
+    if (e.status !== 401) console.error('fetchFiles:', e);
+  }
+}
+
+function switchRoot(root) {
+  if (root === state.root) return;
+  state.root = root;
+  state.folder = '';
+  state.selection.clear();
+  localStorage.setItem('dispenser_root', root);
+  $('searchInput').value = '';
+  state.filter = '';
+  renderFileView();
+  fetchFiles();
+}
+
+function openFolder(folderPath) {
+  state.folder = folderPath || '';
+  state.selection.clear();
+  $('searchInput').value = '';
+  state.filter = '';
+  fetchFiles();
+}
+
+function rootLabel(root) {
+  return root === 'download' ? t('rootDownload') : t('rootShare');
+}
+
+function visibleItems() {
+  const q = state.filter.toLowerCase();
+  return q ? state.items.filter((i) => i.name.toLowerCase().includes(q)) : state.items;
+}
+
+function renderFileView() {
+  for (const btn of document.querySelectorAll('.root-tab')) {
+    btn.classList.toggle('active', btn.dataset.root === state.root);
+  }
+
+  const hintKey = state.root === 'share' ? 'shareHint' : (state.isAdmin ? 'downloadHint' : 'downloadHintUser');
+  const folderPath = serverStatus && serverStatus.roots ? serverStatus.roots[state.root] : '';
+  $('rootHint').innerHTML = `${escapeHtml(t(hintKey))}${folderPath ? `<br><span class="root-path">${escapeHtml(t('folderOnPc'))} <code>${escapeHtml(folderPath)}</code></span>` : ''}`;
+
+  renderBreadcrumbs();
+  renderFiles();
+  renderBulkBar();
+  updateDropSubtitle();
+  $('totalSizeText').textContent = state.totalSize;
+  $('filesCount').textContent = state.items.length;
+}
+
+function renderBreadcrumbs() {
+  const crumbs = state.breadcrumbs.length ? state.breadcrumbs : [{ path: '' }];
+  $('breadcrumbsBar').innerHTML = crumbs.map((c, i) => {
+    const label = escapeHtml(i === 0 ? `📁 ${rootLabel(state.root)}` : c.name);
+    if (i === crumbs.length - 1) return `<span class="crumb-current">${label}</span>`;
+    return `<span class="crumb-item" data-act="open" data-path="${escapeHtml(c.path)}">${label}</span><span class="crumb-separator">/</span>`;
+  }).join('');
+}
+
 function getFileIcon(ext) {
   ext = (ext || '').toLowerCase();
   if (ext === 'folder') return '📁';
-  if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'].includes(ext)) return '🖼️';
+  if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'heic'].includes(ext)) return '🖼️';
   if (['mp4', 'mkv', 'mov', 'avi', 'webm'].includes(ext)) return '🎬';
   if (['mp3', 'wav', 'flac', 'm4a', 'ogg'].includes(ext)) return '🎵';
   if (['zip', 'rar', '7z', 'tar', 'gz'].includes(ext)) return '📦';
-  if (['pdf', 'doc', 'docx', 'txt', 'md'].includes(ext)) return '📄';
   if (['js', 'ts', 'py', 'json', 'html', 'css', 'bat', 'sh'].includes(ext)) return '💻';
   return '📄';
 }
 
-// WebSocket Connection
-let ws = null;
-function connectWs() {
-  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  ws = new WebSocket(`${protocol}//${window.location.host}`);
-
-  ws.onopen = () => {
-    startPingProbe();
-  };
-
-  ws.onmessage = (event) => {
-    try {
-      const msg = JSON.parse(event.data);
-
-      if (msg.type === 'server_pong') {
-        currentPing = Math.max(1, Date.now() - msg.t);
-        updatePingUI(currentPing);
-        return;
-      }
-
-      if (msg.type === 'auth_required') {
-        showPinModal();
-        return;
-      }
-
-      if (msg.type === 'role_changed') {
-        currentUserIsAdmin = msg.data.role === 'admin';
-        updateRoleUI(currentUserIsAdmin);
-        fetchFiles(currentFolder);
-      }
-
-      if (msg.type === 'init') {
-        if (typeof msg.data.isAdmin === 'boolean') {
-          currentUserIsAdmin = msg.data.isAdmin;
-          updateRoleUI(currentUserIsAdmin);
-        }
-        if (msg.data.status) updateStatusUI(msg.data.status);
-        fetchFiles(currentFolder);
-      }
-
-      if (msg.type === 'files_updated') {
-        fetchFiles(currentFolder);
-      }
-
-      if (msg.type === 'status_updated') {
-        updateStatusUI(msg.data);
-      }
-
-      if (msg.type === 'admin_stats') {
-        if (currentUserIsAdmin) {
-          lastUsersList = msg.data.users;
-          lastHomeGeo = msg.data.homeGeo;
-          renderAdminUsers(msg.data.users);
-          updateMapMarkers(msg.data.users, msg.data.homeGeo);
-        }
-      }
-    } catch (e) {
-      console.error('WS Parse Error', e);
-    }
-  };
-
-  ws.onclose = () => {
-    if (pingInterval) clearInterval(pingInterval);
-    setTimeout(connectWs, 2000);
-  };
-}
-
-// API: Fetch files and folders for current path
-async function fetchFiles(targetFolder = '') {
-  try {
-    const res = await fetch(`/api/files?folder=${encodeURIComponent(targetFolder)}`, {
-      headers: savedPin ? { 'x-dispenser-pin': savedPin } : {}
-    });
-    if (res.ok) {
-      const data = await res.json();
-      currentFiles = data.items || [];
-      currentFolder = data.currentFolder || '';
-      currentBreadcrumbs = data.breadcrumbs || [{ name: 'Shared', path: '' }];
-      currentUserIsAdmin = !!data.isAdmin;
-
-      updateRoleUI(currentUserIsAdmin);
-      renderBreadcrumbs(currentBreadcrumbs);
-      renderFiles(currentFiles);
-      updateDropSubtitle();
-
-      document.getElementById('totalSizeText').innerText = data.totalSize || '';
-      document.getElementById('filesCount').innerText = currentFiles.length;
-    }
-  } catch (e) {
-    console.error('fetchFiles error:', e);
-  }
-}
-
-// Breadcrumbs Navigation
-function renderBreadcrumbs(breadcrumbs) {
-  const container = document.getElementById('breadcrumbsBar');
-  if (!container) return;
-
-  if (!breadcrumbs || breadcrumbs.length <= 1) {
-    container.innerHTML = `<span class="crumb-current">📁 ${t('home')}</span>`;
+function renderFiles() {
+  const container = $('filesList');
+  const items = visibleItems();
+  if (!items.length) {
+    const empty = state.root === 'download' && !state.folder ? t('emptyInbox') : t('emptyShared');
+    container.innerHTML = `<div class="empty-state">${escapeHtml(empty)}</div>`;
     return;
   }
 
-  container.innerHTML = breadcrumbs.map((crumb, idx) => {
-    const isLast = idx === breadcrumbs.length - 1;
-    const label = idx === 0 ? `📁 ${t('home')}` : crumb.name;
-    if (isLast) {
-      return `<span class="crumb-current">${label}</span>`;
-    }
-    return `
-      <span class="crumb-item" onclick="openFolder('${crumb.path.replace(/'/g, "\\'")}')">${label}</span>
-      <span class="crumb-separator">/</span>
-    `;
-  }).join('');
-}
-
-// Navigate into folder
-function openFolder(folderPath) {
-  currentFolder = folderPath || '';
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) searchInput.value = '';
-  fetchFiles(currentFolder);
-}
-
-// Role UI Update
-function updateRoleUI(isAdmin) {
-  const roleBadge = document.getElementById('myRoleBadge');
-  const adminPanel = document.getElementById('adminPanel');
-  const filesTitleText = document.getElementById('filesSectionTitleText');
-
-  if (isAdmin) {
-    if (roleBadge) {
-      roleBadge.innerText = t('roleAdmin');
-      roleBadge.className = 'role-badge role-admin';
-    }
-    if (adminPanel) {
-      adminPanel.classList.remove('hidden');
-      setTimeout(() => {
-        if (mapInstance) mapInstance.invalidateSize();
-      }, 200);
-    }
-    if (filesTitleText) {
-      filesTitleText.innerText = t('filesAdminTitle');
-    }
-  } else {
-    if (roleBadge) {
-      roleBadge.innerText = t('roleUser');
-      roleBadge.className = 'role-badge';
-    }
-    if (adminPanel) {
-      adminPanel.classList.add('hidden');
-    }
-    if (filesTitleText) {
-      filesTitleText.innerText = t('filesUserTitle');
-    }
-  }
-}
-
-// Status UI Update
-function updateStatusUI(status) {
-  serverStatus = status;
-
-  if (typeof status.isAdmin === 'boolean') {
-    currentUserIsAdmin = status.isAdmin;
-    updateRoleUI(currentUserIsAdmin);
-  }
-  if (status.sessionId) {
-    mySessionId = status.sessionId;
-  }
-
-  const isExternal =
-    status.isExternal ||
-    window.location.hostname.includes('serveousercontent.com') ||
-    window.location.hostname.includes('trycloudflare.com') ||
-    window.location.hostname.includes('loca.lt');
-
-  const netGrid = document.getElementById('networkGrid');
-  if (netGrid) {
-    netGrid.style.display = (isExternal && !currentUserIsAdmin) ? 'none' : 'grid';
-  }
-
-  if (status.localUrl) {
-    document.getElementById('localUrlInput').value = status.localUrl;
-  }
-
-  if (status.tunnel) {
-    updateTunnelStatusUI(status.tunnel);
-  }
-}
-
-// Tunnel UI update
-function updateTunnelStatusUI(tunnel) {
-  const badge = document.getElementById('tunnelBadge');
-  const statusText = document.getElementById('tunnelStatusText');
-  const btnToggle = document.getElementById('btnToggleTunnel');
-  const activeBlock = document.getElementById('tunnelActiveBlock');
-  const loadingBlock = document.getElementById('tunnelLoadingBlock');
-  const providerRow = document.getElementById('providerRow');
-
-  if (!tunnel) return;
-
-  if (tunnel.connecting) {
-    badge.className = 'badge badge-tunnel';
-    btnToggle.className = 'btn btn-secondary';
-    btnToggle.innerText = t('tunnelTurnOff');
-    btnToggle.disabled = false;
-    activeBlock.classList.add('hidden');
-    if (providerRow) providerRow.classList.add('hidden');
-    loadingBlock.classList.remove('hidden');
-    statusText.innerText = t('tunnelConnecting');
-    document.getElementById('tunnelLoadingMsg').innerText = t('startingTunnel');
-  } else if (tunnel.active) {
-    badge.className = 'badge badge-tunnel';
-    btnToggle.className = 'btn btn-danger';
-    btnToggle.innerText = t('tunnelTurnOff');
-    btnToggle.disabled = false;
-    loadingBlock.classList.add('hidden');
-    if (providerRow) providerRow.classList.add('hidden');
-    activeBlock.classList.remove('hidden');
-    statusText.innerText = t('tunnelActive');
-    document.getElementById('tunnelUrlInput').value = tunnel.url || '';
-    document.getElementById('tunnelPinDisplay').innerText = tunnel.pin || '----';
-  } else {
-    badge.className = 'badge badge-tunnel';
-    btnToggle.className = 'btn btn-primary';
-    btnToggle.innerText = t('tunnelTurnOn');
-    btnToggle.disabled = false;
-    activeBlock.classList.add('hidden');
-    if (providerRow) providerRow.classList.remove('hidden');
-    loadingBlock.classList.add('hidden');
-    statusText.innerText = t('tunnelOff');
-  }
-}
-
-// Leaflet Map Initialization using Free OpenStreetMap
-function initAdminMap(homeGeo) {
-  if (typeof L === 'undefined') return;
-  const mapElem = document.getElementById('adminMap');
-  if (!mapElem || mapInstance) return;
-
-  const lat = (homeGeo && homeGeo.lat) || 50.45;
-  const lon = (homeGeo && homeGeo.lon) || 30.52;
-
-  mapInstance = L.map('adminMap', {
-    zoomControl: false,
-    attributionControl: false
-  }).setView([lat, lon], 4);
-
-  L.control.zoom({ position: 'bottomleft' }).addTo(mapInstance);
-
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    subdomains: ['a', 'b', 'c']
-  }).addTo(mapInstance);
-}
-
-// Update markers on the map
-function updateMapMarkers(users, homeGeo) {
-  if (!currentUserIsAdmin) return;
-  if (!mapInstance) initAdminMap(homeGeo);
-  if (!mapInstance) return;
-
-  mapMarkers.forEach((m) => mapInstance.removeLayer(m));
-  mapMarkers = [];
-
-  // Server marker
-  if (homeGeo && homeGeo.lat && homeGeo.lon) {
-    const homeIcon = L.divIcon({
-      className: 'map-custom-icon',
-      html: '<div style="background:#06b6d4; width:16px; height:16px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 10px #06b6d4;"></div>',
-      iconSize: [16, 16],
-      iconAnchor: [8, 8]
-    });
-
-    const homeMarker = L.marker([homeGeo.lat, homeGeo.lon], { icon: homeIcon })
-      .addTo(mapInstance)
-      .bindPopup(`<b>💻 ${t('serverMarker')}</b><br>${homeGeo.city || ''}, ${homeGeo.country || ''}`);
-    mapMarkers.push(homeMarker);
-  }
-
-  // Connected users markers
-  if (users && users.length) {
-    users.forEach((u) => {
-      if (!u.geo || !u.geo.lat || !u.geo.lon) return;
-
-      const jitterLat = u.isLocal ? (Math.random() - 0.5) * 0.05 : 0;
-      const jitterLon = u.isLocal ? (Math.random() - 0.5) * 0.05 : 0;
-      const lat = u.geo.lat + jitterLat;
-      const lon = u.geo.lon + jitterLon;
-
-      const color = u.role === 'admin' ? '#f59e0b' : '#f43f5e';
-      const userIcon = L.divIcon({
-        className: 'map-custom-icon',
-        html: `<div style="background:${color}; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 8px ${color};"></div>`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7]
-      });
-
-      const pingStr = typeof u.ping === 'number' ? `${u.ping} ms` : '< 1 ms';
-      const countryCode = u.geo.countryCode || '';
-
-      let transferInfo = '';
-      if (u.transfers && u.transfers.length > 0) {
-        transferInfo = `<div style="margin-top:6px; padding-top:6px; border-top:1px solid #ddd; font-size:11px;">` +
-          u.transfers.map(tr => `⚡ <b>${tr.type === 'upload' ? t('transferUploading') : t('transferDownloading')}</b>: ${tr.fileName} (${tr.percent}% • ${tr.speedFormatted})`).join('<br>') +
-          `</div>`;
-      }
-
-      const popupContent = `
-        <div style="font-family: sans-serif; font-size: 12px; line-height: 1.5; color:#111;">
-          <strong>${countryCode ? `[${countryCode}] ` : ''}${u.geo.city || ''}, ${u.geo.country || ''}</strong><br>
-          <b>IP:</b> ${u.ip}<br>
-          <b>${t('device')}</b> ${u.device} (${u.os} • ${u.browser})<br>
-          <b>${t('role')}</b> ${u.role === 'admin' ? t('roleAdmin') : t('roleUser')}<br>
-          <b>${t('network')}</b> ${u.isLocal ? t('homeWifi') : t('internet')}<br>
-          <b>${t('ping')}:</b> ${pingStr}
-          ${transferInfo}
-        </div>
-      `;
-
-      const marker = L.marker([lat, lon], { icon: userIcon }).addTo(mapInstance).bindPopup(popupContent);
-      mapMarkers.push(marker);
-    });
-  }
-}
-
-// Render active users in admin panel
-function renderAdminUsers(users) {
-  if (!currentUserIsAdmin) return;
-  const container = document.getElementById('adminUsersList');
-  if (!container) return;
-
-  if (!users || users.length === 0) {
-    container.innerHTML = `<div style="color:var(--text-muted); font-size:13px; padding:10px;">${t('noActiveConnections')}</div>`;
-    return;
-  }
-
-  let localCount = 0;
-  let guestCount = 0;
-  let totalTransfers = 0;
-
-  container.innerHTML = users.map((u) => {
-    if (u.isLocal) localCount++; else guestCount++;
-    const isMe = u.sessionId === mySessionId;
-    const isUserAdmin = u.role === 'admin';
-    const pingStr = typeof u.ping === 'number' ? `${u.ping} ms` : '< 1 ms';
-    const pingClass = getPingClass(u.ping);
-    const countryCode = u.geo?.countryCode || (u.isLocal ? 'LAN' : 'NET');
-
-    let actionBtn = '';
-    if (u.isLocal) {
-      actionBtn = `<span class="badge badge-wifi">${t('localWifiAdmin')}</span>`;
-    } else if (isUserAdmin) {
-      actionBtn = `<button class="btn btn-sm btn-danger" onclick="setUserRole('${u.sessionId}', 'user')">${t('revokeAdmin')}</button>`;
-    } else {
-      actionBtn = `<button class="btn btn-sm btn-promote" onclick="setUserRole('${u.sessionId}', 'admin')">${t('makeAdmin')}</button>`;
-    }
-
-    let transfersHtml = '';
-    const activeTransfers = u.transfers || [];
-    if (activeTransfers.length > 0) {
-      totalTransfers += activeTransfers.length;
-      transfersHtml = `
-        <div class="user-transfers-box">
-          ${activeTransfers.map((tr) => {
-            const isUp = tr.type === 'upload';
-            const icon = isUp ? '⬆️' : '⬇️';
-            const typeLabel = isUp ? t('transferUploading') : t('transferDownloading');
-            const speedText = tr.speedFormatted ? ` • 🚀 ${tr.speedFormatted}` : '';
-            return `
-              <div class="transfer-item ${isUp ? 'transfer-upload' : 'transfer-download'}">
-                <div class="transfer-info">
-                  <span class="transfer-name" title="${tr.fileName}">${icon} <strong>${typeLabel}</strong>: ${tr.fileName}</span>
-                  <span class="transfer-stats"><strong>${tr.percent}%</strong>${speedText}</span>
-                </div>
-                <div class="transfer-bar-bg">
-                  <div class="transfer-bar-fill ${isUp ? 'fill-upload' : 'fill-download'}" style="width: ${tr.percent}%;"></div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    } else {
-      transfersHtml = `<div class="user-idle-status">💤 ${t('idle')}</div>`;
-    }
-
-    return `
-      <div class="user-card">
-        <div class="user-card-header">
-          <div class="user-identity">
-            <span class="country-pill">${countryCode}</span>
-            <div>
-              <div class="user-ip">${u.ip} ${isMe ? `<span style="color:var(--accent-cyan); font-size:11px;">${t('you')}</span>` : ''}</div>
-              <div class="user-city">${u.geo?.city || 'Local Network'}, ${u.geo?.country || ''}</div>
-            </div>
-          </div>
-          <span class="role-badge ${isUserAdmin ? 'role-admin' : ''}">${isUserAdmin ? t('roleAdmin') : t('roleUser')}</span>
-        </div>
-        <div class="user-details">
-          <div class="user-meta-row">
-            <span>📱 ${u.device} • ${u.os} • ${u.browser}</span>
-            <span class="user-ping-pill ${pingClass}">📶 ${pingStr}</span>
-          </div>
-          <div style="font-size:11px; color:var(--text-muted);">${t('connectedAt')} ${new Date(u.connectedAt).toLocaleTimeString()}</div>
-          ${transfersHtml}
-        </div>
-        <div class="user-actions">
-          ${actionBtn}
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  const statActiveCount = document.getElementById('statActiveCount');
-  if (statActiveCount) statActiveCount.innerText = users.length;
-  const statLocalCount = document.getElementById('statLocalCount');
-  if (statLocalCount) statLocalCount.innerText = localCount;
-  const statGuestCount = document.getElementById('statGuestCount');
-  if (statGuestCount) statGuestCount.innerText = guestCount;
-  const statTransferCount = document.getElementById('statTransferCount');
-  if (statTransferCount) statTransferCount.innerText = totalTransfers;
-}
-
-// Appoint or revoke user admin role
-async function setUserRole(sessionId, role) {
-  await fetch('/api/admin/promote-user', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ sessionId, role })
-  });
-}
-
-// Toggle distribution for file or folder (Admin only)
-async function toggleDistribution(itemPath) {
-  await fetch('/api/files/toggle-distribution', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ path: itemPath })
-  });
-}
-
-// Render files & folders list
-function renderFiles(items) {
-  const container = document.getElementById('filesList');
-  if (!items || items.length === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 30px; color: var(--text-muted);">${t('emptyShared')}</div>`;
-    return;
-  }
-
+  const admin = state.isAdmin;
   container.innerHTML = items.map((item) => {
-    const isDist = item.isDistributed !== false;
-    const isDir = item.isDir === true;
+    const p = escapeHtml(item.path);
+    const name = escapeHtml(item.name);
+    const selected = state.selection.has(item.path);
+    const badges = [
+      admin ? (item.hidden
+        ? `<span class="file-status-badge badge-hidden">${escapeHtml(t('hidden'))}</span>`
+        : `<span class="file-status-badge badge-distributed">${escapeHtml(t('distributing'))}</span>`) : '',
+      item.mine && state.root === 'download' ? `<span class="file-status-badge badge-mine">${escapeHtml(t('mine'))}</span>` : ''
+    ].join('');
 
-    // Distribution badge (Admin only)
-    const distBadge = currentUserIsAdmin
-      ? (isDist
-          ? `<span class="file-status-badge badge-distributed">${t('distributing')}</span>`
-          : `<span class="file-status-badge badge-hidden">${t('hidden')}</span>`)
-      : '';
+    const adminButtons = admin ? `
+      <button class="btn btn-secondary btn-sm" data-act="rename" title="${escapeHtml(t('rename'))}">✏️</button>
+      ${state.root === 'download' ? `<button class="btn-toggle-dist" data-act="publish" title="${escapeHtml(t('bulkPublish'))}">📤</button>` : ''}
+      <button class="btn-toggle-dist" data-act="toggle-hidden">${escapeHtml(item.hidden ? t('distribute') : t('hide'))}</button>
+      <button class="btn btn-danger" data-act="delete" title="${escapeHtml(t('bulkDelete'))}">✕</button>` : '';
 
-    // Distribution toggle button (Admin only)
-    const distBtn = currentUserIsAdmin
-      ? `<button class="btn-toggle-dist" onclick="toggleDistribution('${item.relPath.replace(/'/g, "\\'")}')" title="${isDist ? t('hide') : t('distribute')}">${isDist ? t('hide') : t('distribute')}</button>`
-      : '';
+    const sub = item.isDir
+      ? `📁 ${escapeHtml(t('itemsCount', { count: item.count || 0 }))}${item.sizeFormatted ? ` • ${escapeHtml(item.sizeFormatted)}` : ''} • ${new Date(item.mtime).toLocaleDateString()}`
+      : `${escapeHtml(item.sizeFormatted)} • ${new Date(item.mtime).toLocaleString()}`;
 
-    // Deletion button (Strictly Administrator only! Regular users cannot delete)
-    const deleteBtn = currentUserIsAdmin
-      ? `<button class="btn btn-danger" onclick="deleteItem('${item.relPath.replace(/'/g, "\\'")}', ${isDir}, '${item.name.replace(/'/g, "\\'")}')" title="Delete">✕</button>`
-      : '';
-
-    // Rename button (Available to modify folders/files)
-    const renameBtn = `<button class="btn btn-secondary btn-sm" onclick="openRenameModal('${item.relPath.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')" title="${t('rename')}">✏️</button>`;
-
-    if (isDir) {
-      const itemsLabel = t('itemsCount').replace('{count}', item.itemCount || 0);
-      return `
-        <div class="file-item folder-item">
-          <div class="file-meta">
-            <div class="file-icon" style="cursor:pointer;" onclick="openFolder('${item.relPath.replace(/'/g, "\\'")}')">📁</div>
-            <div>
-              <div class="file-name">
-                <span class="folder-name-link" onclick="openFolder('${item.relPath.replace(/'/g, "\\'")}')" title="${item.name}">${item.name}</span>
-                ${distBadge}
-              </div>
-              <div class="file-sub">📁 ${itemsLabel} • ${item.sizeFormatted} • ${new Date(item.mtime).toLocaleDateString()}</div>
-            </div>
-          </div>
-          <div class="file-actions">
-            <button class="btn btn-primary" onclick="openFolder('${item.relPath.replace(/'/g, "\\'")}')">▶️ ${t('open')}</button>
-            ${renameBtn}
-            ${distBtn}
-            ${deleteBtn}
-          </div>
-        </div>
-      `;
-    }
+    const mainButtons = item.isDir
+      ? `<button class="btn btn-primary" data-act="open">▶️ ${escapeHtml(t('open'))}</button>
+         <button class="btn btn-secondary" data-act="zip">${escapeHtml(t('downloadZip'))}</button>`
+      : `<a href="${escapeHtml(itemHref(state.root, item.path))}" download class="btn btn-primary">${escapeHtml(t('download'))}</a>
+         <button class="btn btn-secondary" data-act="link">${escapeHtml(t('tunnelLink'))}</button>`;
 
     return `
-      <div class="file-item">
+      <div class="file-item${item.isDir ? ' folder-item' : ''}${selected ? ' is-selected' : ''}${item.hidden ? ' is-hidden' : ''}" data-path="${p}" data-dir="${item.isDir ? 1 : 0}">
+        <label class="row-check"><input type="checkbox" data-act="select"${selected ? ' checked' : ''}></label>
         <div class="file-meta">
-          <div class="file-icon">${getFileIcon(item.ext)}</div>
-          <div>
-            <div class="file-name" title="${item.name}">
-              ${item.name}
-              ${distBadge}
+          <div class="file-icon"${item.isDir ? ' data-act="open"' : ''}>${getFileIcon(item.ext)}</div>
+          <div class="file-text">
+            <div class="file-name" title="${name}">
+              ${item.isDir ? `<span class="folder-name-link" data-act="open">${name}</span>` : name}
+              ${badges}
             </div>
-            <div class="file-sub">${item.sizeFormatted} • ${new Date(item.mtime).toLocaleTimeString()}</div>
+            <div class="file-sub">${sub}</div>
           </div>
         </div>
-        <div class="file-actions">
-          <a href="/api/download/${encodeURIComponent(item.relPath)}" download class="btn btn-primary">${t('download')}</a>
-          <button class="btn btn-secondary" onclick="copyDownloadUrl('${item.relPath.replace(/'/g, "\\'")}')">${t('tunnelLink')}</button>
-          ${renameBtn}
-          ${distBtn}
-          ${deleteBtn}
-        </div>
-      </div>
-    `;
+        <div class="file-actions">${mainButtons}${adminButtons}</div>
+      </div>`;
   }).join('');
 }
 
-// Search files filter within current folder
-document.getElementById('searchInput').addEventListener('input', (e) => {
-  const query = e.target.value.toLowerCase();
-  const filtered = currentFiles.filter((f) => f.name.toLowerCase().includes(query));
-  renderFiles(filtered);
+function renderBulkBar() {
+  const items = visibleItems();
+  const count = state.selection.size;
+  const all = $('selectAll');
+  all.checked = items.length > 0 && items.every((i) => state.selection.has(i.path));
+  all.indeterminate = count > 0 && !all.checked;
+  all.disabled = !items.length;
+
+  $('bulkCount').textContent = t('selectedCount', { count });
+  $('bulkCount').classList.toggle('hidden', !count);
+  $('bulkActions').classList.toggle('hidden', !count);
+  for (const el of document.querySelectorAll('#bulkActions .admin-only')) el.classList.toggle('hidden', !state.isAdmin);
+  $('btnBulkPublish').classList.toggle('hidden', !state.isAdmin || state.root !== 'download');
+}
+
+// Event delegation for the list and breadcrumbs (no inline handlers, no HTML injection).
+$('filesList').addEventListener('click', (e) => {
+  const actEl = e.target.closest('[data-act]');
+  const row = e.target.closest('.file-item');
+  if (!actEl || !row) return;
+  const rel = row.dataset.path;
+  const item = state.items.find((i) => i.path === rel);
+  if (!item) return;
+  switch (actEl.dataset.act) {
+    case 'select':
+      if (actEl.checked) state.selection.add(rel); else state.selection.delete(rel);
+      row.classList.toggle('is-selected', actEl.checked);
+      renderBulkBar();
+      break;
+    case 'open': openFolder(rel); break;
+    case 'zip': downloadSelection([rel]); break;
+    case 'link': copyToClipboard(`${location.origin}${itemUrl(state.root, rel)}`, t('directLinkCopied')); break;
+    case 'rename': openRenameModal(rel, item.name); break;
+    case 'toggle-hidden': setHidden([rel], !item.hidden); break;
+    case 'delete': deleteItems([rel], item); break;
+    case 'publish': publishItems([rel]); break;
+    default:
+  }
 });
 
-// PayPal Donate Modal
-function openDonateModal() {
-  const modal = document.getElementById('donateModal');
-  if (modal) modal.classList.remove('hidden');
+$('breadcrumbsBar').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act="open"]');
+  if (el) openFolder(el.dataset.path);
+});
+
+$('rootTabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.root-tab');
+  if (tab) switchRoot(tab.dataset.root);
+});
+
+$('selectAll').addEventListener('change', (e) => {
+  for (const i of visibleItems()) {
+    if (e.target.checked) state.selection.add(i.path); else state.selection.delete(i.path);
+  }
+  renderFiles();
+  renderBulkBar();
+});
+
+$('bulkActions').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-bulk]');
+  if (!btn) return;
+  const paths = [...state.selection];
+  switch (btn.dataset.bulk) {
+    case 'download': downloadSelection(paths); break;
+    case 'delete': deleteItems(paths); break;
+    case 'hide': setHidden(paths, true); break;
+    case 'show': setHidden(paths, false); break;
+    case 'publish': publishItems(paths); break;
+    case 'clear':
+      state.selection.clear();
+      renderFiles();
+      renderBulkBar();
+      break;
+    default:
+  }
+});
+
+$('searchInput').addEventListener('input', (e) => {
+  state.filter = e.target.value;
+  renderFiles();
+  renderBulkBar();
+});
+
+function triggerDownload(url) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
-function closeDonateModal() {
-  const modal = document.getElementById('donateModal');
-  if (modal) modal.classList.add('hidden');
-}
-
-function copyDonateEmail() {
-  navigator.clipboard.writeText('mercooler666@gmail.com');
-  alert(t('emailCopied'));
-}
-
-const btnCopyDonateEmail = document.getElementById('btnCopyDonateEmail');
-if (btnCopyDonateEmail) {
-  btnCopyDonateEmail.addEventListener('click', copyDonateEmail);
-}
-
-// Create Folder Modal Handling (1-Click Creation)
-const btnNewFolder = document.getElementById('btnNewFolder');
-if (btnNewFolder) {
-  btnNewFolder.addEventListener('click', () => {
-    openFolderModal();
-  });
-}
-
-function openFolderModal() {
-  const modal = document.getElementById('folderModal');
-  const input = document.getElementById('folderNameInput');
-  modal.classList.remove('hidden');
-  input.value = 'New Folder';
-  setTimeout(() => {
-    input.focus();
-    input.select();
-  }, 100);
-}
-
-function closeFolderModal() {
-  document.getElementById('folderModal').classList.add('hidden');
-}
-
-async function submitCreateFolder() {
-  const input = document.getElementById('folderNameInput');
-  const name = input.value.trim();
-  if (!name) return;
+async function downloadSelection(paths) {
+  if (!paths.length) return;
+  const root = state.root;
+  const only = paths.length === 1 ? state.items.find((i) => i.path === paths[0]) : null;
+  if (only && !only.isDir) return triggerDownload(itemHref(root, only.path));
 
   try {
-    const res = await fetch('/api/folders/create', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(savedPin ? { 'x-dispenser-pin': savedPin } : {})
-      },
-      body: JSON.stringify({
-        parentFolder: currentFolder,
-        folderName: name
-      })
-    });
-    if (res.ok) {
-      closeFolderModal();
-      fetchFiles(currentFolder);
-    } else {
-      const err = await res.json();
-      alert(err.error || 'Failed to create folder');
+    if (serverStatus && serverStatus.isExternal) {
+      // Internet: avoid one huge ZIP stream that a tunnel may cut.
+      if (window.showDirectoryPicker && window.isSecureContext) return await downloadToFolder(root, paths);
+      const list = await api('POST', '/api/collect', { root, paths });
+      if (useResumable() && list.files.length <= 20) {
+        for (const f of list.files) {
+          triggerDownload(itemHref(root, f.path));
+          await new Promise((r) => setTimeout(r, 400));
+        }
+        return;
+      }
     }
+    toast(t('zipPreparing'));
+    const res = await api('POST', '/api/zip', { root, paths });
+    triggerDownload(res.url);
   } catch (e) {
-    alert('Error creating folder: ' + e.message);
+    if (e.name === 'AbortError') return; // folder picker dismissed / cancelled
+    alert(`${t('error')}: ${e.message}`);
   }
 }
 
-document.getElementById('btnSubmitFolder').addEventListener('click', submitCreateFolder);
-document.getElementById('folderNameInput').addEventListener('keydown', (e) => {
+// Chrome/Edge: write the selection (with its folder structure) straight into a folder the
+// user picks, every file fetched as resumable ranges. Survives tunnel hiccups and reconnects.
+let downloadAbort = null;
+async function downloadToFolder(root, paths) {
+  const dirHandle = await window.showDirectoryPicker({ id: 'idispenser', mode: 'readwrite' });
+  const list = await api('POST', '/api/collect', { root, paths });
+  const box = $('downloadProgress');
+  const totalBytes = list.totalBytes || 1;
+  let doneBytes = 0;
+  let sample = { time: Date.now(), bytes: 0 };
+  let speed = 0;
+  downloadAbort = new AbortController();
+  box.classList.remove('hidden');
+
+  const render = (index, name) => {
+    const now = Date.now();
+    const dt = (now - sample.time) / 1000;
+    if (dt >= 0.7) {
+      const inst = (doneBytes - sample.bytes) / dt;
+      speed = speed ? speed * 0.6 + inst * 0.4 : inst;
+      sample = { time: now, bytes: doneBytes };
+    }
+    const pct = Math.min(100, Math.floor((doneBytes / totalBytes) * 100));
+    $('downloadBar').style.width = `${pct}%`;
+    $('downloadName').textContent = `⬇️ (${index}/${list.files.length}) ${name}`;
+    $('downloadStats').textContent = `${pct}% • ${(doneBytes / 1048576).toFixed(1)}/${(totalBytes / 1048576).toFixed(1)} MB • 🚀 ${(speed / 1048576).toFixed(1)} MB/s`;
+  };
+
+  try {
+    for (let i = 0; i < list.files.length; i++) {
+      const f = list.files[i];
+      const parts = f.name.split('/');
+      let dir = dirHandle;
+      for (const part of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(part, { create: true });
+      const fileHandle = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+      const writable = await fileHandle.createWritable();
+      render(i + 1, f.name);
+      const url = itemUrl(root, f.path);
+      const meta = f.size ? await rangedProbe(url) : null;
+      if (!meta) {
+        const res = await fetch(url, { credentials: 'same-origin' });
+        await res.body.pipeTo(writable, { signal: downloadAbort.signal });
+        doneBytes += f.size;
+      } else {
+        await rangedStream(url, meta, (n) => { doneBytes += n; render(i + 1, f.name); })
+          .pipeTo(writable, { signal: downloadAbort.signal });
+      }
+    }
+    $('downloadStats').textContent = `100% • ✅`;
+    $('downloadBar').style.width = '100%';
+  } finally {
+    downloadAbort = null;
+    setTimeout(() => box.classList.add('hidden'), 2500);
+  }
+}
+
+$('btnCancelDownload').addEventListener('click', () => {
+  if (downloadAbort) downloadAbort.abort();
+});
+
+async function deleteItems(paths, single) {
+  if (!paths.length) return;
+  let msg;
+  if (single) msg = (single.isDir ? t('deleteFolderConfirm') : t('deleteConfirm')).replace('{name}', single.name);
+  else msg = t('deleteManyConfirm', { count: paths.length });
+  if (!confirm(msg)) return;
+  try {
+    const res = await api('POST', '/api/items/delete', { root: state.root, paths });
+    reportResults(res.results);
+    for (const p of paths) state.selection.delete(p);
+    fetchFiles();
+  } catch (e) {
+    alert(`${t('deleteError')}: ${e.message}`);
+  }
+}
+
+async function setHidden(paths, hidden) {
+  try {
+    await api('POST', '/api/items/visibility', { root: state.root, paths, hidden });
+    fetchFiles();
+  } catch (e) {
+    alert(`${t('error')}: ${e.message}`);
+  }
+}
+
+async function publishItems(paths) {
+  if (!confirm(t('publishConfirm', { count: paths.length, folder: rootLabel('share') }))) return;
+  try {
+    const res = await api('POST', '/api/items/move', { fromRoot: 'download', paths, toRoot: 'share', toFolder: '' });
+    reportResults(res.results);
+    for (const p of paths) state.selection.delete(p);
+    fetchFiles();
+  } catch (e) {
+    alert(`${t('error')}: ${e.message}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Folder / rename modals
+// ---------------------------------------------------------------------------
+$('btnNewFolder').addEventListener('click', () => {
+  $('folderModal').classList.remove('hidden');
+  const input = $('folderNameInput');
+  input.value = 'New Folder';
+  setTimeout(() => { input.focus(); input.select(); }, 50);
+});
+
+function closeFolderModal() { $('folderModal').classList.add('hidden'); }
+
+async function submitCreateFolder() {
+  const name = $('folderNameInput').value.trim();
+  if (!name) return;
+  try {
+    await api('POST', '/api/folders', { root: state.root, parent: state.folder, name });
+    closeFolderModal();
+    fetchFiles();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+$('btnSubmitFolder').addEventListener('click', submitCreateFolder);
+$('folderNameInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') submitCreateFolder();
   if (e.key === 'Escape') closeFolderModal();
 });
 
-// Rename Modal Handling
-let renameTargetRelPath = '';
-
-function openRenameModal(relPath, currentName) {
-  renameTargetRelPath = relPath;
-  const modal = document.getElementById('renameModal');
-  const input = document.getElementById('renameInput');
-  modal.classList.remove('hidden');
+let renameTarget = '';
+function openRenameModal(rel, currentName) {
+  renameTarget = rel;
+  $('renameModal').classList.remove('hidden');
+  const input = $('renameInput');
   input.value = currentName;
   setTimeout(() => {
     input.focus();
-    input.select();
-  }, 100);
+    const dot = currentName.lastIndexOf('.');
+    input.setSelectionRange(0, dot > 0 ? dot : currentName.length);
+  }, 50);
 }
-
 function closeRenameModal() {
-  document.getElementById('renameModal').classList.add('hidden');
-  renameTargetRelPath = '';
+  $('renameModal').classList.add('hidden');
+  renameTarget = '';
 }
-
 async function submitRename() {
-  const input = document.getElementById('renameInput');
-  const newName = input.value.trim();
-  if (!newName || !renameTargetRelPath) return;
-
+  const name = $('renameInput').value.trim();
+  if (!name || !renameTarget) return;
   try {
-    const res = await fetch('/api/items/rename', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(savedPin ? { 'x-dispenser-pin': savedPin } : {})
-      },
-      body: JSON.stringify({
-        oldRelPath: renameTargetRelPath,
-        newName
-      })
-    });
-    if (res.ok) {
-      closeRenameModal();
-      fetchFiles(currentFolder);
-    } else {
-      const err = await res.json();
-      alert(err.error || 'Failed to rename item');
-    }
+    await api('POST', '/api/items/rename', { root: state.root, path: renameTarget, name });
+    state.selection.delete(renameTarget);
+    closeRenameModal();
+    fetchFiles();
   } catch (e) {
-    alert('Error renaming item: ' + e.message);
+    alert(e.message);
   }
 }
-
-document.getElementById('btnSubmitRename').addEventListener('click', submitRename);
-document.getElementById('renameInput').addEventListener('keydown', (e) => {
+$('btnSubmitRename').addEventListener('click', submitRename);
+$('renameInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') submitRename();
   if (e.key === 'Escape') closeRenameModal();
 });
 
-// Delete Item (File or Folder, Admin Only)
-async function deleteItem(relPath, isDir, name) {
-  const confirmMsg = isDir
-    ? t('deleteFolderConfirm').replace('{name}', name)
-    : t('deleteConfirm').replace('{name}', name);
+// ---------------------------------------------------------------------------
+// Uploads: resumable, parallel chunks, retries with backoff
+// ---------------------------------------------------------------------------
+const uploadQueue = [];
+let activeUpload = null;
 
-  if (!confirm(confirmMsg)) return;
-
-  try {
-    const res = await fetch(`/api/items?path=${encodeURIComponent(relPath)}`, {
-      method: 'DELETE',
-      headers: savedPin ? { 'x-dispenser-pin': savedPin } : {}
-    });
-    if (res.ok) {
-      fetchFiles(currentFolder);
-    } else {
-      const err = await res.json();
-      alert(err.error || t('deleteError'));
-    }
-  } catch (e) {
-    alert(t('deleteError') + ': ' + e.message);
-  }
+function uploadTarget() {
+  if (state.root === 'share' && !state.isAdmin) return { root: 'download', folder: '' };
+  return { root: state.root, folder: state.folder };
 }
 
-// Toggle tunnel button
-const btnToggleTunnel = document.getElementById('btnToggleTunnel');
-if (btnToggleTunnel) {
-  btnToggleTunnel.addEventListener('click', async () => {
-    const providerSelect = document.getElementById('tunnelProviderSelect');
-    const provider = providerSelect ? providerSelect.value : 'serveo';
-    await fetch('/api/tunnel/toggle', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ provider })
-    });
-  });
+function updateDropSubtitle() {
+  const el = $('dropSubtitle');
+  if (!el) return;
+  const target = uploadTarget();
+  const where = target.root === 'download' && !state.isAdmin
+    ? t('uploadTargetInbox')
+    : `${t('uploadTarget')} ${rootLabel(target.root)}${target.folder ? ` / ${target.folder}` : ''}`;
+  el.innerHTML = `${escapeHtml(t('dropSubtitle'))} • <strong>${escapeHtml(where)}</strong>`;
 }
 
-// Drag & drop upload with Chunking Engine (5MB slices) directly into current folder
-const dropzone = document.getElementById('dropzone');
-const fileInput = document.getElementById('fileInput');
-
-dropzone.addEventListener('click', () => fileInput.click());
+const dropzone = $('dropzone');
+const fileInput = $('fileInput');
+dropzone.addEventListener('click', (e) => {
+  if (e.target.closest('#uploadProgressContainer')) return;
+  fileInput.click();
+});
 dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
 dropzone.addEventListener('drop', (e) => {
   e.preventDefault();
   dropzone.classList.remove('dragover');
-  if (e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files);
+  if (e.dataTransfer.files.length) enqueueUploads(e.dataTransfer.files);
 });
 fileInput.addEventListener('change', () => {
-  if (fileInput.files.length) uploadFiles(fileInput.files);
+  if (fileInput.files.length) enqueueUploads(fileInput.files);
+  fileInput.value = '';
+});
+$('btnCancelUpload').addEventListener('click', (e) => {
+  e.stopPropagation();
+  cancelUploads();
 });
 
-const CHUNK_SIZE = 5 * 1024 * 1024; // 5 MB chunks
+window.addEventListener('beforeunload', (e) => {
+  if (activeUpload || uploadQueue.length) {
+    e.preventDefault();
+    e.returnValue = t('leaveWarning');
+  }
+});
 
-async function uploadFiles(fileList) {
-  if (!fileList || !fileList.length) return;
+function enqueueUploads(fileList) {
+  const target = uploadTarget();
+  for (const file of fileList) uploadQueue.push({ file, ...target });
+  if (target.root !== state.root) switchRoot(target.root);
+  if (!activeUpload) processQueue();
+  else renderUploadQueue();
+}
 
-  const progressContainer = document.getElementById('uploadProgressContainer');
-  const progressBar = document.getElementById('uploadProgressBar');
-  const uploadSpeed = document.getElementById('uploadSpeed');
-  const uploadFileName = document.getElementById('uploadFileName');
+function cancelUploads() {
+  uploadQueue.length = 0;
+  if (activeUpload) activeUpload.cancel();
+}
 
-  progressContainer.classList.remove('hidden');
+function renderUploadQueue() {
+  if (activeUpload) activeUpload.render();
+}
 
-  const files = Array.from(fileList);
-  const totalFiles = files.length;
-  const targetFolder = currentFolder; // Capture target folder at upload start
-
-  for (let fIdx = 0; fIdx < totalFiles; fIdx++) {
-    const file = files[fIdx];
-    const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
-    const totalChunks = Math.ceil(file.size / CHUNK_SIZE) || 1;
-
-    let uploadedBytes = 0;
-    let lastTime = Date.now();
-    let lastLoaded = 0;
-
-    uploadFileName.innerText = `${t('uploading')} (${fIdx + 1}/${totalFiles}) ${file.name}`;
-    uploadSpeed.innerText = `0% • 0 MB / ${(file.size / (1024 * 1024)).toFixed(1)} MB`;
-
-    for (let cIdx = 0; cIdx < totalChunks; cIdx++) {
-      const start = cIdx * CHUNK_SIZE;
-      const end = Math.min(start + CHUNK_SIZE, file.size);
-      const chunkBlob = file.slice(start, end);
-      const chunkBytes = end - start;
-
-      let attempt = 0;
-      let success = false;
-      let lastError = null;
-
-      while (attempt < 3 && !success) {
-        attempt++;
-        try {
-          if (attempt > 1) {
-            uploadSpeed.innerText = `⚠️ ${t('retrying')} (${attempt}/3)`;
-          }
-
-          await new Promise((resolve, reject) => {
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', '/api/upload-chunk');
-            if (savedPin) xhr.setRequestHeader('x-dispenser-pin', savedPin);
-
-            xhr.upload.onprogress = (e) => {
-              if (e.lengthComputable) {
-                const totalLoaded = uploadedBytes + e.loaded;
-                const percent = Math.min(99, Math.round((totalLoaded / file.size) * 100));
-                progressBar.style.width = percent + '%';
-
-                const now = Date.now();
-                const diffTime = (now - lastTime) / 1000;
-                if (diffTime >= 0.4) {
-                  const bytesDiff = totalLoaded - lastLoaded;
-                  const speedBps = bytesDiff / diffTime;
-                  const speedMbps = (speedBps / (1024 * 1024)).toFixed(1);
-
-                  const remainingBytes = file.size - totalLoaded;
-                  const etaSec = speedBps > 0 ? Math.ceil(remainingBytes / speedBps) : 0;
-                  const etaText = etaSec > 60 ? `${Math.ceil(etaSec / 60)}m` : `${etaSec}s`;
-
-                  const loadedMb = (totalLoaded / (1024 * 1024)).toFixed(1);
-                  const totalMb = (file.size / (1024 * 1024)).toFixed(1);
-
-                  uploadSpeed.innerText = `${percent}% (${loadedMb}/${totalMb} MB) • 🚀 ${speedMbps} MB/s • ~${etaText} ${t('remaining')}`;
-
-                  lastTime = now;
-                  lastLoaded = totalLoaded;
-                }
-              }
-            };
-
-            xhr.onload = () => {
-              if (xhr.status >= 200 && xhr.status < 300) {
-                resolve(xhr.response);
-              } else {
-                reject(new Error(`Server HTTP ${xhr.status}`));
-              }
-            };
-
-            xhr.onerror = () => reject(new Error('Network error'));
-            xhr.ontimeout = () => reject(new Error('Timeout'));
-            xhr.timeout = 90000;
-
-            const formData = new FormData();
-            formData.append('uploadId', uploadId);
-            formData.append('fileName', file.name);
-            formData.append('folder', targetFolder);
-            formData.append('chunkIndex', cIdx);
-            formData.append('totalChunks', totalChunks);
-            formData.append('chunkSize', CHUNK_SIZE);
-            formData.append('totalSize', file.size);
-            formData.append('chunk', chunkBlob, 'chunk.bin');
-
-            xhr.send(formData);
-          });
-
-          uploadedBytes += chunkBytes;
-          success = true;
-        } catch (err) {
-          lastError = err;
-          console.warn(`Chunk ${cIdx + 1}/${totalChunks} attempt ${attempt} failed:`, err);
-          if (attempt < 3) {
-            await new Promise((r) => setTimeout(r, 1200));
-          }
-        }
+async function processQueue() {
+  const box = $('uploadProgressContainer');
+  box.classList.remove('hidden');
+  let total = uploadQueue.length;
+  let index = 0;
+  while (uploadQueue.length) {
+    const job = uploadQueue.shift();
+    index++;
+    total = Math.max(total, index + uploadQueue.length);
+    activeUpload = new ChunkedUpload(job, index, () => index + uploadQueue.length);
+    try {
+      await activeUpload.run();
+    } catch (e) {
+      if (e.name === 'AbortError') {
+        $('uploadSpeed').textContent = t('uploadCancelled');
+        break;
       }
-
-      if (!success) {
-        alert(`${t('uploadFailed')}: ${file.name}\n${lastError ? lastError.message : ''}`);
-        progressContainer.classList.add('hidden');
-        progressBar.style.width = '0%';
-        return;
-      }
+      alert(`${t('uploadFailed')}: ${job.file.name}\n${e.message}`);
     }
+  }
+  activeUpload = null;
+  setTimeout(() => {
+    if (activeUpload) return;
+    box.classList.add('hidden');
+    $('uploadProgressBar').style.width = '0%';
+  }, 1500);
+  fetchFiles();
+}
 
-    progressBar.style.width = '100%';
-    uploadSpeed.innerText = `100% • ${t('uploadSuccess')}`;
+class ChunkedUpload {
+  constructor(job, position, getTotal) {
+    this.job = job;
+    this.file = job.file;
+    this.position = position;
+    this.getTotal = getTotal;
+    this.cancelled = false;
+    this.xhrs = new Set();
+    this.inflight = new Map();
+    this.doneBytes = 0;
+    this.lastSample = { time: Date.now(), bytes: 0 };
+    this.speed = 0;
+    this.status = '';
+    const external = serverStatus ? serverStatus.isExternal : false;
+    // Over the internet: small requests that finish well within tunnel time limits
+    // (Serveo cuts any request after ~10 s and caps bandwidth at ~1 MB/s). Parallelism
+    // starts at 4 and drops to 1 if requests keep breaking, so each one gets the whole
+    // bandwidth and finishes in time. On the LAN: big chunks.
+    this.chunkSize = (external ? 2 : 16) * 1024 * 1024;
+    this.concurrency = external ? 4 : 3;
+    this.allowed = this.concurrency;
+    this.workers = 0;
   }
 
-  setTimeout(() => {
-    progressContainer.classList.add('hidden');
-    progressBar.style.width = '0%';
-    fetchFiles(currentFolder);
-  }, 1200);
+  cancel() {
+    this.cancelled = true;
+    for (const xhr of this.xhrs) xhr.abort();
+    if (this.id) api('DELETE', `/api/uploads/${this.id}`).catch(() => {});
+  }
+
+  checkCancelled() {
+    if (this.cancelled) {
+      const err = new Error('cancelled');
+      err.name = 'AbortError';
+      throw err;
+    }
+  }
+
+  chunkLength(i) {
+    return Math.min(this.chunkSize, this.file.size - i * this.chunkSize);
+  }
+
+  render() {
+    const size = this.file.size || 1;
+    let loaded = this.doneBytes;
+    for (const v of this.inflight.values()) loaded += v;
+    loaded = Math.min(loaded, size);
+    const pct = this.file.size ? Math.floor((loaded / size) * 100) : 100;
+
+    const now = Date.now();
+    const dt = (now - this.lastSample.time) / 1000;
+    if (dt >= 0.7) {
+      const instant = Math.max(0, (loaded - this.lastSample.bytes) / dt);
+      this.speed = this.speed ? this.speed * 0.6 + instant * 0.4 : instant;
+      this.lastSample = { time: now, bytes: loaded };
+    }
+    const mb = (b) => (b / 1048576).toFixed(1);
+    const eta = this.speed > 0 ? Math.ceil((size - loaded) / this.speed) : 0;
+    const etaText = eta > 3600 ? `${Math.floor(eta / 3600)}h ${Math.ceil((eta % 3600) / 60)}m` : eta > 60 ? `${Math.ceil(eta / 60)}m` : `${eta}s`;
+
+    $('uploadProgressBar').style.width = `${pct}%`;
+    $('uploadFileName').textContent = `${t('uploading')} (${this.position}/${this.getTotal()}) ${this.file.name}`;
+    $('uploadSpeed').textContent = this.status ||
+      `${pct}% (${mb(loaded)}/${mb(size)} MB) • 🚀 ${mb(this.speed)} MB/s • ~${etaText} ${t('remaining')}`;
+  }
+
+  async run() {
+    this.render();
+    const session = await this.withRetry(() => api('POST', '/api/uploads', {
+      root: this.job.root,
+      folder: this.job.folder,
+      name: this.file.name,
+      size: this.file.size,
+      lastModified: this.file.lastModified,
+      chunkSize: this.chunkSize
+    }));
+    this.id = session.id;
+    this.chunkSize = session.chunkSize;
+    const received = new Set(session.received);
+    for (const i of received) this.doneBytes += this.chunkLength(i);
+
+    const pending = [];
+    for (let i = 0; i < session.totalChunks; i++) if (!received.has(i)) pending.push(i);
+
+    const worker = async () => {
+      this.workers++;
+      try {
+        while (pending.length) {
+          this.checkCancelled();
+          if (this.workers > this.allowed) return; // back off after repeated breaks
+          const index = pending.shift();
+          await this.withRetry(() => this.sendChunk(index));
+          this.doneBytes += this.chunkLength(index);
+          this.inflight.delete(index);
+          this.render();
+        }
+      } finally {
+        this.workers--;
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(this.concurrency, pending.length) }, worker));
+    this.checkCancelled();
+
+    await this.withRetry(() => api('POST', `/api/uploads/${this.id}/complete`, {}));
+    this.status = `100% • ${t('uploadSuccess')}`;
+    $('uploadProgressBar').style.width = '100%';
+    this.render();
+  }
+
+  sendChunk(index) {
+    return new Promise((resolve, reject) => {
+      const start = index * this.chunkSize;
+      const blob = this.file.slice(start, start + this.chunkLength(index));
+      const xhr = new XMLHttpRequest();
+      this.xhrs.add(xhr);
+      xhr.open('PUT', `/api/uploads/${this.id}/${index}`);
+      xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+      xhr.timeout = 180000;
+      xhr.upload.onprogress = (e) => {
+        this.inflight.set(index, e.loaded);
+        this.render();
+      };
+      const fail = (message, status) => {
+        this.xhrs.delete(xhr);
+        this.inflight.delete(index);
+        const err = new Error(message);
+        err.status = status;
+        reject(err);
+      };
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          this.xhrs.delete(xhr);
+          return resolve();
+        }
+        let msg = `HTTP ${xhr.status}`;
+        try { msg = JSON.parse(xhr.responseText).error || msg; } catch (_) { /* not json */ }
+        fail(msg, xhr.status);
+      };
+      xhr.onerror = () => fail('Network error', 0);
+      xhr.ontimeout = () => fail('Timeout', 0);
+      xhr.onabort = () => fail('Aborted', -1);
+      xhr.send(blob);
+    });
+  }
+
+  // Network errors, tunnel reconnects and 5xx are retried with exponential backoff
+  // (up to ~5 minutes in total); client errors (4xx) fail immediately.
+  async withRetry(fn) {
+    for (let attempt = 1; ; attempt++) {
+      this.checkCancelled();
+      try {
+        const result = await fn();
+        if (this.status) {
+          this.status = '';
+          this.render();
+        }
+        return result;
+      } catch (e) {
+        this.checkCancelled();
+        const retryable = !e.status || e.status >= 500 || e.status === 409 || e.status === 429;
+        if (!retryable || attempt >= 12) throw e;
+        if (!e.status) this.allowed = Math.max(1, this.allowed - 1); // connection broke: fewer parallel requests
+        const delay = Math.min(30000, 1000 * 2 ** (attempt - 1));
+        this.status = `⚠️ ${t('retrying')} (${attempt}) ${e.message}`;
+        this.render();
+        await new Promise((r) => setTimeout(r, delay));
+      }
+    }
+  }
 }
 
-// Copy utilities
-function copyText(id) {
-  const input = document.getElementById(id);
-  input.select();
-  navigator.clipboard.writeText(input.value);
-  alert(t('linkCopied'));
+// ---------------------------------------------------------------------------
+// Roles, status, tunnel
+// ---------------------------------------------------------------------------
+function updateRoleUI() {
+  const badge = $('myRoleBadge');
+  badge.textContent = state.isAdmin ? t('roleAdmin') : t('roleUser');
+  badge.className = `role-badge${state.isAdmin ? ' role-admin' : ''}`;
+  $('adminPanel').classList.toggle('hidden', !state.isAdmin);
+  if (state.isAdmin && mapInstance) setTimeout(() => mapInstance.invalidateSize(), 200);
+  $('filesSectionTitleText').textContent = state.isAdmin ? t('filesAdminTitle') : t('filesUserTitle');
+  $('btnNewFolder').classList.toggle('hidden', !state.isAdmin);
 }
 
-function copyDownloadUrl(relPath) {
-  const url = `${window.location.origin}/api/download/${encodeURIComponent(relPath)}`;
-  navigator.clipboard.writeText(url);
-  alert(t('directLinkCopied'));
+function updateStatusUI(status) {
+  serverStatus = status;
+  if (typeof status.isAdmin === 'boolean' && status.isAdmin !== state.isAdmin) {
+    state.isAdmin = status.isAdmin;
+    updateRoleUI();
+  }
+  if (status.sessionId) mySessionId = status.sessionId;
+
+  $('networkGrid').style.display = status.isExternal && !state.isAdmin ? 'none' : 'grid';
+  if (status.localUrl) $('localUrlInput').value = status.localUrl;
+  if (status.tunnel) updateTunnelStatusUI(status.tunnel);
+  renderFileView();
 }
+
+function updateTunnelStatusUI(tunnel) {
+  if (!tunnel) return;
+  const btn = $('btnToggleTunnel');
+  const active = $('tunnelActiveBlock');
+  const loading = $('tunnelLoadingBlock');
+  const providerRow = $('providerRow');
+  const on = tunnel.enabled || tunnel.active || tunnel.connecting;
+
+  btn.disabled = false;
+  btn.className = on ? (tunnel.active ? 'btn btn-danger' : 'btn btn-secondary') : 'btn btn-primary';
+  btn.textContent = on ? t('tunnelTurnOff') : t('tunnelTurnOn');
+  providerRow.classList.toggle('hidden', on);
+  loading.classList.toggle('hidden', !(on && !tunnel.active));
+  active.classList.toggle('hidden', !tunnel.active);
+
+  if (tunnel.active) {
+    $('tunnelStatusText').textContent = t('tunnelActive');
+    $('tunnelUrlInput').value = tunnel.url || '';
+    $('tunnelPinDisplay').textContent = tunnel.pin || '----';
+  } else if (on) {
+    $('tunnelStatusText').textContent = t('tunnelConnecting');
+    $('tunnelLoadingMsg').textContent = tunnel.error || t('startingTunnel');
+  } else {
+    $('tunnelStatusText').textContent = t('tunnelOff');
+  }
+  if (tunnel.provider && $('tunnelProviderSelect').value !== tunnel.provider && !on) {
+    $('tunnelProviderSelect').value = tunnel.provider;
+  }
+}
+
+$('btnToggleTunnel').addEventListener('click', async () => {
+  $('btnToggleTunnel').disabled = true;
+  try {
+    await api('POST', '/api/tunnel/toggle', { provider: $('tunnelProviderSelect').value });
+  } catch (e) {
+    alert(e.message);
+    $('btnToggleTunnel').disabled = false;
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Admin dashboard: map + sessions
+// ---------------------------------------------------------------------------
+function getPingClass(ping) {
+  if (typeof ping !== 'number' || ping <= 0 || ping < 50) return 'ping-good';
+  return ping < 150 ? 'ping-fair' : 'ping-poor';
+}
+
+function initAdminMap(homeGeo) {
+  if (typeof L === 'undefined' || mapInstance) return;
+  mapInstance = L.map('adminMap', { zoomControl: false, attributionControl: false })
+    .setView([(homeGeo && homeGeo.lat) || 50.45, (homeGeo && homeGeo.lon) || 30.52], 4);
+  L.control.zoom({ position: 'bottomleft' }).addTo(mapInstance);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapInstance);
+}
+
+function dotIcon(color, size) {
+  return L.divIcon({
+    className: 'map-custom-icon',
+    html: `<div style="background:${color}; width:${size}px; height:${size}px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 8px ${color};"></div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2]
+  });
+}
+
+function updateMapMarkers(users, homeGeo) {
+  if (!state.isAdmin) return;
+  initAdminMap(homeGeo);
+  if (!mapInstance) return;
+  mapMarkers.forEach((m) => mapInstance.removeLayer(m));
+  mapMarkers = [];
+
+  if (homeGeo && homeGeo.lat && homeGeo.lon) {
+    mapMarkers.push(L.marker([homeGeo.lat, homeGeo.lon], { icon: dotIcon('#06b6d4', 16) }).addTo(mapInstance)
+      .bindPopup(`<b>💻 ${escapeHtml(t('serverMarker'))}</b><br>${escapeHtml(homeGeo.city || '')}, ${escapeHtml(homeGeo.country || '')}`));
+  }
+
+  for (const u of users || []) {
+    if (!u.geo || !u.geo.lat || !u.geo.lon) continue;
+    const jitter = () => (u.isLocal ? (Math.random() - 0.5) * 0.05 : 0);
+    const transfers = (u.transfers || []).map((tr) =>
+      `⚡ <b>${escapeHtml(tr.type === 'upload' ? t('transferUploading') : t('transferDownloading'))}</b>: ${escapeHtml(tr.fileName)} (${tr.percent}% • ${escapeHtml(tr.speedFormatted)})`).join('<br>');
+    const popup = `
+      <div style="font-family:sans-serif; font-size:12px; line-height:1.5; color:#111;">
+        <strong>${escapeHtml(u.geo.countryCode ? `[${u.geo.countryCode}] ` : '')}${escapeHtml(u.geo.city || '')}, ${escapeHtml(u.geo.country || '')}</strong><br>
+        <b>IP:</b> ${escapeHtml(u.ip)}<br>
+        <b>${escapeHtml(t('device'))}</b> ${escapeHtml(`${u.device} (${u.os} • ${u.browser})`)}<br>
+        <b>${escapeHtml(t('role'))}</b> ${escapeHtml(u.role === 'admin' ? t('roleAdmin') : t('roleUser'))}<br>
+        <b>${escapeHtml(t('network'))}</b> ${escapeHtml(u.isLocal ? t('homeWifi') : t('internet'))}<br>
+        <b>${escapeHtml(t('ping'))}:</b> ${typeof u.ping === 'number' ? `${u.ping} ms` : '< 1 ms'}
+        ${transfers ? `<div style="margin-top:6px; padding-top:6px; border-top:1px solid #ddd; font-size:11px;">${transfers}</div>` : ''}
+      </div>`;
+    mapMarkers.push(L.marker([u.geo.lat + jitter(), u.geo.lon + jitter()], { icon: dotIcon(u.role === 'admin' ? '#f59e0b' : '#f43f5e', 14) })
+      .addTo(mapInstance).bindPopup(popup));
+  }
+}
+
+function renderAdminStats(stats) {
+  lastAdminStats = stats;
+  renderAdminUsers(stats.users);
+  updateMapMarkers(stats.users, stats.homeGeo);
+}
+
+function renderAdminUsers(users) {
+  if (!state.isAdmin) return;
+  const container = $('adminUsersList');
+  let local = 0;
+  let guests = 0;
+  let transfersCount = 0;
+
+  if (!users || !users.length) {
+    container.innerHTML = `<div class="empty-state">${escapeHtml(t('noActiveConnections'))}</div>`;
+  } else {
+    container.innerHTML = users.map((u) => {
+      if (u.isLocal) local++; else guests++;
+      const isAdmin = u.role === 'admin';
+      const pingStr = typeof u.ping === 'number' ? `${u.ping} ms` : '< 1 ms';
+      const action = u.isLocal
+        ? `<span class="badge badge-wifi">${escapeHtml(t('localWifiAdmin'))}</span>`
+        : `<button class="btn btn-sm ${isAdmin ? 'btn-danger' : 'btn-promote'}" data-role-sid="${escapeHtml(u.sessionId)}" data-role="${isAdmin ? 'user' : 'admin'}">${escapeHtml(isAdmin ? t('revokeAdmin') : t('makeAdmin'))}</button>`;
+      const transfers = u.transfers || [];
+      transfersCount += transfers.length;
+      const transfersHtml = transfers.length
+        ? `<div class="user-transfers-box">${transfers.map((tr) => {
+          const up = tr.type === 'upload';
+          return `
+            <div class="transfer-item ${up ? 'transfer-upload' : 'transfer-download'}">
+              <div class="transfer-info">
+                <span class="transfer-name" title="${escapeHtml(tr.fileName)}">${up ? '⬆️' : '⬇️'} <strong>${escapeHtml(up ? t('transferUploading') : t('transferDownloading'))}</strong>: ${escapeHtml(tr.fileName)}</span>
+                <span class="transfer-stats"><strong>${tr.percent}%</strong>${tr.speedFormatted ? ` • 🚀 ${escapeHtml(tr.speedFormatted)}` : ''}</span>
+              </div>
+              <div class="transfer-bar-bg"><div class="transfer-bar-fill ${up ? 'fill-upload' : 'fill-download'}" style="width:${tr.percent}%;"></div></div>
+            </div>`;
+        }).join('')}</div>`
+        : `<div class="user-idle-status">💤 ${escapeHtml(t('idle'))}</div>`;
+
+      return `
+        <div class="user-card">
+          <div class="user-card-header">
+            <div class="user-identity">
+              <span class="country-pill">${escapeHtml(u.geo?.countryCode || (u.isLocal ? 'LAN' : 'NET'))}</span>
+              <div>
+                <div class="user-ip">${escapeHtml(u.ip)} ${u.sessionId === mySessionId ? `<span style="color:var(--accent-cyan); font-size:11px;">${escapeHtml(t('you'))}</span>` : ''}</div>
+                <div class="user-city">${escapeHtml(u.geo?.city || 'Local Network')}, ${escapeHtml(u.geo?.country || '')}</div>
+              </div>
+            </div>
+            <span class="role-badge ${isAdmin ? 'role-admin' : ''}">${escapeHtml(isAdmin ? t('roleAdmin') : t('roleUser'))}</span>
+          </div>
+          <div class="user-details">
+            <div class="user-meta-row">
+              <span>📱 ${escapeHtml(`${u.device} • ${u.os} • ${u.browser}`)}</span>
+              <span class="user-ping-pill ${getPingClass(u.ping)}">📶 ${pingStr}</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(t('connectedAt'))} ${new Date(u.connectedAt).toLocaleTimeString()}</div>
+            ${transfersHtml}
+          </div>
+          <div class="user-actions">${action}</div>
+        </div>`;
+    }).join('');
+  }
+
+  setText('statActiveCount', (users || []).length);
+  setText('statLocalCount', local);
+  setText('statGuestCount', guests);
+  setText('statTransferCount', transfersCount);
+}
+
+$('adminUsersList').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-role-sid]');
+  if (!btn) return;
+  try {
+    await api('POST', '/api/admin/role', { sessionId: btn.dataset.roleSid, role: btn.dataset.role });
+  } catch (err) {
+    alert(err.message);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// WebSocket
+// ---------------------------------------------------------------------------
+let ws = null;
+let currentPing = null;
+let pingTimer = null;
+
+function connectWs() {
+  ws = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}`);
+  ws.onopen = () => {
+    clearInterval(pingTimer);
+    pingTimer = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'client_ping', t: Date.now(), ping: currentPing }));
+    }, 3000);
+  };
+  ws.onmessage = (event) => {
+    let msg;
+    try { msg = JSON.parse(event.data); } catch (_) { return; }
+    switch (msg.type) {
+      case 'server_pong': {
+        currentPing = Math.max(1, Date.now() - msg.t);
+        setText('pingValue', `${currentPing} ms`);
+        const badge = $('pingBadge');
+        badge.classList.remove('ping-good', 'ping-fair', 'ping-poor');
+        badge.classList.add(getPingClass(currentPing));
+        break;
+      }
+      case 'auth_required': showPinModal(); break;
+      case 'hello':
+      case 'status':
+        updateStatusUI(msg.data);
+        if (msg.type === 'hello' && !msg.data.requiresPin) fetchFiles();
+        break;
+      case 'role_changed':
+        state.isAdmin = msg.data.role === 'admin';
+        updateRoleUI();
+        fetchFiles();
+        break;
+      case 'files_changed':
+        if (!msg.data || !msg.data.roots || msg.data.roots.includes(state.root)) fetchFiles();
+        break;
+      case 'admin_stats':
+        if (state.isAdmin) renderAdminStats(msg.data);
+        break;
+      default:
+    }
+  };
+  ws.onclose = () => {
+    clearInterval(pingTimer);
+    setTimeout(connectWs, 2000);
+  };
+}
+
+// ---------------------------------------------------------------------------
+// PIN
+// ---------------------------------------------------------------------------
+function showPinModal() {
+  $('pinOverlay').classList.remove('hidden');
+  setTimeout(() => $('pinInput').focus(), 100);
+}
+
+async function verifyPin(pinValue) {
+  const pin = (pinValue || $('pinInput').value).trim();
+  if (!pin) return false;
+  try {
+    await api('POST', '/api/auth/pin', { pin });
+    $('pinOverlay').classList.add('hidden');
+    $('pinError').classList.add('hidden');
+    location.replace(location.pathname); // drop ?pin= from the address bar and reconnect authenticated
+    return true;
+  } catch (e) {
+    const err = $('pinError');
+    err.textContent = e.status === 429 ? t('tooManyAttempts', { sec: (e.data && e.data.retryAfter) || 60 }) : t('pinError');
+    err.classList.remove('hidden');
+    $('pinInput').value = '';
+    $('pinInput').focus();
+    return false;
+  }
+}
+
+$('btnSubmitPin').addEventListener('click', () => verifyPin());
+$('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyPin(); });
+
+// ---------------------------------------------------------------------------
+// Clipboard, QR, donate
+// ---------------------------------------------------------------------------
+function copyToClipboard(text, message) {
+  const done = () => toast(message || t('linkCopied'));
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+// navigator.clipboard is unavailable on plain-http LAN addresses.
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (_) { prompt('Copy:', text); }
+  ta.remove();
+}
+
+function copyText(id) { copyToClipboard($(id).value); }
 
 function copyShareText() {
-  const url = document.getElementById('tunnelUrlInput').value;
-  const pin = document.getElementById('tunnelPinDisplay').innerText;
-  const message = `📂 iDispenser:\n${t('tunnelLink')}: ${url}\nPIN: ${pin}`;
-  navigator.clipboard.writeText(message);
-  alert(t('shareCopied'));
+  const url = $('tunnelUrlInput').value;
+  const pin = $('tunnelPinDisplay').textContent;
+  copyToClipboard(`📂 iDispenser:\n${t('tunnelLink')}: ${url}\nPIN: ${pin}`, t('shareCopied'));
 }
 
-// QR Code Modals
-const btnShowLocalQr = document.getElementById('btnShowLocalQr');
-if (btnShowLocalQr) {
-  btnShowLocalQr.addEventListener('click', () => {
-    if (serverStatus && serverStatus.localQr) {
-      document.getElementById('qrModalTitle').innerText = t('qrLocalTitle');
-      document.getElementById('qrModalImg').src = serverStatus.localQr;
-      document.getElementById('qrModal').classList.remove('hidden');
-    }
-  });
+function showQr(title, src) {
+  if (!src) return;
+  $('qrModalTitle').textContent = title;
+  $('qrModalImg').src = src;
+  $('qrModal').classList.remove('hidden');
+}
+$('btnShowLocalQr').addEventListener('click', () => showQr(t('qrLocalTitle'), serverStatus && serverStatus.localQr));
+$('btnShowTunnelQr').addEventListener('click', () => showQr(t('qrTunnelTitle'), serverStatus && serverStatus.tunnel && serverStatus.tunnel.qrCode));
+function closeQrModal() { $('qrModal').classList.add('hidden'); }
+
+function openDonateModal() { $('donateModal').classList.remove('hidden'); }
+function closeDonateModal() { $('donateModal').classList.add('hidden'); }
+function copyDonateEmail() { copyToClipboard('mercooler666@gmail.com', t('emailCopied')); }
+
+$('langSelect').addEventListener('change', (e) => setLanguage(e.target.value));
+
+// Expose handlers used by inline attributes in index.html.
+Object.assign(window, { copyText, copyShareText, closeQrModal, openDonateModal, closeDonateModal, copyDonateEmail, closeFolderModal, closeRenameModal });
+
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  navigator.serviceWorker.register('/sw.js').catch((e) => console.warn('SW registration failed', e));
+  // Re-render links once the worker takes control (first visit).
+  navigator.serviceWorker.addEventListener('controllerchange', () => renderFiles());
+  // Keep the worker alive while it streams long downloads.
+  setInterval(() => {
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('keepalive');
+  }, 20000);
 }
 
-const btnShowTunnelQr = document.getElementById('btnShowTunnelQr');
-if (btnShowTunnelQr) {
-  btnShowTunnelQr.addEventListener('click', () => {
-    if (serverStatus && serverStatus.tunnel && serverStatus.tunnel.qrCode) {
-      document.getElementById('qrModalTitle').innerText = t('qrTunnelTitle');
-      document.getElementById('qrModalImg').src = serverStatus.tunnel.qrCode;
-      document.getElementById('qrModal').classList.remove('hidden');
-    }
-  });
-}
-
-function closeQrModal() {
-  document.getElementById('qrModal').classList.add('hidden');
-}
-
-// PIN Authorization overlay
-function showPinModal() {
-  const overlay = document.getElementById('pinOverlay');
-  overlay.classList.remove('hidden');
-  const input = document.getElementById('pinInput');
-  setTimeout(() => input.focus(), 100);
-}
-
-async function verifyPin(pinToTest) {
-  const pin = pinToTest || document.getElementById('pinInput').value.trim();
-  if (!pin) return;
-
-  const res = await fetch('/api/verify-pin', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pin })
-  });
-
-  if (res.ok) {
-    savedPin = pin;
-    localStorage.setItem('dispenser_pin', pin);
-    document.getElementById('pinOverlay').classList.add('hidden');
-    document.getElementById('pinError').classList.add('hidden');
-    window.location.reload();
-  } else {
-    document.getElementById('pinError').classList.remove('hidden');
-    const input = document.getElementById('pinInput');
-    input.value = '';
-    input.focus();
-  }
-}
-
-document.getElementById('btnSubmitPin').addEventListener('click', () => verifyPin());
-document.getElementById('pinInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') verifyPin();
-});
-
-// App Initialization
-async function initAuth() {
+async function init() {
+  registerServiceWorker();
+  const queryPin = new URLSearchParams(location.search).get('pin') || (location.hash.startsWith('#pin=') ? location.hash.slice(5) : '');
   try {
-    const res = await fetch('/api/status');
-    const data = await res.json();
-
-    const detected = detectLanguage(data.clientCountryCode || data.countryCode);
-    setLanguage(detected);
-
-    updateStatusUI(data);
-
-    if (savedPin && data.requiresPin) {
-      await verifyPin(savedPin);
-    } else if (data.requiresPin) {
-      showPinModal();
-    } else {
-      fetchFiles(currentFolder);
+    const status = await api('GET', '/api/status');
+    setLanguage(detectLanguage(status.clientCountryCode || status.countryCode));
+    updateStatusUI(status);
+    if (status.requiresPin) {
+      if (!queryPin || !(await verifyPin(queryPin))) showPinModal();
+      return;
     }
+    fetchFiles();
   } catch (e) {
     console.error('Init error', e);
     setLanguage(detectLanguage());
-    fetchFiles(currentFolder);
+  } finally {
+    connectWs();
   }
 }
 
-// Launch
-initAuth();
-connectWs();
+init();

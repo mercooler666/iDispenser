@@ -5,8 +5,11 @@
 # ⚡ iDispenser
 
 **High-Speed Local & Remote P2P File Sharing Server**  
-*Ultra-fast, cross-platform file dispenser with real-time speed monitoring, chunked uploads, and interactive geolocation map.*
+*Share a folder from your PC over Wi-Fi at gigabit speed or over the internet in one click. Resumable uploads & downloads that survive tunnel drops, bulk actions, live admin monitoring.*
 
+**[⬇️ Download iDispenser.exe — no installation needed](https://github.com/mercooler666/iDispenser/releases/latest)**
+
+[![Release](https://img.shields.io/github/v/release/mercooler666/iDispenser?style=for-the-badge&color=06b6d4)](https://github.com/mercooler666/iDispenser/releases/latest)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com)
 [![WebSocket](https://img.shields.io/badge/WebSocket-Realtime-0284c7?style=for-the-badge&logo=socket.io&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
@@ -48,72 +51,78 @@
 ## 🌟 English
 
 ### Key Features
-* 🚀 **Gigabit Wi-Fi Speed:** Transfer large files at native LAN speeds up to 1 Gbps with no third-party cloud bottleneck.
-* 🌐 **1-Click Internet Sharing:** Built-in encrypted tunnel integration (Cloudflare / Serveo) to instantly share files outside the local network.
-* 📦 **Bulletproof Chunked Upload Engine:** Files are automatically sliced into 5MB chunks (`file.slice()`) on client side with automatic 3x retries. Completely bypasses Cloudflare’s 100MB body limit and handles multi-gigabyte videos and archives reliably.
-* 📶 **Live Latency & Speed Monitoring:** Real-time ping latency badge (<50ms green, 50-150ms yellow, >150ms red), live transfer speed (MB/s), and dynamic ETA countdown.
-* 🗺️ **Admin Monitoring & Geo-IP Map:** Interactive dark-mode OpenStreetMap showing where external users are connecting from, their device, OS, browser, IP, and real-time upload/download activity.
-* 📁 **1-Click Shared Folders:** Users can create subfolders in one click, navigate via breadcrumbs, and upload directly into specific folders.
-* 🛡️ **Role-Based Security:**
-  * Local network devices automatically gain **Administrator** rights.
-  * External users connect as **Users** (download/upload allowed, deletion strictly restricted to Admins).
-  * 4-digit PIN protection for external guests.
-  * Dynamic admin rights assignment from the monitoring panel.
-* 🌍 **5-Language UI:** English, Ukrainian, Russian, German, and Italian with auto-detection based on country code and browser preference.
-* 💻 **1-Click Windows Launcher:** Fast launch script (`run.bat`) with automated dependency check and browser launch.
-* 💛 **PayPal Donation:** Integrated support button and modal for easy project patronage.
+* ⬇️ **No installation:** download `iDispenser.exe` from [Releases](https://github.com/mercooler666/iDispenser/releases/latest) and run it — Node.js is built in. Running from source? `run.bat` downloads a portable Node.js by itself.
+* 📤📥 **Share & Inbox folders:** *Share* is what the server distributes — anything you copy into that folder on the PC appears in the UI instantly. *Inbox* is where guests' uploads land (each guest sees only their own); move them to Share in one click. Both folders can point anywhere, e.g. `D:\Movies`.
+* 🛰️ **Tunnel-proof transfers:** free tunnels cut long connections (Serveo drops every response after ~10 s). Downloads over the internet are fetched as short parallel range requests and resumed from the exact byte; uploads are resumable chunks that continue after a network drop, page reload or server restart.
+* ☑️ **Bulk actions:** select files and folders with checkboxes to download (ZIP, or straight into a folder in Chrome/Edge), delete, hide/show or publish them.
+* 🔁 **Self-healing tunnel:** Cloudflare / Serveo / Localtunnel with auto-reconnect, health checks and a stable PIN.
+* 🚀 **Gigabit Wi-Fi speed** on the local network, live speed/ETA and ping.
+* 🗺️ **Admin monitoring:** geo-IP map, devices, live transfers, promote guests to admins.
+* 🛡️ **Security:** a dedicated loopback port for the tunnel (roles cannot be spoofed via headers), 6-digit PIN with brute-force lockout and HttpOnly session token, CSRF and path-traversal protection, escaped file names.
+* 🌍 **5 languages:** English, Ukrainian, Russian, German, Italian.
 
 ---
 
 ## 🌟 Українська
 
 ### Основні можливості
-* 🚀 **Гігабітна швидкість:** Передача великих файлів у локальній мережі Wi-Fi без обмежень сторонніх хмарних сховищ.
-* 🌐 **Інтернет-доступ в 1 клік:** Вбудована інтеграція з тунелями (Cloudflare / Serveo) для безпечного доступу з будь-якої точки світу.
-* 📦 **Блочна загрузка (Chunked Upload):** Файли автоматично нарізаються на порції по 5 МБ із 3 автоповторами. Повністю знімає ліміти Cloudflare на 100 МБ.
-* 📶 **Відображення пінгу та швидкості:** Живий індикатор пінгу в шапці сайту, вимірювання швидкості передачі (МБ/с) та розрахунок залишкового часу (ETA).
-* 🗺️ **Інтерактивна карта підключень:** Панель адміністратора з картою OpenStreetMap у темній темі, що показує звідки підключився користувач, його пристрій, IP та поточну передачу файлів.
-* 📁 **Спільні папки в 1 клік:** Створення нових папок в один клік, навігація за «хлібними крихтами» (Breadcrumbs).
-* 🛡️ **Захист та ролі:** Повний захист від видалення звичайними користувачами, автоматичні права адміністратора в локальній мережі та PIN-код для гостей.
-* 🌍 **5 мов інтерфейсу:** Українська, Англійська, Російська, Німецька, Італійська.
+* ⬇️ **Без встановлення:** завантажте `iDispenser.exe` з [Releases](https://github.com/mercooler666/iDispenser/releases/latest) і запустіть — Node.js вже всередині. Запуск з вихідного коду: `run.bat` сам завантажить портативний Node.js.
+* 📤📥 **Папки «Роздача» та «Прийом»:** усе, що ви копіюєте в папку роздачі на ПК, одразу з'являється в інтерфейсі (якщо адмін не приховав). Завантаження гостей потрапляють у «Прийом» (кожен бачить лише свої), звідти — в роздачу в 1 клік. Папки можна вказати будь-які, напр. `D:\Movies`.
+* 🛰️ **Передача, стійка до обривів тунелю:** скачування через інтернет іде короткими паралельними запитами з докачуванням з точного байта; завантаження продовжується після обриву, перезавантаження сторінки чи перезапуску сервера.
+* ☑️ **Масові дії:** вибір чекбоксами — завантажити (ZIP або одразу в папку в Chrome/Edge), видалити, приховати/показати, перенести в роздачу.
+* 🔁 **Тунель, що відновлюється сам:** Cloudflare / Serveo / Localtunnel з автоперепідключенням і незмінним PIN.
+* 🚀 **Гігабітна швидкість** у локальній мережі, швидкість/ETA та пінг наживо.
+* 🗺️ **Моніторинг для адміна:** карта підключень, пристрої, активні передачі.
+* 🛡️ **Безпека:** окремий порт для тунелю, 6-значний PIN з блокуванням перебору, захист від CSRF та path traversal.
+* 🌍 **5 мов інтерфейсу.**
 
 ---
 
 ## 🌟 Русский
 
 ### Ключевые возможности
-* 🚀 **Гигабитная скорость передачи:** Прямая отдача и прием файлов в локальной Wi-Fi сети со скоростью до 1 Гбит/с.
-* 🌐 **Интернет-туннель в 1 клик:** Мгновенная генерация публичной ссылки и QR-кода через Cloudflare / Serveo.
-* 📦 **Блочная загрузка без зависаний:** Файлы любого размера передаются чанками по 5 МБ, решая проблему обрыва соединения на больших видеозаписях.
-* 📶 **Пинг и скорость в реальном времени:** Точное отображение сетевой задержки, скорости загрузки/скачивания (MB/s) и оставшегося времени.
-* 🗺️ **Мониторинг пользователей на карте:** Карта подключений с отображением города, страны, устройства и текущего трансфера каждого клиента.
-* 📁 **Общие папки и навигация:** Создание общих папок в 1 клик, перемещение по подпапкам, запрет на удаление для гостей.
-* 💻 **Запуск в 1 клик на Windows:** Готовый скрипт `run.bat` с автоматической проверкой зависимостей и открытием в браузере.
+* ⬇️ **Без установки:** скачайте `iDispenser.exe` из [Releases](https://github.com/mercooler666/iDispenser/releases/latest) и запустите — Node.js уже внутри. Запуск из исходников: `run.bat` сам скачает портативный Node.js.
+* 📤📥 **Папки «Раздача» и «Приём»:** всё, что вы копируете в папку раздачи на ПК, сразу появляется в интерфейсе (если админ не скрыл). Загрузки гостей попадают в «Приём» (каждый видит только свои), оттуда — в раздачу в 1 клик. Папки можно указать любые, напр. `D:\Movies`.
+* 🛰️ **Передача, устойчивая к обрывам туннеля:** скачивание через интернет идёт короткими параллельными запросами с докачкой с точного байта; загрузка продолжается после обрыва, перезагрузки страницы или перезапуска сервера.
+* ☑️ **Массовые действия:** выбор чекбоксами — скачать (ZIP или сразу в папку в Chrome/Edge), удалить, скрыть/показать, перенести в раздачу.
+* 🔁 **Самовосстанавливающийся туннель:** Cloudflare / Serveo / Localtunnel с автопереподключением и неизменным PIN.
+* 🚀 **Гигабитная скорость** в локальной сети, скорость/ETA и пинг в реальном времени.
+* 🗺️ **Мониторинг для админа:** карта подключений, устройства, активные передачи.
+* 🛡️ **Безопасность:** отдельный порт для туннеля, 6-значный PIN с блокировкой перебора, защита от CSRF и path traversal.
+* 🌍 **5 языков интерфейса.**
 
 ---
 
 ## 🚀 Quick Start / Быстрый старт
 
-### Prerequisites
-* [Node.js](https://nodejs.org) (v18.0.0 or higher recommended)
+### Option 1 — Standalone app (recommended) / Готовая программа
+1. Download `iDispenser-<version>-win-x64.zip` from **[Releases](https://github.com/mercooler666/iDispenser/releases/latest)**.
+2. Unpack and run **`iDispenser.exe`** — no Node.js, no installation, no admin rights.
+   SmartScreen may say "unknown publisher": *More info → Run anyway*.
+3. The browser opens `http://localhost:5050`. Put files into the `share` folder next to the exe.
 
-### Windows (1-Click)
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/mercooler666/iDispenser.git
-   cd iDispenser
-   ```
-2. Double-click **`run.bat`**.
-3. The server will start on `http://localhost:5050` and automatically open your default browser.
-
-### Linux / macOS / Manual Start
+### Option 2 — From source on Windows / Из исходников
 ```bash
-# 1. Install dependencies
-npm install
+git clone https://github.com/mercooler666/iDispenser.git
+```
+Double-click **`run.bat`**. If Node.js 18+ is not installed, it downloads a portable copy into `runtime\`
+(official nodejs.org build, SHA-256 verified — nothing is installed system-wide), installs dependencies and starts the server.
 
-# 2. Start server
+### Option 3 — Linux / macOS / manual
+```bash
+npm install
 npm start
 ```
+
+> Python is **not** required. The only external tools are `cloudflared` (downloaded automatically when you pick Cloudflare)
+> and `ssh` for Serveo (built into Windows 10/11, macOS and Linux).
+
+### Build the exe yourself / Собрать exe
+```bash
+npm install
+npm run build:exe   # -> dist/iDispenser-<version>-win-x64.zip
+```
+Pushing a tag `v*` builds Windows and Linux executables on GitHub Actions and publishes a release.
 
 ---
 
@@ -124,16 +133,30 @@ iDispenser/
 ├── public/
 │   ├── index.html         # Main single-page interface
 │   ├── style.css          # Glassmorphism dark UI & Leaflet custom map theme
-│   ├── app.js             # Client engine, WebSocket, chunked uploader, i18n
-│   └── favicon.ico        # Browser favicon
-├── shared/                # Shared files storage (accessible to peers)
-├── bin/                   # Tunnel helper executables (cloudflared)
-├── server.js              # Express + WebSocket core backend server
-├── tunnel.js              # Cloudflare & Serveo reverse tunnel manager
-├── app.ico                # High-res Windows 256x256 application icon
-├── run.bat                # Windows 1-click startup batch script
-└── README.md              # Project documentation
+│   ├── app.js             # Client: file manager, bulk actions, resumable uploader, WebSocket
+│   ├── ranged.js          # Resumable ranged downloads (shared by page and service worker)
+│   ├── sw.js              # Service worker: tunnel-proof downloads
+│   ├── i18n.js            # Translations (+ i18n-extra.js)
+│   └── favicon.ico
+├── src/
+│   ├── config.js          # config.json / env configuration
+│   ├── storage.js         # share & download roots, visibility, file operations
+│   ├── uploads.js         # Resumable chunked uploads
+│   ├── transfer.js        # Range downloads & streaming ZIP
+│   ├── tunnel.js          # Tunnel supervisor (auto-reconnect, health checks)
+│   ├── auth.js            # Roles, PIN, session tokens
+│   ├── monitor.js         # Live sessions & transfer stats
+│   └── state.js           # Persistent state (hidden items, owners, admins)
+├── share/                 # What the server distributes (configurable path)
+├── download/              # Inbox: files uploaded by users (configurable path)
+├── docs/ARCHITECTURE.md   # Architecture, tunnel fixes, API
+├── config.example.json    # Copy to config.json to change folders / ports
+├── server.js              # Entry point
+└── run.bat                # Windows 1-click launcher
 ```
+
+Folders can point anywhere on disk — copy `config.example.json` to `config.json` and set
+`shareDir` (e.g. `"D:\\Movies"`) and `downloadDir`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 

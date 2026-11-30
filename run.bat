@@ -1,5 +1,6 @@
 @echo off
 chcp 65001 >nul
+setlocal
 title iDispenser - High-Speed File Dispenser
 cd /d "%~dp0"
 
@@ -8,31 +9,56 @@ echo             iDispenser File Sharing Server
 echo ====================================================
 echo.
 
+set "PORTABLE_NODE=%~dp0runtime\node"
+
+rem 1) Portable Node.js downloaded earlier by this script
+if exist "%PORTABLE_NODE%\node.exe" goto use_portable
+
+rem 2) System-wide Node.js, if it is new enough (18+)
 where node >nul 2>nul
-if %errorlevel% neq 0 (
-    echo [ERROR] Node.js is not installed!
-    echo Please install Node.js from https://nodejs.org
+if errorlevel 1 goto get_portable
+node -e "process.exit(+process.versions.node.split('.')[0] >= 18 ? 0 : 1)" >nul 2>nul
+if errorlevel 1 (
+    echo [INFO] Installed Node.js is older than 18, using a portable copy instead.
+    goto get_portable
+)
+goto have_node
+
+rem 3) Nothing usable: download portable Node.js into .\runtime (no installation, no admin rights)
+:get_portable
+echo [INFO] Node.js not found - downloading a portable copy into "runtime\node"...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\get-node.ps1" -Dest "%PORTABLE_NODE%"
+if errorlevel 1 (
+    echo [ERROR] Could not download Node.js. Check the internet connection
+    echo         or install it manually from https://nodejs.org
     pause
     exit /b 1
 )
 
-if not exist "shared" mkdir "shared"
+:use_portable
+set "PATH=%PORTABLE_NODE%;%PATH%"
+
+:have_node
+for /f "delims=" %%v in ('node -v') do echo [INFO] Using Node.js %%v
+
 if not exist "bin" mkdir "bin"
 
-if not exist "node_modules" (
-    echo [INFO] Installing dependencies...
-    call npm.cmd install
-    if %errorlevel% neq 0 (
-        echo [ERROR] Failed to install dependencies.
-        pause
-        exit /b 1
-    )
+rem Install runtime dependencies only when some are missing (e.g. first start or after an update)
+node -e "for (const d of Object.keys(require('./package.json').dependencies)) require.resolve(d)" >nul 2>nul
+if not errorlevel 1 goto deps_ok
+echo [INFO] Installing dependencies...
+call npm.cmd install --omit=dev --no-audit --no-fund --loglevel=error
+if errorlevel 1 (
+    echo [ERROR] Failed to install dependencies.
+    pause
+    exit /b 1
 )
+:deps_ok
 
-start "" "http://localhost:5050"
+if not defined IDISPENSER_NO_BROWSER start "" "http://localhost:5050"
 
 echo [INFO] Starting iDispenser on http://localhost:5050 ...
 echo [INFO] Press Ctrl+C to stop.
 echo.
 node server.js
-if %errorlevel% neq 0 pause
+if errorlevel 1 pause

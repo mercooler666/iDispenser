@@ -1,0 +1,12 @@
+{
+  "port": 5050,
+  "publicPort": 5051,
+  "shareDir": "share",
+  "downloadDir": "download",
+  "dataDir": "data",
+  "lanIsAdmin": true,
+  "downloadVisibility": "own",
+  "watchPolling": false,
+  "tunnelProvider": "cloudflare",
+  "pinLength": 6
+}

@@ -4,22 +4,34 @@ node_modules/
 # Git data directory
 .git_repo/
 
-# Temporary upload chunks
+# Temporary upload chunks & per-root service folders
 .temp_uploads/
+.idispenser/
+
+# Build output & portable Node.js downloaded by run.bat
+dist/
+runtime/
 
 # Binaries & Tunnels
 bin/cloudflared.exe
 bin/cloudflared
 bin/*.exe
 
-# Shared storage contents (keep Welcome.txt and .gitkeep)
-shared/*
-!shared/Welcome.txt
-!shared/.gitkeep
+# Storage contents (keep Welcome.txt and .gitkeep)
+shared/
+share/*
+!share/Welcome.txt
+!share/.gitkeep
+download/
+
+# Local config
+config.json
 
 # Local runtime data & logs
-disabled_files.json
-promoted_admins.json
+data/
+disabled_files.json*
+promoted_admins.json*
+bin/*.download
 *.log
 
 # Personal files & office documents

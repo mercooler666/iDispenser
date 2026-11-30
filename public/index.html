@@ -91,9 +91,9 @@
         <div class="provider-row" id="providerRow">
           <label for="tunnelProviderSelect" id="lblTunnelProvider">Tunnel service:</label>
           <select id="tunnelProviderSelect" class="provider-select">
-            <option value="serveo">⚡ Serveo (Fast HTTPS, recommended)</option>
-            <option value="cloudflare">🌐 Cloudflare (trycloudflare)</option>
-            <option value="localtunnel">🔗 Localtunnel (loca.lt)</option>
+            <option value="cloudflare">🌐 Cloudflare (recommended for large files)</option>
+            <option value="serveo">⚡ Serveo (SSH)</option>
+            <option value="localtunnel">🔗 Localtunnel (small files only)</option>
           </select>
         </div>
 
@@ -162,7 +162,10 @@
       <div id="uploadProgressContainer" class="hidden upload-progress">
         <div class="progress-info">
           <span id="uploadFileName">Uploading...</span>
-          <span id="uploadSpeed">0 MB/s</span>
+          <span class="progress-right">
+            <span id="uploadSpeed">0 MB/s</span>
+            <button class="btn btn-sm btn-danger" id="btnCancelUpload" type="button">Cancel</button>
+          </span>
         </div>
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="uploadProgressBar"></div>
@@ -185,9 +188,47 @@
         </div>
       </div>
 
+      <!-- Storage roots: what the server distributes vs. what users uploaded -->
+      <div class="root-tabs" id="rootTabs">
+        <button class="root-tab active" data-root="share" id="tabShare">📤 Share</button>
+        <button class="root-tab" data-root="download" id="tabDownload">📥 Inbox</button>
+      </div>
+      <div class="root-hint" id="rootHint"></div>
+
       <!-- Breadcrumbs navigation bar -->
       <div class="breadcrumbs-bar" id="breadcrumbsBar">
-        <span class="crumb-current">📁 Shared</span>
+        <span class="crumb-current">📁 Share</span>
+      </div>
+
+      <!-- Selection toolbar -->
+      <div class="bulk-bar" id="bulkBar">
+        <label class="check-wrap">
+          <input type="checkbox" id="selectAll">
+          <span id="lblSelectAll">Select all</span>
+        </label>
+        <span class="bulk-count hidden" id="bulkCount"></span>
+        <div class="bulk-actions hidden" id="bulkActions">
+          <button class="btn btn-primary btn-sm" data-bulk="download" id="btnBulkDownload">⬇️ Download</button>
+          <button class="btn btn-secondary btn-sm admin-only" data-bulk="publish" id="btnBulkPublish">📤 Move to Share</button>
+          <button class="btn btn-secondary btn-sm admin-only" data-bulk="hide" id="btnBulkHide">⏸️ Hide</button>
+          <button class="btn btn-secondary btn-sm admin-only" data-bulk="show" id="btnBulkShow">▶️ Show</button>
+          <button class="btn btn-danger btn-sm admin-only" data-bulk="delete" id="btnBulkDelete">🗑 Delete</button>
+          <button class="btn btn-secondary btn-sm" data-bulk="clear" id="btnBulkClear">Clear</button>
+        </div>
+      </div>
+
+      <!-- Client-side resumable download progress (internet / tunnel mode) -->
+      <div id="downloadProgress" class="hidden upload-progress download-progress">
+        <div class="progress-info">
+          <span id="downloadName"></span>
+          <span class="progress-right">
+            <span id="downloadStats"></span>
+            <button class="btn btn-sm btn-danger" id="btnCancelDownload" type="button">Cancel</button>
+          </span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="downloadBar"></div>
+        </div>
       </div>
 
       <div class="files-list" id="filesList">
@@ -277,13 +318,16 @@
       <h2 id="lblPinTitle">Access Protected</h2>
       <p id="lblPinDesc">Enter the 4-digit PIN code provided by the host:</p>
       <div class="pin-inputs">
-        <input type="password" maxlength="4" id="pinInput" placeholder="••••" autofocus>
+        <input type="password" maxlength="10" inputmode="numeric" autocomplete="one-time-code" id="pinInput" placeholder="••••••" autofocus>
       </div>
       <button class="btn btn-primary btn-block" id="btnSubmitPin">Access Files</button>
       <p class="pin-error hidden" id="pinError">Invalid PIN code</p>
     </div>
   </div>
 
+  <script src="i18n.js"></script>
+  <script src="i18n-extra.js"></script>
+  <script src="ranged.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
