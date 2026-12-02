@@ -1,7 +1,23 @@
 {
   "name": "idispenser",
   "version": "2.0.1",
-  "description": "Ultra-fast local & remote file dispenser with Cloudflare Tunnel & live sync",
+  "description": "Self-hosted file sharing server: share a PC folder over Wi-Fi/LAN or the internet via a tunnel, with resumable transfers",
+  "keywords": [
+    "file-sharing",
+    "file-server",
+    "self-hosted",
+    "file-transfer",
+    "lan",
+    "wifi-file-transfer",
+    "resumable-upload",
+    "cloudflare-tunnel",
+    "qr-code",
+    "nodejs"
+  ],
+  "homepage": "https://github.com/mercooler666/iDispenser#readme",
+  "bugs": {
+    "url": "https://github.com/mercooler666/iDispenser/issues"
+  },
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

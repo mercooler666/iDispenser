@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/screenshots/logo.png" alt="iDispenser Logo" width="128" height="128" />
+<img src="docs/screenshots/logo.png" alt="iDispenser logo - self-hosted file sharing server" width="128" height="128" />
 
-# ⚡ iDispenser
+# ⚡ iDispenser — Self-Hosted File Sharing Server for Wi-Fi and Internet
 
-**High-Speed Local & Remote P2P File Sharing Server**  
-*Share a folder from your PC over Wi-Fi at gigabit speed or over the internet in one click. Resumable uploads & downloads that survive tunnel drops, bulk actions, live admin monitoring.*
+**Share a folder from your PC: fast LAN / Wi-Fi file transfer, or remote access over a tunnel in one click.**  
+*Guests only need a web browser. Resumable chunked uploads, range downloads, ZIP of selected files, QR code, PIN access and live admin monitoring. Open source (MIT), built with Node.js.*
 
 **[⬇️ Download iDispenser.exe — no installation needed](https://github.com/mercooler666/iDispenser/releases/latest)**
 
@@ -22,11 +22,25 @@
 
 ---
 
+## ❓ What is iDispenser?
+
+iDispenser turns your computer into a **private file server**. Put files into a folder and open the link on a phone, tablet or another PC. Your files are stored on your own disk, with no cloud storage account and no app to install on the receiving device.
+
+**Use it to:**
+* 📱 transfer files between PC and phone (Android, iPhone) over Wi-Fi, without a USB cable;
+* 🎬 send large videos, photo archives and project folders to people on the same network;
+* 🌍 give a friend temporary remote access through a Cloudflare, Serveo or Localtunnel tunnel, protected by a PIN;
+* 📥 collect files from other people into a separate inbox folder.
+
+**Platforms:** Windows (standalone `.exe`), Linux (standalone build or from source), macOS (from source with Node.js 18+).
+
+---
+
 ## 📸 Screenshots
 
 <div align="center">
   <h3>🖥️ Main Web Dashboard</h3>
-  <img src="docs/screenshots/main_interface.png" alt="Main Interface" width="90%" />
+  <img src="docs/screenshots/main_interface.png" alt="iDispenser web file manager: shared folder with download, ZIP and upload" width="90%" />
 </div>
 
 <br />
@@ -36,11 +50,11 @@
     <tr>
       <td width="50%" align="center">
         <h4>🛡️ Admin Geo-IP Map & Active Monitoring</h4>
-        <img src="docs/screenshots/admin_map_monitoring.png" alt="Admin Map" width="100%" />
+        <img src="docs/screenshots/admin_map_monitoring.png" alt="Admin dashboard with geo-IP map of connected devices and live file transfers" width="100%" />
       </td>
       <td width="50%" align="center">
         <h4>📱 Mobile & Remote Responsive View</h4>
-        <img src="docs/screenshots/mobile_view.png" alt="Mobile View" width="100%" />
+        <img src="docs/screenshots/mobile_view.png" alt="Mobile web interface for Wi-Fi file transfer between phone and PC" width="100%" />
       </td>
     </tr>
   </table>
@@ -157,6 +171,31 @@ iDispenser/
 
 Folders can point anywhere on disk — copy `config.example.json` to `config.json` and set
 `shareDir` (e.g. `"D:\\Movies"`) and `downloadDir`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+---
+
+## 🙋 FAQ
+
+### How do I transfer files from PC to phone over Wi-Fi?
+Start iDispenser on the PC, connect the phone to the same network and open the `Local Wi-Fi` address or scan the QR code. Download files from the list or upload from the phone.
+
+### Do I need to upload my files to a cloud?
+No. Files stay on your computer. If you enable internet access, traffic passes through the tunnel provider you choose (Cloudflare, Serveo or Localtunnel).
+
+### Does the other person need to install anything?
+No, a modern web browser is enough.
+
+### Is it free?
+Yes, iDispenser is open source under the MIT License.
+
+### Is it safe on public Wi-Fi?
+By default every device on the local network gets administrator rights, so run it only on networks you trust.
+
+### Как передать файлы с компьютера на телефон по Wi-Fi?
+Запустите iDispenser на компьютере, подключите телефон к той же сети и откройте адрес `Local Wi-Fi` или отсканируйте QR-код. Кабель и приложение на телефоне не нужны.
+
+### Як передати файли з комп'ютера на телефон через Wi-Fi?
+Запустіть iDispenser на комп'ютері, підключіть телефон до тієї ж мережі та відкрийте адресу `Local Wi-Fi` або відскануйте QR-код.
 
 ---
 
