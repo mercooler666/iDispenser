@@ -4,7 +4,7 @@
 // downloads) and multi-selection ZIP streams (no compression, no temp files, ZIP64).
 
 const crypto = require('crypto');
-const archiver = require('archiver');
+const { ZipArchive } = require('archiver');
 const { HttpError } = require('./errors');
 
 const TICKET_TTL_MS = 15 * 60 * 1000;
@@ -103,7 +103,7 @@ class TransferService {
     }
 
     const fileCount = t.entries.filter((e) => !e.dir).length;
-    const archive = archiver('zip', {
+    const archive = new ZipArchive({
       store: true, // media is already compressed; storing keeps CPU free and speed at disk/network limit
       forceZip64: t.totalBytes > 0xF0000000 || fileCount > 65000
     });

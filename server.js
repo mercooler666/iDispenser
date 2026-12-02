@@ -104,7 +104,7 @@ app.use((req, res, next) => {
   return next();
 });
 
-const OPEN_API = new Set(['/api/status', '/api/health', '/api/ping', '/api/auth/pin', '/api/verify-pin']);
+const OPEN_API = new Set(['/api/status', '/api/health', '/api/ping', '/api/auth/pin']);
 
 app.use('/api', (req, res, next) => {
   if (OPEN_API.has(req.originalUrl.split('?')[0])) return next();
@@ -119,6 +119,11 @@ app.use('/api', (req, res, next) => {
 });
 
 app.use(express.json({ limit: '2mb' }));
+// Express 5 leaves req.body undefined when nothing was sent.
+app.use((req, _res, next) => {
+  if (req.body === undefined && req.method === 'POST') req.body = {};
+  next();
+});
 
 const requireAdmin = (req, _res, next) => next(req.ctx.isAdmin ? undefined : new HttpError(403, 'Administrator access required'));
 const rootParam = (value) => {
@@ -173,7 +178,6 @@ const pinHandler = (req, res) => {
   res.status(result.status).json({ valid: false, error: result.error, retryAfter: result.retryAfter });
 };
 app.post('/api/auth/pin', express.json(), pinHandler);
-app.post('/api/verify-pin', express.json(), pinHandler); // backwards compatibility
 
 // --- files ------------------------------------------------------------------
 app.get('/api/files', asyncRoute(async (req, res) => {
@@ -181,9 +185,8 @@ app.get('/api/files', asyncRoute(async (req, res) => {
   res.json({ ...data, isAdmin: req.ctx.isAdmin });
 }));
 
-app.get('/api/dl/:root/*', asyncRoute((req, res, next) => transfers.sendFile(req.ctx, rootParam(req.params.root), req.params[0], req, res, next)));
-// Old direct links (/api/download/<path>) point into the share folder.
-app.get('/api/download/*', asyncRoute((req, res, next) => transfers.sendFile(req.ctx, 'share', req.params[0], req, res, next)));
+app.get('/api/dl/:root/*path', asyncRoute((req, res, next) =>
+  transfers.sendFile(req.ctx, rootParam(req.params.root), req.params.path.join('/'), req, res, next)));
 
 app.post('/api/zip', asyncRoute(async (req, res) => {
   res.json(await transfers.prepareZip(req.ctx, rootParam(req.body.root), pathList(req.body.paths)));
@@ -293,7 +296,6 @@ app.post('/api/admin/lan-pin', requireAdmin, asyncRoute(async (req, res) => {
   res.json({ success: true });
 }));
 app.post('/api/admin/role', requireAdmin, setRole);
-app.post('/api/admin/promote-user', requireAdmin, setRole);
 
 app.post('/api/tunnel/toggle', requireAdmin, (req, res) => {
   const t = tunnel.getState();

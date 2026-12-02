@@ -14,12 +14,12 @@ set "PORTABLE_NODE=%~dp0runtime\node"
 rem 1) Portable Node.js downloaded earlier by this script
 if exist "%PORTABLE_NODE%\node.exe" goto use_portable
 
-rem 2) System-wide Node.js, if it is new enough (18+)
+rem 2) System-wide Node.js, if it is new enough (20.19+)
 where node >nul 2>nul
 if errorlevel 1 goto get_portable
-node -e "process.exit(+process.versions.node.split('.')[0] >= 18 ? 0 : 1)" >nul 2>nul
+node -e "const [a,b]=process.versions.node.split('.').map(Number); process.exit(a >= 22 || (a === 20 && b >= 19) ? 0 : 1)" >nul 2>nul
 if errorlevel 1 (
-    echo [INFO] Installed Node.js is older than 18, using a portable copy instead.
+    echo [INFO] Installed Node.js is older than 20.19, using a portable copy instead.
     goto get_portable
 )
 goto have_node

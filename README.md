@@ -10,7 +10,7 @@
 **[⬇️ Download iDispenser.exe — no installation needed](https://github.com/mercooler666/iDispenser/releases/latest)**
 
 [![Release](https://img.shields.io/github/v/release/mercooler666/iDispenser?style=for-the-badge&color=06b6d4)](https://github.com/mercooler666/iDispenser/releases/latest)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-20.19+-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com)
 [![WebSocket](https://img.shields.io/badge/WebSocket-Realtime-0284c7?style=for-the-badge&logo=socket.io&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
 [![License](https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge)](LICENSE)
@@ -32,7 +32,7 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 * 🌍 give a friend temporary remote access through a Cloudflare, Serveo or Localtunnel tunnel, protected by a PIN;
 * 📥 collect files from other people into a separate inbox folder.
 
-**Platforms:** Windows (standalone `.exe`), Linux (standalone build or from source), macOS (from source with Node.js 18+).
+**Platforms:** Windows (standalone `.exe`), Linux (standalone build or from source), macOS (from source with Node.js 20.19+).
 
 ---
 
@@ -72,6 +72,8 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 * 🔁 **Self-healing tunnel:** Cloudflare / Serveo / Localtunnel with auto-reconnect, health checks and a stable PIN.
 * 🚀 **Gigabit Wi-Fi speed** on the local network, live speed/ETA and ping.
 * 🗺️ **Admin monitoring:** geo-IP map, devices, live transfers, promote guests to admins.
+* 🔒 **Local network protection:** network PIN (or QR code) for other devices, only the host PC is admin, trusted devices.
+* 📂 **Show in folder:** see where uploads were saved and open the folder on the host PC.
 * 🛡️ **Security:** a dedicated loopback port for the tunnel (roles cannot be spoofed via headers), 6-digit PIN with brute-force lockout and HttpOnly session token, CSRF and path-traversal protection, escaped file names.
 * 🌍 **5 languages:** English, Ukrainian, Russian, German, Italian.
 
@@ -87,6 +89,8 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 * 🔁 **Тунель, що відновлюється сам:** Cloudflare / Serveo / Localtunnel з автоперепідключенням і незмінним PIN.
 * 🚀 **Гігабітна швидкість** у локальній мережі, швидкість/ETA та пінг наживо.
 * 🗺️ **Моніторинг для адміна:** карта підключень, пристрої, активні передачі.
+* 🔒 **Захист у локальній мережі:** PIN (або QR-код) для інших пристроїв, адмін лише комп’ютер із сервером, довірені пристрої.
+* 📂 **Показати в папці:** видно, куди збережено файл, і папку можна відкрити на комп’ютері-хості.
 * 🛡️ **Безпека:** окремий порт для тунелю, 6-значний PIN з блокуванням перебору, захист від CSRF та path traversal.
 * 🌍 **5 мов інтерфейсу.**
 
@@ -102,6 +106,8 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 * 🔁 **Самовосстанавливающийся туннель:** Cloudflare / Serveo / Localtunnel с автопереподключением и неизменным PIN.
 * 🚀 **Гигабитная скорость** в локальной сети, скорость/ETA и пинг в реальном времени.
 * 🗺️ **Мониторинг для админа:** карта подключений, устройства, активные передачи.
+* 🔒 **Защита в локальной сети:** PIN (или QR-код) для других устройств, админ только компьютер с сервером, доверенные устройства.
+* 📂 **Показать в папке:** видно, куда сохранён файл, и папку можно открыть на компьютере-хосте.
 * 🛡️ **Безопасность:** отдельный порт для туннеля, 6-значный PIN с блокировкой перебора, защита от CSRF и path traversal.
 * 🌍 **5 языков интерфейса.**
 
@@ -119,7 +125,7 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 ```bash
 git clone https://github.com/mercooler666/iDispenser.git
 ```
-Double-click **`run.bat`**. If Node.js 18+ is not installed, it downloads a portable copy into `runtime\`
+Double-click **`run.bat`**. If Node.js 20.19+ is not installed, it downloads a portable copy into `runtime\`
 (official nodejs.org build, SHA-256 verified — nothing is installed system-wide), installs dependencies and starts the server.
 
 ### Option 3 — Linux / manual (macOS: see below)
@@ -135,7 +141,7 @@ npm start
 
 Готовой программы для Mac в релизах нет, запуск идёт из исходников.
 
-1. Установите Node.js 18 или новее. Через [Homebrew](https://brew.sh): `brew install node`.
+1. Установите Node.js 20.19 или новее. Через [Homebrew](https://brew.sh): `brew install node`.
    Без Homebrew: установщик `.pkg` с [nodejs.org](https://nodejs.org). Проверка: `node -v`.
 2. Откройте «Терминал» и скачайте проект:
    ```bash
@@ -212,6 +218,7 @@ iDispenser/
 ├── download/              # Inbox: files uploaded by users (configurable path)
 ├── docs/ARCHITECTURE.md   # Architecture, tunnel fixes, API
 ├── config.example.json    # Copy to config.json to change folders / ports
+├── scripts/smoke.mjs      # End-to-end smoke test (npm test)
 ├── server.js              # Entry point
 └── run.bat                # Windows 1-click launcher
 ```

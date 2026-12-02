@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import * as esbuild from 'esbuild';
 
+import { ZipArchive } from 'archiver';
+
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -123,11 +125,10 @@ fs.writeFileSync(path.join(APP_DIR, 'README.txt'), [
 ].join('\r\n'));
 
 step('Packing release zip');
-const archiver = require('archiver');
 const zipPath = path.join(DIST, `iDispenser-${pkg.version}-${target}.zip`);
 await new Promise((resolve, reject) => {
   const out = fs.createWriteStream(zipPath);
-  const zip = archiver('zip', { zlib: { level: 9 } });
+  const zip = new ZipArchive({ zlib: { level: 9 } });
   out.on('close', resolve);
   zip.on('error', reject);
   zip.pipe(out);
