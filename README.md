@@ -108,7 +108,7 @@ git clone https://github.com/mercooler666/iDispenser.git
 Double-click **`run.bat`**. If Node.js 18+ is not installed, it downloads a portable copy into `runtime\`
 (official nodejs.org build, SHA-256 verified — nothing is installed system-wide), installs dependencies and starts the server.
 
-### Option 3 — Linux / macOS / manual
+### Option 3 — Linux / manual (macOS: see below)
 ```bash
 npm install
 npm start
@@ -116,6 +116,44 @@ npm start
 
 > Python is **not** required. The only external tools are `cloudflared` (downloaded automatically when you pick Cloudflare)
 > and `ssh` for Serveo (built into Windows 10/11, macOS and Linux).
+
+### 🍏 macOS — пошаговая инструкция
+
+Готовой программы для Mac в релизах нет, запуск идёт из исходников.
+
+1. Установите Node.js 18 или новее. Через [Homebrew](https://brew.sh): `brew install node`.
+   Без Homebrew: установщик `.pkg` с [nodejs.org](https://nodejs.org). Проверка: `node -v`.
+2. Откройте «Терминал» и скачайте проект:
+   ```bash
+   git clone https://github.com/mercooler666/iDispenser.git
+   cd iDispenser
+   npm install
+   ```
+   Если macOS предложит установить инструменты командной строки (для `git`), согласитесь и повторите команду.
+3. Запустите сервер:
+   ```bash
+   npm start
+   ```
+   Откройте в браузере <http://localhost:5050>. Файлы для раздачи кладите в папку `share`, загрузки гостей появятся в `download`.
+4. Телефон или другой компьютер в той же Wi-Fi сети: откройте адрес из строки `Local Wi-Fi` в Терминале (или QR-код на странице).
+   Если macOS спросит, разрешить ли `node` входящие подключения, нажмите «Разрешить».
+5. Доступ через интернет:
+   * Cloudflare (по умолчанию): один раз выполните `brew install cloudflared`, затем включите туннель на странице.
+     Автоматически на Mac `cloudflared` не скачивается.
+   * Serveo: ничего устанавливать не нужно, используется встроенный `ssh`.
+6. Остановить сервер: `Ctrl+C`. Следующий запуск: `cd iDispenser && npm start`.
+
+**Другие папки:** `cp config.example.json config.json`, затем укажите, например, `"shareDir": "/Users/ИМЯ/Movies"`.
+
+**Если не работает:**
+* `Port 5050 is already in use`: сервер уже запущен. Найти процесс: `lsof -i :5050`.
+  Другой порт: `IDISPENSER_PORT=5060 npm start`.
+* `Unknown host name`: откройте сервер по IP-адресу или добавьте имя в `allowedHosts` в `config.json`.
+
+> ⚠️ По умолчанию все устройства в вашей Wi-Fi сети получают права администратора. Не запускайте сервер в чужих и публичных сетях.
+
+**macOS in short:** `brew install node`, then `git clone`, `npm install`, `npm start` and open <http://localhost:5050>.
+For the Cloudflare tunnel run `brew install cloudflared` once.
 
 ### Build the exe yourself / Собрать exe
 ```bash

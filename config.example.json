@@ -5,6 +5,7 @@
   "downloadDir": "download",
   "dataDir": "data",
   "lanIsAdmin": true,
+  "allowedHosts": [],
   "downloadVisibility": "own",
   "watchPolling": false,
   "tunnelProvider": "cloudflare",

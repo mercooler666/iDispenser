@@ -7,12 +7,16 @@
 // Host / X-Forwarded-For headers. On the LAN listener only the real socket address counts.
 
 const crypto = require('crypto');
+const net = require('net');
+const os = require('os');
 
 const SID_COOKIE = 'dispenser_sid';
 const AUTH_COOKIE = 'dispenser_auth';
 const SID_RE = /^[A-Za-z0-9_-]{8,80}$/;
 const MAX_FAILS = 5;
 const LOCKOUT_MS = 15 * 60 * 1000;
+// Client addresses behind a tunnel can be forged, so all external failures are capped too.
+const MAX_GLOBAL_FAILS = 50;
 
 function parseCookies(header) {
   const out = {};
@@ -44,6 +48,14 @@ function isPrivateIp(ip) {
   return false;
 }
 
+function hostName(header) {
+  try {
+    return new URL(`http://${header}`).hostname.toLowerCase();
+  } catch (_) {
+    return '';
+  }
+}
+
 function safeEqual(a, b) {
   const ba = Buffer.from(String(a));
   const bb = Buffer.from(String(b));
@@ -57,6 +69,7 @@ class Auth {
     this.tunnel = tunnel;
     this.tokens = new Set();
     this.failures = new Map(); // ip -> { count, until }
+    this.globalFailures = { count: 0, until: 0 };
   }
 
   // Mark sockets of the public (tunnel) listener.
@@ -82,9 +95,10 @@ class Auth {
     const socketIp = normalizeIp(req.socket?.remoteAddress);
     if (!req.socket?.isPublicListener) return socketIp;
     // Behind a tunnel the socket is the local tunnel client; the real address is in headers.
-    const cf = req.headers['cf-connecting-ip'];
+    // Only Cloudflare is known to overwrite cf-connecting-ip; otherwise take the hop added by the proxy.
+    const cf = this.tunnel.getState().provider === 'cloudflare' ? req.headers['cf-connecting-ip'] : '';
     const xff = req.headers['x-forwarded-for'];
-    const ip = cf || (xff ? String(xff).split(',')[0] : '') || req.headers['x-real-ip'];
+    const ip = cf || (xff ? String(xff).split(',').pop() : '');
     return normalizeIp(ip || socketIp);
   }
 
@@ -100,21 +114,39 @@ class Auth {
     return { sid, ip, isPublic, isLocal, isAuthed, isAdmin, userAgent: req.headers['user-agent'] || '' };
   }
 
+  // The PIN is accepted only by verifyPin(), where attempts are counted.
   hasValidAuth(req, cookies) {
-    const pin = this.tunnel.getState().pin;
-    if (!pin) return false;
+    if (!this.tunnel.getState().pin) return false;
     const token = cookies[AUTH_COOKIE];
-    if (token && this.tokens.has(token)) return true;
-    const candidate = req.headers['x-dispenser-pin'] || this.queryPin(req);
-    return !!candidate && safeEqual(candidate, pin);
+    return !!token && this.tokens.has(token);
   }
 
-  queryPin(req) {
+  // DNS rebinding protection: on the LAN listener only addresses that really name this PC.
+  isAllowedHost(req) {
+    if (req.socket?.isPublicListener) return true; // external clients always need the PIN
+    const name = hostName(req.headers.host);
+    if (!name) return false;
+    if (net.isIP(name.replace(/^\[|\]$/g, ''))) return true;
+    const machine = os.hostname().toLowerCase();
+    const short = machine.split('.')[0];
+    return ['localhost', machine, short, `${short}.local`, ...this.config.allowedHosts].includes(name);
+  }
+
+  // Browsers send Origin with every WebSocket handshake; it must be our own page.
+  isAllowedOrigin(req) {
+    const origin = req.headers.origin;
+    if (!origin) return true; // not a browser
+    let url;
     try {
-      return new URL(req.url, 'http://x').searchParams.get('pin');
+      url = new URL(origin);
     } catch (_) {
-      return null;
+      return false;
     }
+    const own = [req.headers.host];
+    // Some tunnels (localtunnel) rewrite Host, so the tunnel's own address is accepted too.
+    const tunnelUrl = this.tunnel.getState().url;
+    if (req.socket?.isPublicListener && tunnelUrl) own.push(new URL(tunnelUrl).host);
+    return own.some((h) => h && new URL(`${url.protocol}//${h}`).host === url.host);
   }
 
   // Returns { ok, status, error, retryAfter } and sets an HttpOnly auth cookie on success.
@@ -126,11 +158,21 @@ class Auth {
       return { ok: false, status: 429, error: 'Too many attempts', retryAfter: Math.ceil((rec.until - now) / 1000) };
     }
 
+    const external = !!req.socket?.isPublicListener;
+    const all = this.globalFailures;
+    if (external && all.until > now && all.count >= MAX_GLOBAL_FAILS) {
+      return { ok: false, status: 429, error: 'Too many attempts', retryAfter: Math.ceil((all.until - now) / 1000) };
+    }
+
     const current = this.tunnel.getState().pin;
     if (!current || !pin || !safeEqual(String(pin).trim(), current)) {
       const next = rec && rec.until > now ? rec : { count: 0, until: now + LOCKOUT_MS };
       next.count++;
       this.failures.set(ip, next);
+      if (external) {
+        if (all.until <= now) Object.assign(all, { count: 0, until: now + LOCKOUT_MS });
+        all.count++;
+      }
       return { ok: false, status: 400, error: 'Invalid PIN code' };
     }
 
@@ -146,6 +188,7 @@ class Auth {
   resetTokens() {
     this.tokens.clear();
     this.failures.clear();
+    this.globalFailures = { count: 0, until: 0 };
   }
 }
 

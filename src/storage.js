@@ -58,6 +58,14 @@ class Storage {
     for (const root of ROOTS) {
       fs.mkdirSync(this.metaDir(root, 'uploads'), { recursive: true });
     }
+    // Files removed while the server was stopped.
+    for (const key of [...this.state.owners.keys()]) {
+      const [root, ...rest] = key.split('/');
+      if (ROOTS.includes(root) && !fs.existsSync(path.join(this.roots[root], ...rest))) {
+        this.state.owners.delete(key);
+        this.state.save();
+      }
+    }
   }
 
   metaDir(root, ...sub) {
@@ -84,6 +92,53 @@ class Storage {
     const back = path.relative(base, abs);
     if (back.startsWith('..') || path.isAbsolute(back)) throw new HttpError(400, 'Invalid path');
     return { root, rel: r, abs, key: r ? `${root}/${r}` : root };
+  }
+
+  // Windows and macOS find "SECRET.TXT" when the file is "secret.txt" (or uses another Unicode
+  // form), while hidden flags and owners are keyed by the exact name. Only the exact name is valid.
+  async isExact(root, rel) {
+    let dir = this.rootDir(root);
+    for (const part of rel ? rel.split('/') : []) {
+      const names = await fsp.readdir(dir).catch(() => []);
+      if (!names.includes(part)) return false;
+      dir = path.join(dir, part);
+    }
+    return true;
+  }
+
+  // The file disappeared from disk: a new file with the same name must not inherit its owner.
+  // Hidden flags are kept, so replacing a hidden file does not publish it.
+  forgetOwner(absPath) {
+    if (fs.existsSync(absPath)) return;
+    for (const root of ROOTS) {
+      const rel = path.relative(this.roots[root], absPath);
+      if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) continue;
+      const key = `${root}/${rel.split(path.sep).join('/')}`;
+      for (const k of [...this.state.owners.keys()]) {
+        if (k === key || k.startsWith(`${key}/`)) {
+          this.state.owners.delete(k);
+          this.state.save();
+        }
+      }
+    }
+  }
+
+  // Size and file count of a folder without the parts hidden from regular users.
+  async visibleStats(root, rel, abs) {
+    let { size, count } = await this.dirStats(abs);
+    const prefix = `${root}/${rel}/`;
+    for (const key of this.state.hidden) {
+      if (!key.startsWith(prefix)) continue;
+      const childRel = key.slice(root.length + 1);
+      if (this.isHidden(root, path.posix.dirname(childRel))) continue; // counted with its parent
+      const childAbs = path.join(this.rootDir(root), childRel);
+      const s = await fsp.stat(childAbs).catch(() => null);
+      if (!s) continue;
+      const sub = s.isDirectory() ? await this.dirStats(childAbs) : { size: s.size, count: 1 };
+      size -= sub.size;
+      count -= sub.count;
+    }
+    return { size: Math.max(0, size), count: Math.max(0, count) };
   }
 
   // A hidden folder hides everything inside it.
@@ -151,7 +206,7 @@ class Storage {
   async list(ctx, root, rel) {
     const t = this.resolve(root, rel);
     const st = await fsp.stat(t.abs).catch(() => null);
-    if (!st || !st.isDirectory() || !this.canSee(ctx, root, t.rel, true)) {
+    if (!st || !st.isDirectory() || !(await this.isExact(root, t.rel)) || !this.canSee(ctx, root, t.rel, true)) {
       throw new HttpError(404, 'Folder not found');
     }
 
@@ -172,7 +227,7 @@ class Storage {
       let count = 0;
       if (isDir) {
         if (showDirSizes) {
-          ({ size, count } = await this.dirStats(abs));
+          ({ size, count } = ctx.isAdmin ? await this.dirStats(abs) : await this.visibleStats(root, childRel, abs));
         } else {
           size = null;
         }
@@ -212,7 +267,7 @@ class Storage {
   async fileForDownload(ctx, root, rel) {
     const t = this.resolve(root, rel);
     const st = await fsp.stat(t.abs).catch(() => null);
-    if (!st || !st.isFile() || !this.canSee(ctx, root, t.rel, false)) {
+    if (!st || !st.isFile() || !(await this.isExact(root, t.rel)) || !this.canSee(ctx, root, t.rel, false)) {
       throw new HttpError(404, 'File not found');
     }
     return { ...t, size: st.size, name: path.basename(t.abs) };
@@ -221,7 +276,7 @@ class Storage {
   async ensureFolder(root, rel) {
     const t = this.resolve(root, rel);
     const st = await fsp.stat(t.abs).catch(() => null);
-    if (!st || !st.isDirectory()) throw new HttpError(404, 'Folder not found');
+    if (!st || !st.isDirectory() || !(await this.isExact(root, t.rel))) throw new HttpError(404, 'Folder not found');
     return t;
   }
 
@@ -253,6 +308,7 @@ class Storage {
       try {
         const t = this.resolve(root, rel);
         if (!t.rel) throw new HttpError(400, 'Cannot delete the root folder');
+        if (!(await this.isExact(root, t.rel))) throw new HttpError(404, 'Item not found');
         await fsp.rm(t.abs, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
         this.state.purge(t.key);
         return { path: t.rel, ok: true };
@@ -282,6 +338,7 @@ class Storage {
         if (dest.abs === src.abs || dest.abs.startsWith(src.abs + path.sep)) {
           throw new HttpError(400, 'Cannot move a folder into itself');
         }
+        if (path.dirname(src.abs) === dest.abs) return { path: rel, ok: true, newPath: src.rel };
         const target = uniquePath(dest.abs, path.basename(src.abs));
         try {
           await fsp.rename(src.abs, target);
@@ -319,7 +376,9 @@ class Storage {
       }
     };
     const unique = [...new Set(rels.map((r) => this.normRel(r)).filter(Boolean))];
-    for (const rel of unique) await visit(rel, path.posix.basename(rel));
+    for (const rel of unique) {
+      if (await this.isExact(root, rel)) await visit(rel, path.posix.basename(rel));
+    }
     return out;
   }
 }

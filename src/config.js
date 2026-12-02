@@ -30,13 +30,22 @@ const int = (value) => {
 
 const VISIBILITY = ['own', 'all', 'none'];
 
+const port = (envKey, fileKey, def) => {
+  const value = pick(envKey, fileKey, def);
+  const n = Number(value);
+  if (Number.isInteger(n) && n > 0 && n < 65536) return n;
+  console.warn(`[config] Invalid ${fileKey} "${value}", using ${def}`);
+  return def;
+};
+const visibility = pick('IDISPENSER_DOWNLOAD_VISIBILITY', 'downloadVisibility', 'own');
+
 const config = {
   appRoot: APP_ROOT,
 
   // LAN listener (browsers on the local network + localhost)
-  port: int(pick('IDISPENSER_PORT', 'port', 5050)),
+  port: port('IDISPENSER_PORT', 'port', 5050),
   // Loopback-only listener that tunnels point to. Everything arriving here is "external".
-  publicPort: int(pick('IDISPENSER_PUBLIC_PORT', 'publicPort', 5051)),
+  publicPort: port('IDISPENSER_PUBLIC_PORT', 'publicPort', 5051),
 
   roots: {
     // What the server distributes. Every file placed here shows up in the UI unless hidden/deleted by an admin.
@@ -51,7 +60,13 @@ const config = {
   lanIsAdmin: String(pick('IDISPENSER_LAN_IS_ADMIN', 'lanIsAdmin', true)) !== 'false',
 
   // What non-admin users see inside the download root: their own uploads, everything, or nothing.
-  downloadVisibility: VISIBILITY.includes(file.downloadVisibility) ? file.downloadVisibility : 'own',
+  downloadVisibility: VISIBILITY.includes(visibility) ? visibility : 'own',
+
+  // Extra host names (besides IP addresses, localhost and the PC name) accepted on the LAN port.
+  allowedHosts: [].concat(pick('IDISPENSER_ALLOWED_HOSTS', 'allowedHosts', []))
+    .flatMap((v) => String(v).split(','))
+    .map((v) => v.trim().toLowerCase())
+    .filter(Boolean),
 
   // Polling is only needed for network drives that do not emit change events.
   watchPolling: String(pick('IDISPENSER_WATCH_POLLING', 'watchPolling', false)) === 'true',

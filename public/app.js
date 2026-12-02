@@ -283,7 +283,7 @@ function renderFiles() {
     const mainButtons = item.isDir
       ? `<button class="btn btn-primary" data-act="open">▶️ ${escapeHtml(t('open'))}</button>
          <button class="btn btn-secondary" data-act="zip">${escapeHtml(t('downloadZip'))}</button>`
-      : `<a href="${escapeHtml(itemHref(state.root, item.path))}" download class="btn btn-primary">${escapeHtml(t('download'))}</a>
+      : `<a href="${escapeHtml(itemHref(state.root, item.path))}"${useResumable() ? ' data-act="resumable"' : ' download'} class="btn btn-primary">${escapeHtml(t('download'))}</a>
          <button class="btn btn-secondary" data-act="link">${escapeHtml(t('tunnelLink'))}</button>`;
 
     return `
@@ -328,6 +328,10 @@ $('filesList').addEventListener('click', (e) => {
   const item = state.items.find((i) => i.path === rel);
   if (!item) return;
   switch (actEl.dataset.act) {
+    case 'resumable':
+      e.preventDefault();
+      triggerDownload(actEl.getAttribute('href'));
+      break;
     case 'select':
       if (actEl.checked) state.selection.add(rel); else state.selection.delete(rel);
       row.classList.toggle('is-selected', actEl.checked);
@@ -383,11 +387,23 @@ $('bulkActions').addEventListener('click', (e) => {
 
 $('searchInput').addEventListener('input', (e) => {
   state.filter = e.target.value;
+  // Bulk actions must never touch items the user cannot see.
+  const shown = new Set(visibleItems().map((i) => i.path));
+  for (const p of state.selection) if (!shown.has(p)) state.selection.delete(p);
   renderFiles();
   renderBulkBar();
 });
 
 function triggerDownload(url) {
+  // Chrome does not pass <a download> requests to the service worker, so resumable downloads
+  // are started as a navigation of a hidden frame (the page itself stays where it is).
+  if (url.startsWith('/__resumable/')) {
+    const frame = document.createElement('iframe');
+    frame.hidden = true;
+    frame.src = url;
+    document.body.appendChild(frame);
+    return;
+  }
   const a = document.createElement('a');
   a.href = url;
   a.download = '';

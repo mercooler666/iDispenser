@@ -34,6 +34,11 @@ const { HttpError, asyncRoute } = require('./src/errors');
   }
 }
 
+if (config.port === config.publicPort) {
+  runtime.fatalExit('[config] "port" and "publicPort" must be different.');
+  return;
+}
+
 // ---------------------------------------------------------------------------
 // Services
 // ---------------------------------------------------------------------------
@@ -79,12 +84,15 @@ const app = express();
 app.disable('x-powered-by');
 
 app.use((req, res, next) => {
+  if (!auth.isAllowedHost(req)) {
+    return res.status(421).type('text').send('Unknown host name. Open iDispenser by IP address, or add this name to "allowedHosts" in config.json.');
+  }
   auth.ensureSid(req, res);
   req.ctx = auth.context(req);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('X-Frame-Options', 'DENY');
-  next();
+  return next();
 });
 
 const OPEN_API = new Set(['/api/status', '/api/health', '/api/ping', '/api/auth/pin', '/api/verify-pin']);
@@ -341,6 +349,10 @@ setInterval(() => {
 setInterval(() => { if (wss.clients.size) broadcastAdminStats(); }, 5000).unref();
 
 function onUpgrade(req, socket, head) {
+  if (!auth.isAllowedHost(req) || !auth.isAllowedOrigin(req)) {
+    socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
+    return;
+  }
   const ctx = auth.context(req);
   wss.handleUpgrade(req, socket, head, (ws) => {
     ws.ctx = ctx;
@@ -371,8 +383,9 @@ const watcher = chokidar.watch(Object.values(config.roots), {
     return rel.split(path.sep).some((part) => part.startsWith('.'));
   }
 });
-watcher.on('all', (_event, p) => {
+watcher.on('all', (event, p) => {
   storage.invalidate(p);
+  if (event === 'unlink' || event === 'unlinkDir') storage.forgetOwner(p);
   notifyFilesChanged(rootOf(p));
 });
 watcher.on('error', (e) => console.warn(`[watcher] ${e.message}`));

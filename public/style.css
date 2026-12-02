@@ -1255,6 +1255,9 @@ input[type="checkbox"] {
 
 @media (max-width: 720px) {
   .file-item { flex-wrap: wrap; }
-  .file-meta { min-width: 0; }
+  .file-meta { min-width: 0; flex-basis: 100%; }
   .bulk-actions { margin-left: 0; }
+  .header, .header-right, .net-card-header, .net-title, .url-box, .provider-row { flex-wrap: wrap; }
+  .net-card { min-width: 0; }
+  .provider-select { min-width: 0; max-width: 100%; }
 }

@@ -25,6 +25,7 @@ const MIN_CHUNK = 1024 * 1024;
 const MAX_CHUNK = 64 * 1024 * 1024; // Cloudflare rejects request bodies over 100 MB
 const DEFAULT_CHUNK = 8 * 1024 * 1024;
 const STALE_MS = 48 * 3600 * 1000;
+const RESERVE_MS = 3600 * 1000; // idle uploads stop reserving disk space after this
 
 class UploadManager {
   constructor({ storage, state, monitor, onComplete }) {
@@ -33,6 +34,7 @@ class UploadManager {
     this.monitor = monitor;
     this.onComplete = onComplete;
     this.sessions = new Map();
+    this.initQueue = Promise.resolve();
     setInterval(() => this.cleanup().catch(() => {}), 3600 * 1000).unref();
   }
 
@@ -105,7 +107,26 @@ class UploadManager {
     this.monitor.transfer(ctx, s.id, { type: 'upload', fileName: s.name, totalBytes: s.size, bytesTransferred: Math.min(live, s.size) });
   }
 
-  async init(ctx, body) {
+  // Bytes still to be written by active uploads to the same disk as "dir".
+  async reservedBytes(dir) {
+    const { dev } = await fsp.stat(dir);
+    let total = 0;
+    for (const s of this.sessions.values()) {
+      if (!s.inflight.size && Date.now() - s.updatedAt > RESERVE_MS) continue;
+      const other = await fsp.stat(this.dir(s.root)).catch(() => null);
+      if (other && other.dev === dev) total += s.size - s.receivedBytes;
+    }
+    return total;
+  }
+
+  // Sessions are created one at a time, so parallel requests cannot all claim the same free space.
+  init(ctx, body) {
+    const result = this.initQueue.then(() => this._init(ctx, body));
+    this.initQueue = result.catch(() => {});
+    return result;
+  }
+
+  async _init(ctx, body) {
     const root = String(body.root || 'download');
     if (!ROOTS.includes(root)) throw new HttpError(400, 'Unknown storage root');
     if (root !== 'download' && !ctx.isAdmin) throw new HttpError(403, 'Only administrators can upload into the share folder');
@@ -130,7 +151,7 @@ class UploadManager {
     await fsp.mkdir(dir, { recursive: true });
     try {
       const st = await fsp.statfs(dir);
-      if (st.bavail * st.bsize < size + 64 * 1024 * 1024) throw new HttpError(507, 'Not enough free disk space on the server');
+      if (st.bavail * st.bsize < size + (await this.reservedBytes(dir)) + 64 * 1024 * 1024) throw new HttpError(507, 'Not enough free disk space on the server');
     } catch (e) {
       if (e instanceof HttpError) throw e; // statfs unsupported -> just try
     }

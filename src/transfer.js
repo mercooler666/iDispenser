@@ -84,13 +84,23 @@ class TransferService {
     const name = top.length === 1 ? `${top[0].split('/').pop()}.zip` : `iDispenser-${stamp}.zip`;
 
     const ticket = crypto.randomBytes(16).toString('hex');
-    this.tickets.set(ticket, { sid: ctx.sid, entries, totalBytes, name, expires: Date.now() + TICKET_TTL_MS });
+    this.tickets.set(ticket, { sid: ctx.sid, root, entries, totalBytes, name, expires: Date.now() + TICKET_TTL_MS });
     return { url: `/api/zip/${ticket}`, name, files: files.length, totalBytes };
   }
 
-  streamZip(ctx, ticket, req, res) {
+  async streamZip(ctx, ticket, req, res) {
     const t = this.tickets.get(ticket);
     if (!t || t.sid !== ctx.sid || t.expires < Date.now()) throw new HttpError(404, 'Download link expired, select the files again');
+
+    // Files may have been removed or hidden since the link was created.
+    for (const e of t.entries) {
+      if (e.dir) continue;
+      try {
+        await this.storage.fileForDownload(ctx, t.root, e.rel);
+      } catch (_) {
+        throw new HttpError(409, 'The selection has changed, select the files again');
+      }
+    }
 
     const fileCount = t.entries.filter((e) => !e.dir).length;
     const archive = archiver('zip', {
@@ -103,7 +113,12 @@ class TransferService {
     res.setHeader('Cache-Control', 'no-store, no-transform');
     trackResponse(res, this.monitor, ctx, { key: ticket, fileName: t.name, totalBytes: t.totalBytes });
 
-    archive.on('warning', (e) => console.warn(`[zip] ${e.message}`));
+    // A warning means a file could not be added: break the download instead of delivering a partial archive.
+    archive.on('warning', (e) => {
+      console.warn(`[zip] ${e.message}`);
+      archive.abort();
+      res.destroy(e);
+    });
     archive.on('error', (e) => {
       console.error(`[zip] ${e.message}`);
       res.destroy(e);
