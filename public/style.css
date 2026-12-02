@@ -1261,3 +1261,10 @@ input[type="checkbox"] {
   .net-card { min-width: 0; }
   .provider-select { min-width: 0; max-width: 100%; }
 }
+
+.saved-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 13px; }
+.saved-notice.hidden { display: none; }
+.saved-notice code { word-break: break-all; }
+.btn-reveal { background: none; border: 0; cursor: pointer; font-size: 15px; }
+.pin-badge-wrapper.hidden { display: none; }
+#lanPinRow { flex-wrap: wrap; }

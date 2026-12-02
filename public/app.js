@@ -45,6 +45,7 @@ function setLanguage(lang) {
   localStorage.setItem('dispenser_lang', lang);
   if ($('langSelect').value !== lang) $('langSelect').value = lang;
   applyTranslations();
+  renderLanAccess();
   updateRoleUI();
   renderFileView();
   if (serverStatus) updateTunnelStatusUI(serverStatus.tunnel);
@@ -91,6 +92,7 @@ const state = {
   breadcrumbs: [],
   totalSize: '',
   isAdmin: false,
+  isHost: false,
   selection: new Set(),
   filter: ''
 };
@@ -219,7 +221,8 @@ function renderFileView() {
 
   const hintKey = state.root === 'share' ? 'shareHint' : (state.isAdmin ? 'downloadHint' : 'downloadHintUser');
   const folderPath = serverStatus && serverStatus.roots ? serverStatus.roots[state.root] : '';
-  $('rootHint').innerHTML = `${escapeHtml(t(hintKey))}${folderPath ? `<br><span class="root-path">${escapeHtml(t('folderOnPc'))} <code>${escapeHtml(folderPath)}</code></span>` : ''}`;
+  $('rootHint').innerHTML = `${escapeHtml(t(hintKey))}${folderPath ? `<br><span class="root-path">${escapeHtml(t('folderOnPc'))} <code>${escapeHtml(folderPath)}</code>${state.isHost && state.isAdmin ? ` <button type="button" class="btn-reveal" data-reveal title="${escapeHtml(t('reveal'))}">📂</button>` : ''}</span>` : ''}`;
+  renderSavedNotice();
 
   renderBreadcrumbs();
   renderFiles();
@@ -280,6 +283,9 @@ function renderFiles() {
       ? `📁 ${escapeHtml(t('itemsCount', { count: item.count || 0 }))}${item.sizeFormatted ? ` • ${escapeHtml(item.sizeFormatted)}` : ''} • ${new Date(item.mtime).toLocaleDateString()}`
       : `${escapeHtml(item.sizeFormatted)} • ${new Date(item.mtime).toLocaleString()}`;
 
+    const revealButton = admin && state.isHost
+      ? `<button class="btn btn-secondary btn-sm" data-act="reveal" title="${escapeHtml(t('reveal'))}">📂</button>` : '';
+
     const mainButtons = item.isDir
       ? `<button class="btn btn-primary" data-act="open">▶️ ${escapeHtml(t('open'))}</button>
          <button class="btn btn-secondary" data-act="zip">${escapeHtml(t('downloadZip'))}</button>`
@@ -299,7 +305,7 @@ function renderFiles() {
             <div class="file-sub">${sub}</div>
           </div>
         </div>
-        <div class="file-actions">${mainButtons}${adminButtons}</div>
+        <div class="file-actions">${mainButtons}${revealButton}${adminButtons}</div>
       </div>`;
   }).join('');
 }
@@ -338,6 +344,7 @@ $('filesList').addEventListener('click', (e) => {
       renderBulkBar();
       break;
     case 'open': openFolder(rel); break;
+    case 'reveal': revealItem(state.root, rel); break;
     case 'zip': downloadSelection([rel]); break;
     case 'link': copyToClipboard(`${location.origin}${itemUrl(state.root, rel)}`, t('directLinkCopied')); break;
     case 'rename': openRenameModal(rel, item.name); break;
@@ -346,6 +353,41 @@ $('filesList').addEventListener('click', (e) => {
     case 'publish': publishItems([rel]); break;
     default:
   }
+});
+
+// Opens Explorer / Finder on the host computer.
+async function revealItem(root, rel) {
+  try {
+    await api('POST', '/api/items/reveal', { root, path: rel });
+  } catch (e) {
+    alert(`${t('error')}: ${e.message}`);
+  }
+}
+
+$('rootHint').addEventListener('click', (e) => {
+  if (e.target.closest('[data-reveal]')) revealItem(state.root, state.folder);
+});
+
+// Where the last uploaded file(s) ended up.
+let lastSaved = null; // { root, path, fullPath, count }
+
+function renderSavedNotice() {
+  const box = $('savedNotice');
+  box.classList.toggle('hidden', !lastSaved);
+  if (!lastSaved) return;
+  const where = lastSaved.fullPath || `${rootLabel(lastSaved.root)} / ${lastSaved.path}`;
+  const more = lastSaved.count > 1 ? ` (+${lastSaved.count - 1})` : '';
+  $('savedText').innerHTML = `✅ ${escapeHtml(t('savedTo'))} <code>${escapeHtml(where)}</code>${escapeHtml(more)}`;
+  $('btnSavedReveal').classList.toggle('hidden', !(state.isHost && state.isAdmin));
+  $('btnSavedReveal').title = t('reveal');
+}
+
+$('btnSavedReveal').addEventListener('click', () => {
+  if (lastSaved) revealItem(lastSaved.root, lastSaved.path);
+});
+$('btnSavedClose').addEventListener('click', () => {
+  lastSaved = null;
+  renderSavedNotice();
 });
 
 $('breadcrumbsBar').addEventListener('click', (e) => {
@@ -672,6 +714,7 @@ async function processQueue() {
   box.classList.remove('hidden');
   let total = uploadQueue.length;
   let index = 0;
+  let saved = 0;
   while (uploadQueue.length) {
     const job = uploadQueue.shift();
     index++;
@@ -679,6 +722,8 @@ async function processQueue() {
     activeUpload = new ChunkedUpload(job, index, () => index + uploadQueue.length);
     try {
       await activeUpload.run();
+      lastSaved = { ...activeUpload.result, count: ++saved };
+      renderSavedNotice();
     } catch (e) {
       if (e.name === 'AbortError') {
         $('uploadSpeed').textContent = t('uploadCancelled');
@@ -799,7 +844,7 @@ class ChunkedUpload {
     await Promise.all(Array.from({ length: Math.min(this.concurrency, pending.length) }, worker));
     this.checkCancelled();
 
-    await this.withRetry(() => api('POST', `/api/uploads/${this.id}/complete`, {}));
+    this.result = await this.withRetry(() => api('POST', `/api/uploads/${this.id}/complete`, {}));
     this.status = `100% • ${t('uploadSuccess')}`;
     $('uploadProgressBar').style.width = '100%';
     this.render();
@@ -875,6 +920,7 @@ function updateRoleUI() {
   badge.textContent = state.isAdmin ? t('roleAdmin') : t('roleUser');
   badge.className = `role-badge${state.isAdmin ? ' role-admin' : ''}`;
   $('adminPanel').classList.toggle('hidden', !state.isAdmin);
+  $('tunnelCard').classList.toggle('hidden', !state.isAdmin);
   if (state.isAdmin && mapInstance) setTimeout(() => mapInstance.invalidateSize(), 200);
   $('filesSectionTitleText').textContent = state.isAdmin ? t('filesAdminTitle') : t('filesUserTitle');
   $('btnNewFolder').classList.toggle('hidden', !state.isAdmin);
@@ -882,17 +928,41 @@ function updateRoleUI() {
 
 function updateStatusUI(status) {
   serverStatus = status;
+  state.isHost = !!status.isHost;
   if (typeof status.isAdmin === 'boolean' && status.isAdmin !== state.isAdmin) {
     state.isAdmin = status.isAdmin;
     updateRoleUI();
   }
   if (status.sessionId) mySessionId = status.sessionId;
 
-  $('networkGrid').style.display = status.isExternal && !state.isAdmin ? 'none' : 'grid';
+  $('networkGrid').style.display = (status.isExternal || status.requiresPin) && !state.isAdmin ? 'none' : 'grid';
+  renderLanAccess();
+  updateRoleUI();
   if (status.localUrl) $('localUrlInput').value = status.localUrl;
   if (status.tunnel) updateTunnelStatusUI(status.tunnel);
   renderFileView();
 }
+
+// Who gets what on the local network, and the PIN other devices have to enter.
+function renderLanAccess() {
+  if (!serverStatus) return;
+  const key = { pin: 'wifiDescPin', guest: 'wifiDescGuest', admin: 'wifiDesc' }[serverStatus.lanAccess] || 'wifiDesc';
+  setText('lblWifiDesc', t(key));
+  $('lanPinRow').classList.toggle('hidden', !serverStatus.lanPin);
+  setText('lblLanPin', t('lanPin'));
+  setText('lanPinDisplay', serverStatus.lanPin || '');
+  setText('btnNewLanPin', t('newPin'));
+  $('btnNewLanPin').classList.toggle('hidden', !serverStatus.isHost);
+}
+
+$('btnNewLanPin').addEventListener('click', async () => {
+  if (!confirm(t('newPinConfirm'))) return;
+  try {
+    await api('POST', '/api/admin/lan-pin', {});
+  } catch (e) {
+    alert(`${t('error')}: ${e.message}`);
+  }
+});
 
 function updateTunnelStatusUI(tunnel) {
   if (!tunnel) return;
@@ -1019,8 +1089,8 @@ function renderAdminUsers(users) {
       if (u.isLocal) local++; else guests++;
       const isAdmin = u.role === 'admin';
       const pingStr = typeof u.ping === 'number' ? `${u.ping} ms` : '< 1 ms';
-      const action = u.isLocal
-        ? `<span class="badge badge-wifi">${escapeHtml(t('localWifiAdmin'))}</span>`
+      const action = u.isHost || (u.isLocal && serverStatus && serverStatus.lanAccess === 'admin')
+        ? `<span class="badge badge-wifi">${escapeHtml(t(u.isHost ? 'thisPc' : 'localWifiAdmin'))}</span>`
         : `<button class="btn btn-sm ${isAdmin ? 'btn-danger' : 'btn-promote'}" data-role-sid="${escapeHtml(u.sessionId)}" data-role="${isAdmin ? 'user' : 'admin'}">${escapeHtml(isAdmin ? t('revokeAdmin') : t('makeAdmin'))}</button>`;
       const transfers = u.transfers || [];
       transfersCount += transfers.length;
@@ -1126,8 +1196,9 @@ function connectWs() {
       default:
     }
   };
-  ws.onclose = () => {
+  ws.onclose = (event) => {
     clearInterval(pingTimer);
+    if (event.code === 4003) return location.reload(); // access was revoked
     setTimeout(connectWs, 2000);
   };
 }

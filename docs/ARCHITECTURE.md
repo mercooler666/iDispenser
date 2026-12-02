@@ -74,6 +74,9 @@
 * PIN 4 цифры без ограничения попыток → 6 цифр, 5 ошибок = блокировка IP на 15 минут, после входа выдаётся
   случайный HttpOnly-токен (PIN не хранится в cookie/localStorage).
 * CSRF: изменяющие запросы принимаются только как `application/json`.
+* Локальная сеть (`lanAccess`: `pin` по умолчанию, `guest`, `admin`): админ всегда только компьютер-хост (запрос с его
+  собственного адреса без прокси-заголовков). У локальной сети свой постоянный PIN, свои токены и счётчики ошибок.
+  Доверенные устройства (назначенные админы) входят без PIN; «Новый PIN» отзывает всё.
 * Path traversal: проверка через `path.relative`, запрещены сегменты `..` и dot-папки.
 * PIN принимается только через `POST /api/auth/pin` (не из заголовка и не из URL запросов API). Кроме лимита по IP,
   есть общий лимит для внешних клиентов: 50 ошибок за 15 минут, так как IP за туннелем можно подделать.
@@ -95,6 +98,8 @@
 | POST | `/api/uploads` → `{id, received[]}`; PUT `/api/uploads/:id/:index`; POST `/api/uploads/:id/complete`; DELETE `/api/uploads/:id` | авторизованные |
 | POST | `/api/folders`, `/api/items/rename`, `/api/items/delete`, `/api/items/visibility`, `/api/items/move` | админ |
 | POST | `/api/admin/role`, `/api/tunnel/toggle` | админ |
+| POST | `/api/admin/lan-pin` (новый PIN сети) | только компьютер-хост |
+| POST | `/api/items/reveal` `{root, path}`: открыть в Проводнике / Finder | админ, только с компьютера-хоста |
 
 ## Что можно улучшить дальше
 

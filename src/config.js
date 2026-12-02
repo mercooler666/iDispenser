@@ -30,6 +30,25 @@ const int = (value) => {
 
 const VISIBILITY = ['own', 'all', 'none'];
 
+// Rights of other devices on the local network (the host PC is always an administrator):
+//   pin   - they enter the network PIN and get regular user rights (default)
+//   guest - regular user rights without a PIN
+//   admin - everyone is an administrator
+const LAN_ACCESS = ['pin', 'guest', 'admin'];
+
+function lanAccess() {
+  const value = pick('IDISPENSER_LAN_ACCESS', 'lanAccess', undefined);
+  if (value !== undefined) {
+    if (LAN_ACCESS.includes(value)) return value;
+    console.warn(`[config] Unknown lanAccess "${value}", using "pin"`);
+    return 'pin';
+  }
+  // The older "lanIsAdmin" switch is honoured when it was set explicitly.
+  const old = pick('IDISPENSER_LAN_IS_ADMIN', 'lanIsAdmin', undefined);
+  if (old === undefined) return 'pin';
+  return String(old) === 'false' ? 'guest' : 'admin';
+}
+
 const port = (envKey, fileKey, def) => {
   const value = pick(envKey, fileKey, def);
   const n = Number(value);
@@ -56,8 +75,7 @@ const config = {
 
   dataDir: dir(pick('IDISPENSER_DATA_DIR', 'dataDir', 'data')),
 
-  // Devices on a private network get admin rights automatically.
-  lanIsAdmin: String(pick('IDISPENSER_LAN_IS_ADMIN', 'lanIsAdmin', true)) !== 'false',
+  lanAccess: lanAccess(),
 
   // What non-admin users see inside the download root: their own uploads, everything, or nothing.
   downloadVisibility: VISIBILITY.includes(visibility) ? visibility : 'own',

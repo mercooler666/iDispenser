@@ -149,7 +149,8 @@ npm start
    npm start
    ```
    Откройте в браузере <http://localhost:5050>. Файлы для раздачи кладите в папку `share`, загрузки гостей появятся в `download`.
-4. Телефон или другой компьютер в той же Wi-Fi сети: откройте адрес из строки `Local Wi-Fi` в Терминале (или QR-код на странице).
+4. Телефон или другой компьютер в той же Wi-Fi сети: отсканируйте QR-код на странице (вход произойдёт сразу)
+   или откройте адрес из строки `Local Wi-Fi` и введите PIN сети (он там же, в Терминале и на странице).
    Если macOS спросит, разрешить ли `node` входящие подключения, нажмите «Разрешить».
 5. Доступ через интернет:
    * Cloudflare (по умолчанию): один раз выполните `brew install cloudflared`, затем включите туннель на странице.
@@ -164,7 +165,15 @@ npm start
   Другой порт: `IDISPENSER_PORT=5060 npm start`.
 * `Unknown host name`: откройте сервер по IP-адресу или добавьте имя в `allowedHosts` в `config.json`.
 
-> ⚠️ По умолчанию все устройства в вашей Wi-Fi сети получают права администратора. Не запускайте сервер в чужих и публичных сетях.
+**Защита в локальной сети** (`lanAccess` в `config.json`):
+* `"pin"` (по умолчанию): другие устройства вводят PIN и получают права пользователя;
+* `"guest"`: права пользователя без PIN;
+* `"admin"`: все устройства в сети администраторы.
+
+Компьютер с сервером всегда администратор. Своему телефону права админа можно выдать кнопкой в панели мониторинга.
+Кнопка «Новый PIN» отключает все остальные устройства и забывает доверенные.
+
+> ⚠️ В локальной сети трафик идёт по HTTP без шифрования, поэтому в чужих и публичных сетях сервер лучше не запускать.
 
 **macOS in short:** `brew install node`, then `git clone`, `npm install`, `npm start` and open <http://localhost:5050>.
 For the Cloudflare tunnel run `brew install cloudflared` once.
@@ -227,7 +236,7 @@ No, a modern web browser is enough.
 Yes, iDispenser is open source under the MIT License.
 
 ### Is it safe on public Wi-Fi?
-By default every device on the local network gets administrator rights, so run it only on networks you trust.
+By default other devices on the network have to enter the network PIN and get regular user rights. The local network uses plain HTTP, so someone able to intercept traffic could read it: prefer networks you trust.
 
 ### Как передать файлы с компьютера на телефон по Wi-Fi?
 Запустите iDispenser на компьютере, подключите телефон к той же сети и откройте адрес `Local Wi-Fi` или отсканируйте QR-код. Кабель и приложение на телефоне не нужны.

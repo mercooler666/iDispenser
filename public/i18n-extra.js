@@ -1,6 +1,14 @@
 // Strings added with the share/download split, bulk actions and resumable uploads.
 const extraTranslations = {
   en: {
+    lanPin: "Network PIN:",
+    newPin: "New PIN",
+    newPinConfirm: "Create a new network PIN? All other devices will be logged out and trusted devices forgotten.",
+    thisPc: "This computer",
+    wifiDescPin: "Other devices on the Wi-Fi enter the PIN and get regular user rights. Only this computer and trusted devices are administrators.",
+    wifiDescGuest: "Other devices on the Wi-Fi get regular user rights without a PIN. Only this computer and trusted devices are administrators.",
+    savedTo: "Saved to:",
+    reveal: "Show in folder",
     tabShare: "📤 Share",
     tabDownload: "📥 Inbox",
     rootShare: "Share",
@@ -34,6 +42,14 @@ const extraTranslations = {
     error: "Error"
   },
   uk: {
+    lanPin: "PIN мережі:",
+    newPin: "Новий PIN",
+    newPinConfirm: "Створити новий PIN мережі? Усі інші пристрої доведеться підключити знову, довірені буде забуто.",
+    thisPc: "Цей комп’ютер",
+    wifiDescPin: "Інші пристрої у Wi-Fi вводять PIN і отримують права користувача. Адміністратори лише цей комп’ютер і довірені пристрої.",
+    wifiDescGuest: "Інші пристрої у Wi-Fi отримують права користувача без PIN. Адміністратори лише цей комп’ютер і довірені пристрої.",
+    savedTo: "Збережено в:",
+    reveal: "Показати в папці",
     tabShare: "📤 Роздача",
     tabDownload: "📥 Прийом",
     rootShare: "Роздача",
@@ -67,6 +83,14 @@ const extraTranslations = {
     error: "Помилка"
   },
   ru: {
+    lanPin: "PIN сети:",
+    newPin: "Новый PIN",
+    newPinConfirm: "Создать новый PIN сети? Всем другим устройствам придётся войти заново, доверенные будут забыты.",
+    thisPc: "Этот компьютер",
+    wifiDescPin: "Другие устройства в Wi-Fi вводят PIN и получают права пользователя. Администраторы только этот компьютер и доверенные устройства.",
+    wifiDescGuest: "Другие устройства в Wi-Fi получают права пользователя без PIN. Администраторы только этот компьютер и доверенные устройства.",
+    savedTo: "Сохранено в:",
+    reveal: "Показать в папке",
     tabShare: "📤 Раздача",
     tabDownload: "📥 Приём",
     rootShare: "Раздача",
@@ -100,6 +124,14 @@ const extraTranslations = {
     error: "Ошибка"
   },
   de: {
+    lanPin: "Netzwerk-PIN:",
+    newPin: "Neue PIN",
+    newPinConfirm: "Neue Netzwerk-PIN erstellen? Alle anderen Geräte werden abgemeldet und vertraute Geräte vergessen.",
+    thisPc: "Dieser Computer",
+    wifiDescPin: "Andere Geräte im WLAN geben die PIN ein und erhalten Benutzerrechte. Administratoren sind nur dieser Computer und vertraute Geräte.",
+    wifiDescGuest: "Andere Geräte im WLAN erhalten Benutzerrechte ohne PIN. Administratoren sind nur dieser Computer und vertraute Geräte.",
+    savedTo: "Gespeichert in:",
+    reveal: "Im Ordner anzeigen",
     tabShare: "📤 Freigabe",
     tabDownload: "📥 Eingang",
     rootShare: "Freigabe",
@@ -133,6 +165,14 @@ const extraTranslations = {
     error: "Fehler"
   },
   it: {
+    lanPin: "PIN di rete:",
+    newPin: "Nuovo PIN",
+    newPinConfirm: "Creare un nuovo PIN di rete? Gli altri dispositivi dovranno accedere di nuovo e quelli fidati saranno dimenticati.",
+    thisPc: "Questo computer",
+    wifiDescPin: "Gli altri dispositivi Wi-Fi inseriscono il PIN e ottengono i diritti utente. Amministratori sono solo questo computer e i dispositivi fidati.",
+    wifiDescGuest: "Gli altri dispositivi Wi-Fi ottengono i diritti utente senza PIN. Amministratori sono solo questo computer e i dispositivi fidati.",
+    savedTo: "Salvato in:",
+    reveal: "Mostra nella cartella",
     tabShare: "📤 Condivisi",
     tabDownload: "📥 In arrivo",
     rootShare: "Condivisi",

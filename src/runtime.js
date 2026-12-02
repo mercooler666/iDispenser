@@ -4,7 +4,7 @@
 // single executable (iDispenser.exe, built by scripts/build-exe.mjs).
 
 const path = require('path');
-const { exec } = require('child_process');
+const { exec, execFile } = require('child_process');
 
 let sea = null;
 try {
@@ -59,6 +59,33 @@ function openBrowser(url) {
   exec(cmd, () => {});
 }
 
+// Show an item in Explorer / Finder / the Linux file manager: folders are opened,
+// files are highlighted inside their folder. No shell is involved, so names cannot inject commands.
+function revealItem(abs, isDir) {
+  let command;
+  let args;
+  const options = {};
+  if (process.platform === 'win32') {
+    command = 'explorer.exe';
+    args = [isDir ? `"${abs}"` : `/select,"${abs}"`]; // Windows names cannot contain quotes
+    options.windowsVerbatimArguments = true;
+  } else if (process.platform === 'darwin') {
+    command = 'open';
+    // "-R" also for packages (*.app), so nothing is ever launched
+    args = isDir && !path.extname(abs) ? [abs] : ['-R', abs];
+  } else {
+    command = 'xdg-open';
+    args = [isDir ? abs : path.dirname(abs)];
+  }
+  return new Promise((resolve, reject) => {
+    execFile(command, args, options, (err) => {
+      // explorer.exe exits with code 1 even when the window opens
+      if (err && !(process.platform === 'win32' && err.code === 1)) reject(err);
+      else resolve();
+    });
+  });
+}
+
 // When the exe is started by double click, its console closes on exit; keep fatal
 // errors readable until the user presses Enter.
 function fatalExit(message) {
@@ -72,4 +99,4 @@ function fatalExit(message) {
   process.exit(1);
 }
 
-module.exports = { isSea, APP_ROOT, staticMiddleware, openBrowser, fatalExit };
+module.exports = { isSea, APP_ROOT, staticMiddleware, openBrowser, revealItem, fatalExit };

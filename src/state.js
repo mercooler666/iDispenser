@@ -21,7 +21,8 @@ class StateStore {
 
     this.hidden = new Set(raw.hidden || []); // keys "root/rel/path"
     this.owners = new Map(Object.entries(raw.owners || {})); // key -> sessionId
-    this.admins = new Set(raw.admins || []); // promoted session ids
+    this.admins = new Set(raw.admins || []); // promoted session ids (trusted devices)
+    this.lanPin = typeof raw.lanPin === 'string' ? raw.lanPin : null; // PIN for the local network
     this._timer = null;
   }
 
@@ -93,7 +94,8 @@ class StateStore {
     const data = JSON.stringify({
       hidden: [...this.hidden],
       owners: Object.fromEntries(this.owners),
-      admins: [...this.admins]
+      admins: [...this.admins],
+      lanPin: this.lanPin
     }, null, 2);
     const tmp = `${this.file}.tmp`;
     try {

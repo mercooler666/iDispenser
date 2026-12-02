@@ -4,7 +4,7 @@
   "shareDir": "share",
   "downloadDir": "download",
   "dataDir": "data",
-  "lanIsAdmin": true,
+  "lanAccess": "pin",
   "allowedHosts": [],
   "downloadVisibility": "own",
   "watchPolling": false,

@@ -55,6 +55,12 @@ const tunnel = new TunnelManager({
   defaultProvider: config.defaultTunnelProvider
 });
 const auth = new Auth({ config, state, tunnel });
+
+// The PIN travels in the URL fragment, which browsers never send to servers or logs.
+function renderPinQr() {
+  if (!auth.lanPin()) return Promise.resolve();
+  return QRCode.toDataURL(`${LOCAL_URL}/#pin=${auth.lanPin()}`, { margin: 1 }).then((q) => { pinQr = q; }).catch(() => {});
+}
 const monitor = new Monitor({ onChange: () => broadcastAdminStats() });
 const uploads = new UploadManager({ storage, state, monitor, onComplete: (root) => notifyFilesChanged(root) });
 const transfers = new TransferService({ storage, monitor });
@@ -75,11 +81,14 @@ function getLocalIp() {
 
 const LOCAL_URL = `http://${getLocalIp()}:${config.port}`;
 let localQr = '';
+let pinQr = ''; // shown to administrators only: opens the page and logs in
 QRCode.toDataURL(LOCAL_URL, { margin: 1 }).then((q) => { localQr = q; }).catch(() => {});
 
 // ---------------------------------------------------------------------------
 // HTTP app
 // ---------------------------------------------------------------------------
+renderPinQr();
+
 const app = express();
 app.disable('x-powered-by');
 
@@ -128,10 +137,13 @@ function statusFor(ctx) {
     sessionId: ctx.sid,
     isAdmin: ctx.isAdmin,
     isExternal: !ctx.isLocal,
+    isHost: ctx.isHost && ctx.isAdmin,
     requiresPin: !ctx.isAuthed,
     countryCode: monitor.homeGeo.countryCode,
     localUrl: ctx.isLocal || ctx.isAdmin ? LOCAL_URL : null,
-    localQr: ctx.isLocal || ctx.isAdmin ? localQr : null,
+    localQr: ctx.isAdmin && auth.lanPin() ? pinQr : (ctx.isLocal || ctx.isAdmin ? localQr : null),
+    lanAccess: config.lanAccess,
+    lanPin: ctx.isAdmin ? auth.lanPin() : null,
     tunnel: ctx.isAdmin
       ? { active: t.active, connecting: t.connecting, enabled: t.enabled, provider: t.provider, url: t.url, pin: t.pin, qrCode: t.qrCode, error: t.error, reconnects: t.reconnects }
       : tunnel.publicState(),
@@ -209,6 +221,19 @@ app.post('/api/items/visibility', requireAdmin, asyncRoute(async (req, res) => {
   res.json({ success: true });
 }));
 
+// Opens a window on the server PC, so only someone sitting at that PC may call it.
+app.post('/api/items/reveal', requireAdmin, asyncRoute(async (req, res) => {
+  if (!req.ctx.isHost) throw new HttpError(403, 'Only available on the computer that runs iDispenser');
+  const { root, path: rel } = req.body || {};
+  const item = await storage.locate(rootParam(root), rel);
+  try {
+    await runtime.revealItem(item.abs, item.isDir);
+  } catch (e) {
+    throw new HttpError(500, `Could not open the file manager: ${e.message}`);
+  }
+  res.json({ success: true });
+}));
+
 app.post('/api/items/move', requireAdmin, asyncRoute(async (req, res) => {
   const { fromRoot, toRoot, toFolder } = req.body || {};
   const results = await storage.move(rootParam(fromRoot), pathList(req.body.paths), rootParam(toRoot), toFolder);
@@ -220,13 +245,34 @@ app.post('/api/items/move', requireAdmin, asyncRoute(async (req, res) => {
 // --- uploads ------------------------------------------------------------------
 app.post('/api/uploads', asyncRoute(async (req, res) => res.json(await uploads.init(req.ctx, req.body || {}))));
 app.put('/api/uploads/:id/:index', asyncRoute(async (req, res) => res.json(await uploads.putChunk(req.ctx, req.params.id, req.params.index, req))));
-app.post('/api/uploads/:id/complete', asyncRoute(async (req, res) => res.json(await uploads.complete(req.ctx, req.params.id))));
+app.post('/api/uploads/:id/complete', asyncRoute(async (req, res) => {
+  const saved = await uploads.complete(req.ctx, req.params.id);
+  // Full disk paths are shown to administrators only.
+  if (req.ctx.isAdmin) saved.fullPath = storage.resolve(saved.root, saved.path).abs;
+  res.json(saved);
+}));
 app.delete('/api/uploads/:id', asyncRoute(async (req, res) => {
   await uploads.cancel(req.ctx, req.params.id);
   res.json({ success: true });
 }));
 
 // --- admin ------------------------------------------------------------------
+// Re-evaluate the rights of open pages; those that lost access are disconnected.
+function refreshClients(filter) {
+  for (const ws of wss.clients) {
+    if (!filter(ws)) continue;
+    const wasAdmin = ws.ctx.isAdmin;
+    ws.ctx = auth.context(ws.upgradeReq);
+    if (!ws.ctx.isAuthed) {
+      ws.close(4003, 'Access revoked');
+      continue;
+    }
+    if (wasAdmin !== ws.ctx.isAdmin) send(ws, 'role_changed', { role: ws.ctx.isAdmin ? 'admin' : 'user' });
+    send(ws, 'status', statusFor(ws.ctx));
+    monitor.setRole(ws.ctx.sid, ws.ctx.isAdmin ? 'admin' : 'user');
+  }
+}
+
 const setRole = (req, res) => {
   const { sessionId, role } = req.body || {};
   if (!sessionId || typeof sessionId !== 'string') throw new HttpError(400, 'Missing sessionId');
@@ -234,16 +280,18 @@ const setRole = (req, res) => {
   else state.admins.delete(sessionId);
   state.save();
 
-  const newRole = role === 'admin' ? 'admin' : 'user';
-  for (const ws of wss.clients) {
-    if (ws.ctx.sid !== sessionId || ws.ctx.isLocal) continue;
-    ws.ctx.isAdmin = newRole === 'admin' && ws.ctx.isAuthed;
-    send(ws, 'role_changed', { role: ws.ctx.isAdmin ? 'admin' : 'user' });
-    send(ws, 'status', statusFor(ws.ctx));
-  }
-  monitor.setRole(sessionId, newRole);
+  refreshClients((ws) => ws.ctx.sid === sessionId);
   res.json({ success: true });
 };
+
+app.post('/api/admin/lan-pin', requireAdmin, asyncRoute(async (req, res) => {
+  if (!req.ctx.isHost) throw new HttpError(403, 'Only available on the computer that runs iDispenser');
+  if (config.lanAccess !== 'pin') throw new HttpError(400, 'The network PIN is not used (lanAccess)');
+  auth.regenerateLanPin();
+  await renderPinQr();
+  refreshClients(() => true);
+  res.json({ success: true });
+}));
 app.post('/api/admin/role', requireAdmin, setRole);
 app.post('/api/admin/promote-user', requireAdmin, setRole);
 
@@ -356,6 +404,7 @@ function onUpgrade(req, socket, head) {
   const ctx = auth.context(req);
   wss.handleUpgrade(req, socket, head, (ws) => {
     ws.ctx = ctx;
+    ws.upgradeReq = req;
     wss.emit('connection', ws, req);
   });
 }
@@ -416,7 +465,8 @@ lanServer.listen(config.port, '0.0.0.0', () => {
   console.log('\n======================================================');
   console.log('⚡ iDispenser Server Running!');
   console.log(`💻 Localhost (Admin):   http://localhost:${config.port}`);
-  console.log(`📱 Local Wi-Fi (Admin): ${LOCAL_URL}`);
+  const lanNote = { pin: `PIN ${auth.lanPin()}`, guest: 'no PIN, regular users', admin: 'EVERYONE IS ADMIN' }[config.lanAccess];
+  console.log(`📱 Local Wi-Fi:         ${LOCAL_URL}  (${lanNote})`);
   console.log(`📤 Share folder:        ${config.roots.share}`);
   console.log(`📥 Download folder:     ${config.roots.download}`);
   console.log(`🌐 Tunnel endpoint:     http://127.0.0.1:${config.publicPort} (loopback only)`);

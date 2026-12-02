@@ -75,7 +75,12 @@
           <input type="text" id="localUrlInput" readonly value="http://192.168.x.x:5050">
           <button class="btn btn-secondary" id="btnCopyLocal" onclick="copyText('localUrlInput')">Copy</button>
         </div>
-        <p class="net-desc" id="lblWifiDesc">All devices on the local Wi-Fi network automatically receive Administrator rights.</p>
+        <div class="pin-badge-wrapper hidden" id="lanPinRow">
+          <span id="lblLanPin">Network PIN:</span>
+          <span class="pin-display" id="lanPinDisplay"></span>
+          <button type="button" class="btn btn-sm btn-secondary" id="btnNewLanPin">New PIN</button>
+        </div>
+        <p class="net-desc" id="lblWifiDesc"></p>
       </div>
 
       <!-- Tunnel Card (Internet Remote Access) -->
@@ -171,6 +176,15 @@
           <div class="progress-bar-fill" id="uploadProgressBar"></div>
         </div>
       </div>
+    </div>
+
+    <!-- Where the uploaded file was saved -->
+    <div class="glass-card saved-notice hidden" id="savedNotice">
+      <span id="savedText"></span>
+      <span class="progress-right">
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnSavedReveal">📂</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnSavedClose">✕</button>
+      </span>
     </div>
 
     <!-- Files Section -->

@@ -56,6 +56,12 @@ function hostName(header) {
   }
 }
 
+// Is the request made on the computer that runs the server (loopback or one of its own addresses)?
+function isOwnAddress(ip) {
+  if (ip === '::1' || ip.startsWith('127.')) return true;
+  return Object.values(os.networkInterfaces()).some((list) => (list || []).some((i) => i.address === ip));
+}
+
 function safeEqual(a, b) {
   const ba = Buffer.from(String(a));
   const bb = Buffer.from(String(b));
@@ -67,9 +73,34 @@ class Auth {
     this.config = config;
     this.state = state;
     this.tunnel = tunnel;
-    this.tokens = new Set();
-    this.failures = new Map(); // ip -> { count, until }
-    this.globalFailures = { count: 0, until: 0 };
+    // The local network and the tunnel have separate PINs, sessions and failure counters.
+    this.scopes = { lan: Auth.emptyScope(), public: Auth.emptyScope() };
+    if (config.lanAccess === 'pin' && !new RegExp(`^\\d{${config.pinLength}}$`).test(state.lanPin || '')) this._newLanPin();
+  }
+
+  static emptyScope() {
+    return { tokens: new Set(), failures: new Map(), all: { count: 0, until: 0 } };
+  }
+
+  _newLanPin() {
+    const digits = this.config.pinLength;
+    this.state.lanPin = String(crypto.randomInt(0, 10 ** digits)).padStart(digits, '0');
+    this.state.save();
+  }
+
+  lanPin() {
+    return this.config.lanAccess === 'pin' ? this.state.lanPin : null;
+  }
+
+  // New network PIN: every other device has to log in again and trusted devices are forgotten.
+  regenerateLanPin() {
+    this.state.admins.clear();
+    this.scopes.lan = Auth.emptyScope();
+    this._newLanPin();
+  }
+
+  _pinFor(isPublic) {
+    return isPublic ? this.tunnel.getState().pin : this.lanPin();
   }
 
   // Mark sockets of the public (tunnel) listener.
@@ -109,16 +140,22 @@ class Auth {
     const isPublic = !!req.socket?.isPublicListener;
     const ip = this.clientIp(req);
     const isLocal = !isPublic && isPrivateIp(ip);
-    const isAuthed = isLocal || this.hasValidAuth(req, cookies);
-    const isAdmin = (isLocal && this.config.lanIsAdmin) || (isAuthed && !!sid && this.state.admins.has(sid));
-    return { sid, ip, isPublic, isLocal, isAuthed, isAdmin, userAgent: req.headers['user-agent'] || '' };
+    // A proxy running on this PC forwards other people's requests from a local address: that is not the host.
+    const forwarded = ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip', 'forwarded'].some((h) => req.headers[h]);
+    const isHost = !isPublic && !forwarded && isOwnAddress(normalizeIp(req.socket?.remoteAddress));
+    const trusted = !!sid && this.state.admins.has(sid);
+    const mode = this.config.lanAccess;
+    const isAuthed = isHost || (isLocal && (mode !== 'pin' || trusted)) || this.hasValidAuth(req, cookies);
+    const isAdmin = isHost || (isAuthed && (trusted || (isLocal && mode === 'admin')));
+    return { sid, ip, isPublic, isLocal, isHost, isAuthed, isAdmin, userAgent: req.headers['user-agent'] || '' };
   }
 
   // The PIN is accepted only by verifyPin(), where attempts are counted.
   hasValidAuth(req, cookies) {
-    if (!this.tunnel.getState().pin) return false;
+    const isPublic = !!req.socket?.isPublicListener;
+    if (!this._pinFor(isPublic)) return false;
     const token = cookies[AUTH_COOKIE];
-    return !!token && this.tokens.has(token);
+    return !!token && this.scopes[isPublic ? 'public' : 'lan'].tokens.has(token);
   }
 
   // DNS rebinding protection: on the LAN listener only addresses that really name this PC.
@@ -152,43 +189,39 @@ class Auth {
   // Returns { ok, status, error, retryAfter } and sets an HttpOnly auth cookie on success.
   verifyPin(req, res, pin) {
     const ip = this.clientIp(req);
+    const isPublic = !!req.socket?.isPublicListener;
+    const scope = this.scopes[isPublic ? 'public' : 'lan'];
+    const { failures, all } = scope;
     const now = Date.now();
-    const rec = this.failures.get(ip);
-    if (rec && rec.until > now && rec.count >= MAX_FAILS) {
-      return { ok: false, status: 429, error: 'Too many attempts', retryAfter: Math.ceil((rec.until - now) / 1000) };
+    const locked = (rec, max) => rec && rec.until > now && rec.count >= max;
+    const rec = failures.get(ip);
+    for (const [entry, max] of [[rec, MAX_FAILS], [all, MAX_GLOBAL_FAILS]]) {
+      if (locked(entry, max)) {
+        return { ok: false, status: 429, error: 'Too many attempts', retryAfter: Math.ceil((entry.until - now) / 1000) };
+      }
     }
 
-    const external = !!req.socket?.isPublicListener;
-    const all = this.globalFailures;
-    if (external && all.until > now && all.count >= MAX_GLOBAL_FAILS) {
-      return { ok: false, status: 429, error: 'Too many attempts', retryAfter: Math.ceil((all.until - now) / 1000) };
-    }
-
-    const current = this.tunnel.getState().pin;
+    const current = this._pinFor(isPublic);
     if (!current || !pin || !safeEqual(String(pin).trim(), current)) {
       const next = rec && rec.until > now ? rec : { count: 0, until: now + LOCKOUT_MS };
       next.count++;
-      this.failures.set(ip, next);
-      if (external) {
-        if (all.until <= now) Object.assign(all, { count: 0, until: now + LOCKOUT_MS });
-        all.count++;
-      }
+      failures.set(ip, next);
+      if (all.until <= now) Object.assign(all, { count: 0, until: now + LOCKOUT_MS });
+      all.count++;
       return { ok: false, status: 400, error: 'Invalid PIN code' };
     }
 
-    this.failures.delete(ip);
+    failures.delete(ip);
     const token = crypto.randomBytes(24).toString('hex');
-    this.tokens.add(token);
+    scope.tokens.add(token);
     const secure = req.headers['x-forwarded-proto'] === 'https' || req.secure ? '; Secure' : '';
     res.append('Set-Cookie', `${AUTH_COOKIE}=${token}; Path=/; Max-Age=86400; HttpOnly; SameSite=Lax${secure}`);
     return { ok: true };
   }
 
-  // Called when the tunnel is switched off: everyone who entered the old PIN loses access.
+  // Called when the tunnel is switched off: everyone who entered the old tunnel PIN loses access.
   resetTokens() {
-    this.tokens.clear();
-    this.failures.clear();
-    this.globalFailures = { count: 0, until: 0 };
+    this.scopes.public = Auth.emptyScope();
   }
 }
 

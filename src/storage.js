@@ -273,6 +273,14 @@ class Storage {
     return { ...t, size: st.size, name: path.basename(t.abs) };
   }
 
+  // An existing file or folder (or the root itself) together with its place on disk.
+  async locate(root, rel) {
+    const t = this.resolve(root, rel);
+    const st = await fsp.stat(t.abs).catch(() => null);
+    if (!st || !(await this.isExact(root, t.rel))) throw new HttpError(404, 'Item not found');
+    return { ...t, isDir: st.isDirectory() };
+  }
+
   async ensureFolder(root, rel) {
     const t = this.resolve(root, rel);
     const st = await fsp.stat(t.abs).catch(() => null);
