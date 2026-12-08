@@ -213,6 +213,15 @@
       </div>
       <div class="root-hint" id="rootHint"></div>
 
+      <!-- Inbox size limit (host computer only) -->
+      <div class="quota-box hidden" id="quotaBox">
+        <label for="quotaNumber" id="lblQuota">Inbox size limit, GB</label>
+        <input type="range" id="quotaRange" min="0" step="1" value="0">
+        <input type="number" id="quotaNumber" min="0" step="0.1" value="0">
+        <progress id="quotaBar" max="1" value="0"></progress>
+        <span class="quota-info" id="quotaInfo"></span>
+      </div>
+
       <!-- Breadcrumbs navigation bar -->
       <div class="breadcrumbs-bar" id="breadcrumbsBar">
         <span class="crumb-current">📁 Share</span>

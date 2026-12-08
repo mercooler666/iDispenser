@@ -78,6 +78,7 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 * 📂 **Show in folder:** see where uploads were saved and open the folder on the host PC.
 * 🛡️ **Security:** a dedicated loopback port for the tunnel (roles cannot be spoofed via headers), 6-digit PIN with brute-force lockout and HttpOnly session token, CSRF and path-traversal protection, escaped file names.
 * 🌓 **Light and dark themes:** automatic (follows your device) or chosen by hand with the button at the top.
+* 📏 **Inbox size limit:** on the host computer, cap how much space guest uploads may take (slider or number in GB, 0 = no limit).
 * 🔔 **Sound notifications:** the administrator hears when another device starts a download or an upload; one button turns it on or off.
 * 🌍 **Switchable interface language:** 5 languages, see below.
 

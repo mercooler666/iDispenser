@@ -300,6 +300,21 @@ app.post('/api/admin/lan-pin', requireAdmin, asyncRoute(async (req, res) => {
 }));
 app.post('/api/admin/role', requireAdmin, setRole);
 
+// Size limit of the inbox: only the owner of the server PC sees and changes it.
+const requireHost = (req, _res, next) => next(req.ctx.isAdmin && req.ctx.isHost ? undefined : new HttpError(403, 'Only available on the computer that runs iDispenser'));
+const inboxQuota = async () => {
+  const disk = await require('fs').promises.statfs(config.roots.download).catch(() => null);
+  return { limit: state.inboxLimit, used: await uploads.inboxUsage(), free: disk ? disk.bavail * disk.bsize : null };
+};
+app.get('/api/admin/quota', requireHost, asyncRoute(async (_req, res) => res.json(await inboxQuota())));
+app.post('/api/admin/quota', requireHost, asyncRoute(async (req, res) => {
+  const limit = req.body.limit;
+  if (!Number.isSafeInteger(limit) || limit < 0) throw new HttpError(400, 'limit must be a whole number of bytes, 0 for no limit');
+  state.inboxLimit = limit;
+  state.save();
+  res.json(await inboxQuota());
+}));
+
 app.post('/api/tunnel/toggle', requireAdmin, (req, res) => {
   const t = tunnel.getState();
   if (t.enabled) tunnel.stop();

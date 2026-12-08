@@ -97,6 +97,18 @@ try {
   assert.equal(login.status, 200);
   step('network PIN');
 
+  assert.equal((await call('/api/admin/quota', { headers: proxied })).status, 401);
+  assert.equal((await call('/api/admin/quota', { json: { limit: -1 } })).status, 400);
+  assert.equal((await call('/api/admin/quota', { json: { limit: 1000 } })).status, 200);
+  const inbox = (name, size) => call('/api/uploads', { json: { root: 'download', name, size } });
+  assert.equal((await inbox('big.bin', 1001)).status, 507);
+  assert.equal((await inbox('first.bin', 600)).status, 200);
+  assert.equal((await inbox('first.bin', 600)).status, 200); // resuming does not count twice
+  assert.equal((await inbox('second.bin', 600)).status, 507); // unfinished uploads count
+  assert.equal((await call('/api/admin/quota', { json: { limit: 0 } })).status, 200);
+  assert.equal((await inbox('second.bin', 600)).status, 200);
+  step('inbox size limit');
+
   console.log('All checks passed.');
 } catch (e) {
   console.error(e);

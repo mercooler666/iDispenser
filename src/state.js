@@ -23,6 +23,7 @@ class StateStore {
     this.owners = new Map(Object.entries(raw.owners || {})); // key -> sessionId
     this.admins = new Set(raw.admins || []); // promoted session ids (trusted devices)
     this.lanPin = typeof raw.lanPin === 'string' ? raw.lanPin : null; // PIN for the local network
+    this.inboxLimit = Number.isSafeInteger(raw.inboxLimit) && raw.inboxLimit > 0 ? raw.inboxLimit : 0; // bytes, 0 = no limit
     this._timer = null;
   }
 
@@ -95,7 +96,8 @@ class StateStore {
       hidden: [...this.hidden],
       owners: Object.fromEntries(this.owners),
       admins: [...this.admins],
-      lanPin: this.lanPin
+      lanPin: this.lanPin,
+      inboxLimit: this.inboxLimit
     }, null, 2);
     const tmp = `${this.file}.tmp`;
     try {

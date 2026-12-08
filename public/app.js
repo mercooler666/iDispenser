@@ -223,6 +223,7 @@ function renderFileView() {
   const folderPath = serverStatus && serverStatus.roots ? serverStatus.roots[state.root] : '';
   $('rootHint').innerHTML = `${escapeHtml(t(hintKey))}${folderPath ? `<br><span class="root-path">${escapeHtml(t('folderOnPc'))} <code>${escapeHtml(folderPath)}</code>${state.isHost && state.isAdmin ? ` <button type="button" class="btn-reveal" data-reveal title="${escapeHtml(t('reveal'))}">📂</button>` : ''}</span>` : ''}`;
   renderSavedNotice();
+  refreshQuota();
 
   renderBreadcrumbs();
   renderFiles();
@@ -231,6 +232,37 @@ function renderFileView() {
   $('totalSizeText').textContent = state.totalSize;
   $('filesCount').textContent = state.items.length;
 }
+
+// Inbox size limit, edited on the host computer. 0 means no limit.
+const GB = 1024 ** 3;
+
+function showQuota(q) {
+  const gb = (bytes) => Math.round((bytes / GB) * 100) / 100;
+  const max = Math.max(1, Math.floor(((q.free || 100 * GB) + q.used) / GB), Math.ceil(q.limit / GB));
+  $('lblQuota').textContent = t('quotaLabel');
+  $('quotaRange').max = max;
+  if (document.activeElement !== $('quotaNumber')) $('quotaNumber').value = gb(q.limit);
+  $('quotaRange').value = gb(q.limit);
+  $('quotaBar').classList.toggle('hidden', !q.limit);
+  $('quotaBar').value = q.limit ? Math.min(1, q.used / q.limit) : 0;
+  $('quotaInfo').textContent = t(q.limit ? 'quotaUsed' : 'quotaNone', { used: gb(q.used), limit: gb(q.limit) });
+}
+
+async function refreshQuota() {
+  const show = state.root === 'download' && state.isHost && state.isAdmin;
+  $('quotaBox').classList.toggle('hidden', !show);
+  if (!show) return;
+  try { showQuota(await api('GET', '/api/admin/quota')); } catch (e) { console.error('quota:', e); }
+}
+
+async function saveQuota(value) {
+  const limit = Math.round(Math.max(0, Number(value) || 0) * GB);
+  try { showQuota(await api('POST', '/api/admin/quota', { limit })); } catch (e) { alert(`${t('error')}: ${e.message}`); }
+}
+
+$('quotaRange').addEventListener('input', () => { $('quotaNumber').value = $('quotaRange').value; });
+$('quotaRange').addEventListener('change', () => saveQuota($('quotaRange').value));
+$('quotaNumber').addEventListener('change', () => saveQuota($('quotaNumber').value));
 
 function renderBreadcrumbs() {
   const crumbs = state.breadcrumbs.length ? state.breadcrumbs : [{ path: '' }];

@@ -27,6 +27,18 @@ const DEFAULT_CHUNK = 8 * 1024 * 1024;
 const STALE_MS = 48 * 3600 * 1000;
 const RESERVE_MS = 3600 * 1000; // idle uploads stop reserving disk space after this
 
+// Size of all files under "dir". Temporary upload data is counted separately, by session.
+async function folderBytes(dir) {
+  let total = 0;
+  for (const e of await fsp.readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    if (e.name === '.idispenser') continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) total += await folderBytes(p);
+    else if (e.isFile()) total += (await fsp.stat(p).catch(() => ({ size: 0 }))).size;
+  }
+  return total;
+}
+
 class UploadManager {
   constructor({ storage, state, monitor, onComplete }) {
     this.storage = storage;
@@ -119,6 +131,21 @@ class UploadManager {
     return total;
   }
 
+  // Space taken in the inbox: finished files plus the full size of every unfinished upload.
+  async inboxUsage(exceptId) {
+    let used = await folderBytes(this.storage.rootDir('download'));
+    for (const s of this.sessions.values()) {
+      if (s.root === 'download' && s.id !== exceptId) used += s.size;
+    }
+    return used;
+  }
+
+  async _checkInboxLimit(root, size, exceptId) {
+    const limit = this.state.inboxLimit;
+    if (root !== 'download' || !limit) return;
+    if ((await this.inboxUsage(exceptId)) + size > limit) throw new HttpError(507, 'The inbox size limit set by the host is reached');
+  }
+
   // Sessions are created one at a time, so parallel requests cannot all claim the same free space.
   init(ctx, body) {
     const result = this.initQueue.then(() => this._init(ctx, body));
@@ -145,7 +172,11 @@ class UploadManager {
       .digest('hex').slice(0, 32);
 
     const existing = this.sessions.get(id);
-    if (existing && fs.existsSync(existing.partPath)) return this._describe(existing);
+    if (existing && fs.existsSync(existing.partPath)) {
+      await this._checkInboxLimit(root, size, id); // the limit may have been lowered meanwhile
+      return this._describe(existing);
+    }
+    await this._checkInboxLimit(root, size, id);
 
     const dir = this.dir(root);
     await fsp.mkdir(dir, { recursive: true });
@@ -228,6 +259,10 @@ class UploadManager {
     await s.saving;
     const st = await fsp.stat(s.partPath);
     if (st.size !== s.size) throw new HttpError(500, `Assembled size mismatch (${st.size} != ${s.size})`);
+
+    if (s.root === 'download' && this.state.inboxLimit && (await folderBytes(this.storage.rootDir('download'))) + s.size > this.state.inboxLimit) {
+      throw new HttpError(507, 'The inbox size limit set by the host is reached');
+    }
 
     const destDir = this.storage.resolve(s.root, s.folder).abs;
     await fsp.mkdir(destDir, { recursive: true });

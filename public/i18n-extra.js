@@ -1,6 +1,9 @@
 // Strings added with the share/download split, bulk actions and resumable uploads.
 const extraTranslations = {
   en: {
+    quotaLabel: "Inbox size limit, GB",
+    quotaUsed: "Used {used} of {limit} GB",
+    quotaNone: "No limit. Used {used} GB",
     soundOn: "Transfer sound: on",
     soundOff: "Transfer sound: off",
     lanPin: "Network PIN:",
@@ -43,6 +46,9 @@ const extraTranslations = {
     error: "Error"
   },
   uk: {
+    quotaLabel: "Ліміт папки «Прийом», ГБ",
+    quotaUsed: "Зайнято {used} з {limit} ГБ",
+    quotaNone: "Без обмеження. Зайнято {used} ГБ",
     soundOn: "Звук передач: увімкнено",
     soundOff: "Звук передач: вимкнено",
     lanPin: "PIN мережі:",
@@ -85,6 +91,9 @@ const extraTranslations = {
     error: "Помилка"
   },
   ru: {
+    quotaLabel: "Лимит папки «Приём», ГБ",
+    quotaUsed: "Занято {used} из {limit} ГБ",
+    quotaNone: "Без ограничения. Занято {used} ГБ",
     soundOn: "Звук передач: включён",
     soundOff: "Звук передач: выключен",
     lanPin: "PIN сети:",
@@ -127,6 +136,9 @@ const extraTranslations = {
     error: "Ошибка"
   },
   de: {
+    quotaLabel: "Größenlimit des Eingangs, GB",
+    quotaUsed: "{used} von {limit} GB belegt",
+    quotaNone: "Kein Limit. {used} GB belegt",
     soundOn: "Übertragungston: an",
     soundOff: "Übertragungston: aus",
     lanPin: "Netzwerk-PIN:",
@@ -169,6 +181,9 @@ const extraTranslations = {
     error: "Fehler"
   },
   it: {
+    quotaLabel: "Limite della cartella in arrivo, GB",
+    quotaUsed: "Usati {used} di {limit} GB",
+    quotaNone: "Nessun limite. Usati {used} GB",
     soundOn: "Suono trasferimenti: attivo",
     soundOff: "Suono trasferimenti: disattivato",
     lanPin: "PIN di rete:",
