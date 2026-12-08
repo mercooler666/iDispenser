@@ -1,6 +1,6 @@
 {
   "name": "idispenser",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Self-hosted file sharing server: share a PC folder over Wi-Fi/LAN or the internet via a tunnel, with resumable transfers",
   "keywords": [
     "file-sharing",
