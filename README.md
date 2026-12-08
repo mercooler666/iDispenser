@@ -53,18 +53,15 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 <br />
 
 <div align="center">
-  <table width="100%">
-    <tr>
-      <td width="50%" align="center">
-        <h4>🛡️ Admin Geo-IP Map & Active Monitoring</h4>
-        <img src="docs/screenshots/admin_map_monitoring.png" alt="Admin dashboard with geo-IP map of connected devices and live file transfers" width="100%" />
-      </td>
-      <td width="50%" align="center">
-        <h4>📱 Mobile & Remote Responsive View</h4>
-        <img src="docs/screenshots/mobile_view.png" alt="Mobile web interface for Wi-Fi file transfer between phone and PC" width="100%" />
-      </td>
-    </tr>
-  </table>
+  <h3>🛡️ Admin Geo-IP Map & Active Monitoring</h3>
+  <img src="docs/screenshots/admin_map_monitoring.png" alt="Admin dashboard with geo-IP map of connected devices and live file transfers" width="90%" />
+</div>
+
+<br />
+
+<div align="center">
+  <h3>📱 Mobile View</h3>
+  <img src="docs/screenshots/mobile_view.png" alt="Mobile web interface for Wi-Fi file transfer between phone and PC" width="320" />
 </div>
 
 ---
