@@ -1,6 +1,8 @@
 // Strings added with the share/download split, bulk actions and resumable uploads.
 const extraTranslations = {
   en: {
+    soundOn: "Transfer sound: on",
+    soundOff: "Transfer sound: off",
     lanPin: "Network PIN:",
     newPin: "New PIN",
     newPinConfirm: "Create a new network PIN? All other devices will be logged out and trusted devices forgotten.",
@@ -41,6 +43,8 @@ const extraTranslations = {
     error: "Error"
   },
   uk: {
+    soundOn: "Звук передач: увімкнено",
+    soundOff: "Звук передач: вимкнено",
     lanPin: "PIN мережі:",
     newPin: "Новий PIN",
     newPinConfirm: "Створити новий PIN мережі? Усі інші пристрої доведеться підключити знову, довірені буде забуто.",
@@ -81,6 +85,8 @@ const extraTranslations = {
     error: "Помилка"
   },
   ru: {
+    soundOn: "Звук передач: включён",
+    soundOff: "Звук передач: выключен",
     lanPin: "PIN сети:",
     newPin: "Новый PIN",
     newPinConfirm: "Создать новый PIN сети? Всем другим устройствам придётся войти заново, доверенные будут забыты.",
@@ -121,6 +127,8 @@ const extraTranslations = {
     error: "Ошибка"
   },
   de: {
+    soundOn: "Übertragungston: an",
+    soundOff: "Übertragungston: aus",
     lanPin: "Netzwerk-PIN:",
     newPin: "Neue PIN",
     newPinConfirm: "Neue Netzwerk-PIN erstellen? Alle anderen Geräte werden abgemeldet und vertraute Geräte vergessen.",
@@ -161,6 +169,8 @@ const extraTranslations = {
     error: "Fehler"
   },
   it: {
+    soundOn: "Suono trasferimenti: attivo",
+    soundOff: "Suono trasferimenti: disattivato",
     lanPin: "PIN di rete:",
     newPin: "Nuovo PIN",
     newPinConfirm: "Creare un nuovo PIN di rete? Gli altri dispositivi dovranno accedere di nuovo e quelli fidati saranno dimenticati.",

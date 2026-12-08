@@ -17,7 +17,7 @@ const path = require('path');
 const https = require('https');
 const QRCode = require('qrcode');
 
-const PROVIDERS = ['cloudflare', 'serveo', 'localtunnel'];
+const PROVIDERS = ['cloudflare', 'serveo', 'localhostrun', 'pinggy', 'localtunnel'];
 const START_TIMEOUT_MS = 60000;
 const HEALTH_INTERVAL_MS = 15000;
 const HEALTH_FAILS_BEFORE_RESTART = 3;
@@ -30,7 +30,25 @@ function cloudflaredAsset() {
     if (arch === 'arm') return 'cloudflared-linux-arm';
     return 'cloudflared-linux-amd64';
   }
-  return null; // macOS: brew install cloudflared
+  if (process.platform === 'darwin') return arch === 'arm64' ? 'cloudflared-darwin-arm64.tgz' : 'cloudflared-darwin-amd64.tgz';
+  return null;
+}
+
+// An error that retrying cannot fix: the tunnel is switched off and the reason is shown.
+function fatalError(message) {
+  return Object.assign(new Error(message), { fatal: true });
+}
+
+// The macOS release is a .tgz with a single "cloudflared" file; "tar" is part of the system.
+function extractCloudflared(archive, dest) {
+  const dir = fs.mkdtempSync(`${dest}.extract-`);
+  try {
+    const res = spawnSync('tar', ['-xzf', archive, '-C', dir, 'cloudflared']);
+    if (res.status !== 0) throw new Error(`Could not unpack cloudflared: ${res.error ? res.error.message : res.stderr}`);
+    fs.renameSync(path.join(dir, 'cloudflared'), dest);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 function download(url, dest, redirects = 5) {
@@ -119,14 +137,29 @@ class TunnelManager extends EventEmitter {
     this.state.error = this.state.reconnects ? `Reconnecting (attempt ${this.state.reconnects})...` : 'Initializing tunnel...';
     this._emit();
 
-    this.timers.start = setTimeout(() => this._fail(gen, 'Tunnel did not come up in time'), START_TIMEOUT_MS);
+    this._armStartTimeout(gen);
 
     const launchers = {
       cloudflare: () => this._startCloudflare(gen),
       serveo: () => this._startServeo(gen),
+      localhostrun: () => this._startLocalhostRun(gen),
+      pinggy: () => this._startPinggy(gen),
       localtunnel: () => this._startLocaltunnel(gen)
     };
-    launchers[this.state.provider]().catch((err) => this._fail(gen, err.message));
+    launchers[this.state.provider]().catch((err) => (err.fatal ? this._giveUp(gen, err.message) : this._fail(gen, err.message)));
+  }
+
+  _armStartTimeout(gen) {
+    clearTimeout(this.timers.start);
+    this.timers.start = setTimeout(() => this._fail(gen, 'Tunnel did not come up in time'), START_TIMEOUT_MS);
+  }
+
+  _giveUp(gen, reason) {
+    if (gen !== this.generation || !this.state.enabled) return;
+    console.error(`[tunnel] ${reason}`);
+    this.stop();
+    this.state.error = reason;
+    this._emit();
   }
 
   async _ready(gen, url) {
@@ -215,7 +248,9 @@ class TunnelManager extends EventEmitter {
     };
     proc.stdout.on('data', onOutput);
     proc.stderr.on('data', onOutput);
-    proc.on('error', (err) => this._fail(gen, `${name}: ${err.message}`));
+    proc.on('error', (err) => (err.code === 'ENOENT'
+      ? this._giveUp(gen, `${name} is not installed on this computer`)
+      : this._fail(gen, `${name}: ${err.message}`)));
     proc.on('exit', (code) => this._fail(gen, `${name} exited (code ${code})`));
   }
 
@@ -228,7 +263,14 @@ class TunnelManager extends EventEmitter {
     if (inPath.status === 0) return 'cloudflared';
 
     const asset = cloudflaredAsset();
-    if (!asset) throw new Error('Install cloudflared first (macOS: brew install cloudflared)');
+    if (!asset) throw fatalError('Install cloudflared first: no automatic download for this system');
+
+    // A restarted tunnel joins the download already running instead of starting a second one.
+    this.downloading = this.downloading || this._downloadCloudflared(asset, local).finally(() => { this.downloading = null; });
+    return this.downloading;
+  }
+
+  async _downloadCloudflared(asset, local) {
 
     this.state.error = 'Downloading cloudflared...';
     this._emit();
@@ -237,18 +279,20 @@ class TunnelManager extends EventEmitter {
     try {
       await download(`https://github.com/cloudflare/cloudflared/releases/latest/download/${asset}`, tmp);
       if (fs.statSync(tmp).size < 1024 * 1024) throw new Error('Downloaded cloudflared looks corrupted');
-      fs.renameSync(tmp, local);
+      if (asset.endsWith('.tgz')) extractCloudflared(tmp, local);
+      else fs.renameSync(tmp, local);
       if (process.platform !== 'win32') fs.chmodSync(local, 0o755);
-    } catch (e) {
+    } finally {
       fs.rmSync(tmp, { force: true });
-      throw e;
     }
     return local;
   }
 
   async _startCloudflare(gen) {
+    clearTimeout(this.timers.start); // a first-time download may take longer than the start timeout
     const bin = await this._ensureCloudflared();
     if (gen !== this.generation) return;
+    this._armStartTimeout(gen);
     this.state.error = 'Connecting to Cloudflare edge...';
     this._emit();
     const proc = spawn(bin, [
@@ -260,17 +304,33 @@ class TunnelManager extends EventEmitter {
     this._watchProcess(gen, proc, 'cloudflared', /https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/i);
   }
 
-  async _startServeo(gen) {
+  _startSsh(gen, args, urlRegex) {
     const proc = spawn('ssh', [
       '-o', 'StrictHostKeyChecking=accept-new',
       '-o', 'ServerAliveInterval=15',
       '-o', 'ServerAliveCountMax=3',
       '-o', 'ExitOnForwardFailure=yes',
       '-o', 'TCPKeepAlive=yes',
-      '-R', `80:127.0.0.1:${this.port}`,
-      'serveo.net'
+      ...args
     ], { windowsHide: true });
-    this._watchProcess(gen, proc, 'ssh', /https:\/\/[a-z0-9-]+\.(serveousercontent\.com|serveo\.net)/i);
+    this._watchProcess(gen, proc, 'ssh', urlRegex);
+  }
+
+  async _startServeo(gen) {
+    this._startSsh(gen, ['-R', `80:127.0.0.1:${this.port}`, 'serveo.net'],
+      /https:\/\/[a-z0-9-]+\.(serveousercontent\.com|serveo\.net)/i);
+  }
+
+  async _startLocalhostRun(gen) {
+    // The banner also links to localhost.run pages; tunnel addresses live on lhr.* domains.
+    this._startSsh(gen, ['-T', '-R', `80:127.0.0.1:${this.port}`, 'nokey@localhost.run'],
+      /https:\/\/[a-z0-9.-]+\.lhr\.(life|pro|rocks)/i);
+  }
+
+  async _startPinggy(gen) {
+    // Free sessions expire after 60 minutes; the supervisor then reconnects with a new address.
+    this._startSsh(gen, ['-T', '-p', '443', '-R', `0:127.0.0.1:${this.port}`, 'free.pinggy.io'],
+      /https:\/\/[a-z0-9.-]+\.(pinggy-free\.link|free\.pinggy\.(net|link))/i);
   }
 
   async _startLocaltunnel(gen) {

@@ -920,6 +920,8 @@ function updateRoleUI() {
   badge.textContent = state.isAdmin ? t('roleAdmin') : t('roleUser');
   badge.className = `role-badge${state.isAdmin ? ' role-admin' : ''}`;
   $('adminPanel').classList.toggle('hidden', !state.isAdmin);
+  $('btnSound').classList.toggle('hidden', !state.isAdmin);
+  updateSoundButton();
   $('tunnelCard').classList.toggle('hidden', !state.isAdmin);
   if (state.isAdmin && mapInstance) setTimeout(() => mapInstance.invalidateSize(), 200);
   $('filesSectionTitleText').textContent = state.isAdmin ? t('filesAdminTitle') : t('filesUserTitle');
@@ -964,6 +966,8 @@ $('btnNewLanPin').addEventListener('click', async () => {
   }
 });
 
+let lastTunnelError = null;
+
 function updateTunnelStatusUI(tunnel) {
   if (!tunnel) return;
   const btn = $('btnToggleTunnel');
@@ -988,7 +992,9 @@ function updateTunnelStatusUI(tunnel) {
     $('tunnelLoadingMsg').textContent = tunnel.error || t('startingTunnel');
   } else {
     $('tunnelStatusText').textContent = t('tunnelOff');
+    if (tunnel.error && tunnel.error !== lastTunnelError) alert(`${t('error')}: ${tunnel.error}`);
   }
+  lastTunnelError = tunnel.error || null;
   if (tunnel.provider && $('tunnelProviderSelect').value !== tunnel.provider && !on) {
     $('tunnelProviderSelect').value = tunnel.provider;
   }
@@ -1150,6 +1156,60 @@ $('adminUsersList').addEventListener('click', async (e) => {
 });
 
 // ---------------------------------------------------------------------------
+// Sound notifications
+// ---------------------------------------------------------------------------
+let soundEnabled = localStorage.getItem('dispenser_sound') !== 'off';
+let audioCtx = null;
+let lastSoundAt = 0;
+
+// Browsers allow audio only after the user has interacted with the page.
+function unlockAudio() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  audioCtx = audioCtx || new Ctx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+document.addEventListener('pointerdown', unlockAudio);
+document.addEventListener('keydown', unlockAudio);
+
+// Two short tones: rising for an upload to this PC, falling for a download.
+function playTransferSound(type) {
+  if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+  if (Date.now() - lastSoundAt < 2000) return; // many files at once make one sound
+  lastSoundAt = Date.now();
+  const notes = type === 'upload' ? [660, 990] : [990, 660];
+  notes.forEach((freq, i) => {
+    const start = audioCtx.currentTime + i * 0.15;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.2, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(start);
+    osc.stop(start + 0.15);
+  });
+}
+
+function updateSoundButton() {
+  const btn = $('btnSound');
+  btn.textContent = soundEnabled ? '🔔' : '🔕';
+  btn.title = t(soundEnabled ? 'soundOn' : 'soundOff');
+  btn.setAttribute('aria-pressed', String(soundEnabled));
+}
+
+$('btnSound').addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem('dispenser_sound', soundEnabled ? 'on' : 'off');
+  updateSoundButton();
+  unlockAudio();
+  if (soundEnabled && audioCtx) {
+    lastSoundAt = 0;
+    audioCtx.resume().then(() => playTransferSound('upload')); // sample of the sound
+  }
+});
+
+// ---------------------------------------------------------------------------
 // WebSocket
 // ---------------------------------------------------------------------------
 let ws = null;
@@ -1189,6 +1249,9 @@ function connectWs() {
         break;
       case 'files_changed':
         if (!msg.data || !msg.data.roots || msg.data.roots.includes(state.root)) fetchFiles();
+        break;
+      case 'transfer_started':
+        if (state.isAdmin) playTransferSound(msg.data.type);
         break;
       case 'admin_stats':
         if (state.isAdmin) renderAdminStats(msg.data);

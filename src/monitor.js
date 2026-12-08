@@ -47,7 +47,9 @@ function getJson(url, timeoutMs = 4000) {
 }
 
 class Monitor {
-  constructor({ onChange }) {
+  constructor({ onChange, onTransferStart }) {
+    this.onTransferStart = onTransferStart;
+    this.announced = new Map(); // transfer key -> last activity, so a resumed transfer is silent
     this.sessions = new Map();
     this.geoCache = new Map();
     this.homeGeo = { country: 'Local', countryCode: '', city: 'Host Server (PC)', lat: 50.45, lon: 30.52, flag: '🏠' };
@@ -145,7 +147,9 @@ class Monitor {
     if (!tr) {
       tr = { id, type, fileName, totalBytes, bytesTransferred: 0, percent: 0, speed: 0, speedFormatted: '0 B/s', startedAt: now, lastUpdate: now, sampleAt: now, sampleBytes: bytesTransferred || 0 };
       s.transfers.set(id, tr);
+      if (!this.announced.has(`${ctx.sid}|${id}`)) this.onTransferStart({ sessionId: ctx.sid, isHost: s.isHost, type, fileName });
     }
+    this.announced.set(`${ctx.sid}|${id}`, now);
     tr.bytesTransferred = bytesTransferred;
     tr.totalBytes = totalBytes || tr.totalBytes;
     tr.percent = tr.totalBytes ? Math.min(100, Math.floor((bytesTransferred / tr.totalBytes) * 100)) : 0;
@@ -181,6 +185,9 @@ class Monitor {
   sweep() {
     const now = Date.now();
     let changed = false;
+    for (const [key, at] of this.announced) {
+      if (now - at > 5 * 60000) this.announced.delete(key);
+    }
     for (const [sid, s] of this.sessions) {
       for (const [id, tr] of s.transfers) {
         if (now - tr.lastUpdate > 30000) {

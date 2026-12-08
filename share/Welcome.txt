@@ -1,5 +1,8 @@
-Добро пожаловать в iDispenser! ⚡
+Welcome to iDispenser! ⚡
 
-Любой файл, который вы перетащите сюда или в окно браузера, моментально доступен:
-- На Mac и смартфонах в домашней Wi-Fi сети на гигабитной скорости.
-- Друзьям в интернете через Cloudflare Tunnel с защитой по 6-значному PIN-коду.
+Any file you drag here or into the browser window is instantly available:
+- to Macs and smartphones on your home Wi-Fi network, at gigabit speed;
+- to friends on the internet through a tunnel (such as Cloudflare), protected by a 6-digit PIN.
+
+The interface is available in 5 languages: English, Ukrainian, Russian, German and Italian.
+Switch the language with the selector at the top of the page.

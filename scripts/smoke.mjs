@@ -60,7 +60,7 @@ try {
   step('web interface and status');
 
   const data = randomBytes(3 * 1024 * 1024 + 7);
-  const upload = await (await call('/api/uploads', { json: { root: 'share', name: 'тест file.bin', size: data.length, chunkSize: 1048576 } })).json();
+  const upload = await (await call('/api/uploads', { json: { root: 'share', name: 'tést file.bin', size: data.length, chunkSize: 1048576 } })).json();
   for (let i = 0; i < upload.totalChunks; i++) {
     const res = await call(`/api/uploads/${upload.id}/${i}`, {
       method: 'PUT',

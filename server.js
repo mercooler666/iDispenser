@@ -61,7 +61,10 @@ function renderPinQr() {
   if (!auth.lanPin()) return Promise.resolve();
   return QRCode.toDataURL(`${LOCAL_URL}/#pin=${auth.lanPin()}`, { margin: 1 }).then((q) => { pinQr = q; }).catch(() => {});
 }
-const monitor = new Monitor({ onChange: () => broadcastAdminStats() });
+const monitor = new Monitor({
+  onChange: () => broadcastAdminStats(),
+  onTransferStart: (info) => notifyTransferStart(info)
+});
 const uploads = new UploadManager({ storage, state, monitor, onComplete: (root) => notifyFilesChanged(root) });
 const transfers = new TransferService({ storage, monitor });
 
@@ -333,6 +336,14 @@ function broadcastAdminStats() {
     if (!ws.ctx.isAdmin || ws.readyState !== WebSocket.OPEN) continue;
     payload = payload || JSON.stringify({ type: 'admin_stats', data: monitor.snapshot() });
     ws.send(payload);
+  }
+}
+
+// Tells administrators that somebody else started a download or an upload.
+function notifyTransferStart({ sessionId, isHost, type, fileName }) {
+  if (isHost) return; // the owner's own transfers on the server PC are not news
+  for (const ws of wss.clients) {
+    if (ws.ctx.isAdmin && ws.ctx.sid !== sessionId) send(ws, 'transfer_started', { type, fileName });
   }
 }
 

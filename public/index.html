@@ -4,24 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>iDispenser - Fast File Sharing</title>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="theme.js"></script>
   <!-- Leaflet for interactive connection map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
-  <!-- Neon background ambient glow orbs -->
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-
   <div class="app-container">
     <!-- Header -->
-    <header class="glass-card header">
+    <header class="card header">
       <div class="brand">
-        <div class="logo-icon">⚡</div>
+        <img class="logo-icon" src="logo.svg" alt="">
         <div>
           <div class="brand-title-row">
             <h1>iDispenser</h1>
@@ -43,6 +39,12 @@
           <span id="pingValue">-- ms</span>
         </div>
 
+        <!-- Sound notifications about other users' transfers (administrators only) -->
+        <button type="button" class="btn btn-sm btn-secondary hidden" id="btnSound" aria-pressed="true">🔔</button>
+
+        <!-- Theme: automatic, light, dark -->
+        <button type="button" class="btn btn-sm btn-secondary" id="btnTheme">🌓</button>
+
         <!-- Language Switcher Dropdown -->
         <div class="lang-switcher">
           <select id="langSelect" class="lang-select" aria-label="Select Language">
@@ -63,7 +65,7 @@
     <!-- Network Connections Grid (Wi-Fi & Internet Tunnel) -->
     <div class="network-grid" id="networkGrid">
       <!-- Wi-Fi Card (Mac / iPhone / LAN) -->
-      <div class="glass-card net-card">
+      <div class="card net-card">
         <div class="net-card-header">
           <div class="net-title">
             <span class="badge badge-wifi" id="lblWifiBadge">Local Wi-Fi</span>
@@ -84,7 +86,7 @@
       </div>
 
       <!-- Tunnel Card (Internet Remote Access) -->
-      <div class="glass-card net-card" id="tunnelCard">
+      <div class="card net-card" id="tunnelCard">
         <div class="net-card-header">
           <div class="net-title">
             <span class="badge badge-tunnel" id="tunnelBadge">Internet Access</span>
@@ -98,6 +100,8 @@
           <select id="tunnelProviderSelect" class="provider-select">
             <option value="cloudflare">🌐 Cloudflare (recommended for large files)</option>
             <option value="serveo">⚡ Serveo (SSH)</option>
+            <option value="localhostrun">🛰️ localhost.run (SSH, limited speed)</option>
+            <option value="pinggy">📡 Pinggy (SSH, 60 min sessions)</option>
             <option value="localtunnel">🔗 Localtunnel (small files only)</option>
           </select>
         </div>
@@ -123,7 +127,7 @@
     </div>
 
     <!-- ADMIN PANEL: Map & Session Monitoring (Exclusively visible to Administrators) -->
-    <div class="glass-card admin-panel hidden" id="adminPanel">
+    <div class="card admin-panel hidden" id="adminPanel">
       <div class="admin-panel-header">
         <div class="admin-panel-title">
           <h2 id="lblAdminTitle">🛡️ Connection & User Monitoring</h2>
@@ -156,7 +160,7 @@
     </div>
 
     <!-- Drag & Drop Upload Zone -->
-    <div class="glass-card dropzone" id="dropzone">
+    <div class="card dropzone" id="dropzone">
       <input type="file" id="fileInput" multiple class="hidden">
       <div class="drop-content">
         <div class="drop-icon">📂</div>
@@ -179,7 +183,7 @@
     </div>
 
     <!-- Where the uploaded file was saved -->
-    <div class="glass-card saved-notice hidden" id="savedNotice">
+    <div class="card saved-notice hidden" id="savedNotice">
       <span id="savedText"></span>
       <span class="progress-right">
         <button type="button" class="btn btn-secondary btn-sm hidden" id="btnSavedReveal">📂</button>
@@ -188,7 +192,7 @@
     </div>
 
     <!-- Files Section -->
-    <div class="glass-card files-section">
+    <div class="card files-section">
       <div class="files-header">
         <div class="files-title">
           <h2 id="filesSectionTitle"><span id="filesSectionTitleText">Files in Distribution</span> (<span id="filesCount">0</span>)</h2>
@@ -265,7 +269,7 @@
 
   <!-- Modal: Create Folder -->
   <div class="modal hidden" id="folderModal">
-    <div class="glass-card modal-content modal-folder">
+    <div class="card modal-content modal-folder">
       <h3 id="lblCreateFolderTitle">📁 Create Shared Folder</h3>
       <p id="lblCreateFolderSub">Enter folder name to share with everyone:</p>
       <input type="text" id="folderNameInput" class="modal-input" placeholder="Folder name..." maxlength="60">
@@ -278,7 +282,7 @@
 
   <!-- Modal: Rename Item -->
   <div class="modal hidden" id="renameModal">
-    <div class="glass-card modal-content modal-folder">
+    <div class="card modal-content modal-folder">
       <h3 id="lblRenameTitle">✏️ Rename</h3>
       <p id="lblRenameSub">Enter new name:</p>
       <input type="text" id="renameInput" class="modal-input" placeholder="New name..." maxlength="80">
@@ -291,7 +295,7 @@
 
   <!-- Modal: PayPal Donation -->
   <div class="modal hidden" id="donateModal">
-    <div class="glass-card modal-content modal-donate">
+    <div class="card modal-content modal-donate">
       <div class="donate-header">
         <div class="donate-icon-badge">💛</div>
         <h3 id="lblDonateModalTitle">Support Developer via PayPal</h3>
@@ -317,7 +321,7 @@
 
   <!-- QR Code Modal -->
   <div class="modal hidden" id="qrModal">
-    <div class="glass-card modal-content">
+    <div class="card modal-content">
       <h3 id="qrModalTitle">Scan with phone</h3>
       <img id="qrModalImg" src="" alt="QR Code">
       <p id="qrModalSub">Opens download and upload interface</p>
@@ -327,7 +331,7 @@
 
   <!-- PIN Entry Modal (For external guest users) -->
   <div class="pin-overlay hidden" id="pinOverlay">
-    <div class="glass-card pin-card">
+    <div class="card pin-card">
       <div class="logo-icon">🔒</div>
       <h2 id="lblPinTitle">Access Protected</h2>
       <p id="lblPinDesc">Enter the 4-digit PIN code provided by the host:</p>

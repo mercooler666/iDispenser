@@ -16,7 +16,7 @@
 [![License](https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge)](LICENSE)
 [![Donate PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=mercooler666@gmail.com&no_recurring=0&currency_code=USD)
 
-[English](#-english) • [Українська](#-українська) • [Русский](#-русский)
+[Features](#-features) • [Languages](#-interface-languages) • [Quick Start](#-quick-start)
 
 </div>
 
@@ -29,7 +29,7 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 **Use it to:**
 * 📱 transfer files between PC and phone (Android, iPhone) over Wi-Fi, without a USB cable;
 * 🎬 send large videos, photo archives and project folders to people on the same network;
-* 🌍 give a friend temporary remote access through a Cloudflare, Serveo or Localtunnel tunnel, protected by a PIN;
+* 🌍 give a friend temporary remote access through a Cloudflare, Serveo, localhost.run, Pinggy or Localtunnel tunnel, protected by a PIN;
 * 📥 collect files from other people into a separate inbox folder.
 
 **Platforms:** Windows (standalone `.exe`), Linux (standalone build or from source), macOS (from source with Node.js 20.19+).
@@ -41,6 +41,13 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 <div align="center">
   <h3>🖥️ Main Web Dashboard</h3>
   <img src="docs/screenshots/main_interface.png" alt="iDispenser web file manager: shared folder with download, ZIP and upload" width="90%" />
+</div>
+
+<br />
+
+<div align="center">
+  <h3>🌙 Dark Theme</h3>
+  <img src="docs/screenshots/dark_theme.png" alt="iDispenser dark theme with connection map" width="90%" />
 </div>
 
 <br />
@@ -62,66 +69,39 @@ iDispenser turns your computer into a **private file server**. Put files into a 
 
 ---
 
-## 🌟 English
-
-### Key Features
+## 🌟 Features
 * ⬇️ **No installation:** download `iDispenser.exe` from [Releases](https://github.com/mercooler666/iDispenser/releases/latest) and run it — Node.js is built in. Running from source? `run.bat` downloads a portable Node.js by itself.
 * 📤📥 **Share & Inbox folders:** *Share* is what the server distributes — anything you copy into that folder on the PC appears in the UI instantly. *Inbox* is where guests' uploads land (each guest sees only their own); move them to Share in one click. Both folders can point anywhere, e.g. `D:\Movies`.
 * 🛰️ **Tunnel-proof transfers:** free tunnels cut long connections (Serveo drops every response after ~10 s). Downloads over the internet are fetched as short parallel range requests and resumed from the exact byte; uploads are resumable chunks that continue after a network drop, page reload or server restart.
 * ☑️ **Bulk actions:** select files and folders with checkboxes to download (ZIP, or straight into a folder in Chrome/Edge), delete, hide/show or publish them.
-* 🔁 **Self-healing tunnel:** Cloudflare / Serveo / Localtunnel with auto-reconnect, health checks and a stable PIN.
+* 🔁 **Self-healing tunnel:** Cloudflare / Serveo / localhost.run / Pinggy / Localtunnel with auto-reconnect, health checks and a stable PIN.
 * 🚀 **Gigabit Wi-Fi speed** on the local network, live speed/ETA and ping.
 * 🗺️ **Admin monitoring:** geo-IP map, devices, live transfers, promote guests to admins.
 * 🔒 **Local network protection:** network PIN (or QR code) for other devices, only the host PC is admin, trusted devices.
 * 📂 **Show in folder:** see where uploads were saved and open the folder on the host PC.
 * 🛡️ **Security:** a dedicated loopback port for the tunnel (roles cannot be spoofed via headers), 6-digit PIN with brute-force lockout and HttpOnly session token, CSRF and path-traversal protection, escaped file names.
-* 🌍 **5 languages:** English, Ukrainian, Russian, German, Italian.
+* 🌓 **Light and dark themes:** automatic (follows your device) or chosen by hand with the button at the top.
+* 🔔 **Sound notifications:** the administrator hears when another device starts a download or an upload; one button turns it on or off.
+* 🌍 **Switchable interface language:** 5 languages, see below.
 
 ---
 
-## 🌟 Українська
+## 🌍 Interface languages
 
-### Основні можливості
-* ⬇️ **Без встановлення:** завантажте `iDispenser.exe` з [Releases](https://github.com/mercooler666/iDispenser/releases/latest) і запустіть — Node.js вже всередині. Запуск з вихідного коду: `run.bat` сам завантажить портативний Node.js.
-* 📤📥 **Папки «Роздача» та «Прийом»:** усе, що ви копіюєте в папку роздачі на ПК, одразу з'являється в інтерфейсі (якщо адмін не приховав). Завантаження гостей потрапляють у «Прийом» (кожен бачить лише свої), звідти — в роздачу в 1 клік. Папки можна вказати будь-які, напр. `D:\Movies`.
-* 🛰️ **Передача, стійка до обривів тунелю:** скачування через інтернет іде короткими паралельними запитами з докачуванням з точного байта; завантаження продовжується після обриву, перезавантаження сторінки чи перезапуску сервера.
-* ☑️ **Масові дії:** вибір чекбоксами — завантажити (ZIP або одразу в папку в Chrome/Edge), видалити, приховати/показати, перенести в роздачу.
-* 🔁 **Тунель, що відновлюється сам:** Cloudflare / Serveo / Localtunnel з автоперепідключенням і незмінним PIN.
-* 🚀 **Гігабітна швидкість** у локальній мережі, швидкість/ETA та пінг наживо.
-* 🗺️ **Моніторинг для адміна:** карта підключень, пристрої, активні передачі.
-* 🔒 **Захист у локальній мережі:** PIN (або QR-код) для інших пристроїв, адмін лише комп’ютер із сервером, довірені пристрої.
-* 📂 **Показати в папці:** видно, куди збережено файл, і папку можна відкрити на комп’ютері-хості.
-* 🛡️ **Безпека:** окремий порт для тунелю, 6-значний PIN з блокуванням перебору, захист від CSRF та path traversal.
-* 🌍 **5 мов інтерфейсу.**
+You can switch the interface language at any time with the selector at the top of the page:
+**English, Ukrainian, Russian, German, Italian**. The choice is remembered in your browser.
 
 ---
 
-## 🌟 Русский
+## 🚀 Quick Start
 
-### Ключевые возможности
-* ⬇️ **Без установки:** скачайте `iDispenser.exe` из [Releases](https://github.com/mercooler666/iDispenser/releases/latest) и запустите — Node.js уже внутри. Запуск из исходников: `run.bat` сам скачает портативный Node.js.
-* 📤📥 **Папки «Раздача» и «Приём»:** всё, что вы копируете в папку раздачи на ПК, сразу появляется в интерфейсе (если админ не скрыл). Загрузки гостей попадают в «Приём» (каждый видит только свои), оттуда — в раздачу в 1 клик. Папки можно указать любые, напр. `D:\Movies`.
-* 🛰️ **Передача, устойчивая к обрывам туннеля:** скачивание через интернет идёт короткими параллельными запросами с докачкой с точного байта; загрузка продолжается после обрыва, перезагрузки страницы или перезапуска сервера.
-* ☑️ **Массовые действия:** выбор чекбоксами — скачать (ZIP или сразу в папку в Chrome/Edge), удалить, скрыть/показать, перенести в раздачу.
-* 🔁 **Самовосстанавливающийся туннель:** Cloudflare / Serveo / Localtunnel с автопереподключением и неизменным PIN.
-* 🚀 **Гигабитная скорость** в локальной сети, скорость/ETA и пинг в реальном времени.
-* 🗺️ **Мониторинг для админа:** карта подключений, устройства, активные передачи.
-* 🔒 **Защита в локальной сети:** PIN (или QR-код) для других устройств, админ только компьютер с сервером, доверенные устройства.
-* 📂 **Показать в папке:** видно, куда сохранён файл, и папку можно открыть на компьютере-хосте.
-* 🛡️ **Безопасность:** отдельный порт для туннеля, 6-значный PIN с блокировкой перебора, защита от CSRF и path traversal.
-* 🌍 **5 языков интерфейса.**
-
----
-
-## 🚀 Quick Start / Быстрый старт
-
-### Option 1 — Standalone app (recommended) / Готовая программа
+### Option 1 — Standalone app (recommended)
 1. Download `iDispenser-<version>-win-x64.zip` from **[Releases](https://github.com/mercooler666/iDispenser/releases/latest)**.
 2. Unpack and run **`iDispenser.exe`** — no Node.js, no installation, no admin rights.
    SmartScreen may say "unknown publisher": *More info → Run anyway*.
 3. The browser opens `http://localhost:5050`. Put files into the `share` folder next to the exe.
 
-### Option 2 — From source on Windows / Из исходников
+### Option 2 — From source on Windows
 ```bash
 git clone https://github.com/mercooler666/iDispenser.git
 ```
@@ -135,56 +115,50 @@ npm start
 ```
 
 > Python is **not** required. The only external tools are `cloudflared` (downloaded automatically when you pick Cloudflare)
-> and `ssh` for Serveo (built into Windows 10/11, macOS and Linux).
+> and `ssh` for Serveo, localhost.run and Pinggy (built into Windows 10/11, macOS and Linux).
 
-### 🍏 macOS — пошаговая инструкция
+### 🍏 macOS — step by step
 
-Готовой программы для Mac в релизах нет, запуск идёт из исходников.
+There is no ready-made Mac app in the releases; run it from source.
 
-1. Установите Node.js 20.19 или новее. Через [Homebrew](https://brew.sh): `brew install node`.
-   Без Homebrew: установщик `.pkg` с [nodejs.org](https://nodejs.org). Проверка: `node -v`.
-2. Откройте «Терминал» и скачайте проект:
+1. Install Node.js 20.19 or newer: `brew install node` ([Homebrew](https://brew.sh)) or the `.pkg` installer from
+   [nodejs.org](https://nodejs.org). Check with `node -v`.
+2. Open Terminal and get the project:
    ```bash
    git clone https://github.com/mercooler666/iDispenser.git
    cd iDispenser
    npm install
    ```
-   Если macOS предложит установить инструменты командной строки (для `git`), согласитесь и повторите команду.
-3. Запустите сервер:
-   ```bash
-   npm start
-   ```
-   Откройте в браузере <http://localhost:5050>. Файлы для раздачи кладите в папку `share`, загрузки гостей появятся в `download`.
-4. Телефон или другой компьютер в той же Wi-Fi сети: отсканируйте QR-код на странице (вход произойдёт сразу)
-   или откройте адрес из строки `Local Wi-Fi` и введите PIN сети (он там же, в Терминале и на странице).
-   Если macOS спросит, разрешить ли `node` входящие подключения, нажмите «Разрешить».
-5. Доступ через интернет:
-   * Cloudflare (по умолчанию): один раз выполните `brew install cloudflared`, затем включите туннель на странице.
-     Автоматически на Mac `cloudflared` не скачивается.
-   * Serveo: ничего устанавливать не нужно, используется встроенный `ssh`.
-6. Остановить сервер: `Ctrl+C`. Следующий запуск: `cd iDispenser && npm start`.
+   If macOS offers to install the command line tools (for `git`), accept and repeat the command.
+3. Start the server with `npm start` and open <http://localhost:5050>. Put files to share into `share`;
+   guest uploads appear in `download`.
+4. On a phone or another computer in the same Wi-Fi, scan the QR code on the page, or open the `Local Wi-Fi` address
+   and enter the network PIN (shown in Terminal and on the page). If macOS asks whether `node` may accept incoming
+   connections, click "Allow".
+5. Internet access: pick a tunnel service and turn it on.
+   * Cloudflare (default): `cloudflared` (~20 MB) is downloaded into `bin` on first use; an installed copy is used if present.
+   * Serveo, localhost.run, Pinggy: nothing to install, they use the built-in `ssh`.
+     localhost.run limits speed; free Pinggy sessions last 60 minutes, then the link changes.
+6. Stop with `Ctrl+C`. Next time: `cd iDispenser && npm start`.
 
-**Другие папки:** `cp config.example.json config.json`, затем укажите, например, `"shareDir": "/Users/ИМЯ/Movies"`.
+**Other folders:** `cp config.example.json config.json`, then set e.g. `"shareDir": "/Users/NAME/Movies"`.
 
-**Если не работает:**
-* `Port 5050 is already in use`: сервер уже запущен. Найти процесс: `lsof -i :5050`.
-  Другой порт: `IDISPENSER_PORT=5060 npm start`.
-* `Unknown host name`: откройте сервер по IP-адресу или добавьте имя в `allowedHosts` в `config.json`.
+**Troubleshooting:**
+* `Port 5050 is already in use`: the server is already running (`lsof -i :5050`).
+  Another port: `IDISPENSER_PORT=5060 npm start`.
+* `Unknown host name`: open the server by IP address, or add the name to `allowedHosts` in `config.json`.
 
-**Защита в локальной сети** (`lanAccess` в `config.json`):
-* `"pin"` (по умолчанию): другие устройства вводят PIN и получают права пользователя;
-* `"guest"`: права пользователя без PIN;
-* `"admin"`: все устройства в сети администраторы.
+**Local network protection** (`lanAccess` in `config.json`):
+* `"pin"` (default): other devices enter the PIN and get regular user rights;
+* `"guest"`: regular user rights without a PIN;
+* `"admin"`: every device on the network is an administrator.
 
-Компьютер с сервером всегда администратор. Своему телефону права админа можно выдать кнопкой в панели мониторинга.
-Кнопка «Новый PIN» отключает все остальные устройства и забывает доверенные.
+The server computer is always an administrator. You can make your phone one in the monitoring panel.
+The "New PIN" button logs out all other devices and forgets trusted ones.
 
-> ⚠️ В локальной сети трафик идёт по HTTP без шифрования, поэтому в чужих и публичных сетях сервер лучше не запускать.
+> ⚠️ Local network traffic is unencrypted HTTP, so avoid running the server on public or untrusted networks.
 
-**macOS in short:** `brew install node`, then `git clone`, `npm install`, `npm start` and open <http://localhost:5050>.
-For the Cloudflare tunnel run `brew install cloudflared` once.
-
-### Build the exe yourself / Собрать exe
+### Build the exe yourself
 ```bash
 npm install
 npm run build:exe   # -> dist/iDispenser-<version>-win-x64.zip
@@ -199,11 +173,13 @@ Pushing a tag `v*` builds Windows and Linux executables on GitHub Actions and pu
 iDispenser/
 ├── public/
 │   ├── index.html         # Main single-page interface
-│   ├── style.css          # Glassmorphism dark UI & Leaflet custom map theme
+│   ├── style.css          # Light and dark themes, map styling
 │   ├── app.js             # Client: file manager, bulk actions, resumable uploader, WebSocket
 │   ├── ranged.js          # Resumable ranged downloads (shared by page and service worker)
 │   ├── sw.js              # Service worker: tunnel-proof downloads
 │   ├── i18n.js            # Translations (+ i18n-extra.js)
+│   ├── theme.js           # Automatic / light / dark theme
+│   ├── logo.svg
 │   └── favicon.ico
 ├── src/
 │   ├── config.js          # config.json / env configuration
@@ -234,7 +210,7 @@ Folders can point anywhere on disk — copy `config.example.json` to `config.jso
 Start iDispenser on the PC, connect the phone to the same network and open the `Local Wi-Fi` address or scan the QR code. Download files from the list or upload from the phone.
 
 ### Do I need to upload my files to a cloud?
-No. Files stay on your computer. If you enable internet access, traffic passes through the tunnel provider you choose (Cloudflare, Serveo or Localtunnel).
+No. Files stay on your computer. If you enable internet access, traffic passes through the tunnel provider you choose (Cloudflare, Serveo, localhost.run, Pinggy or Localtunnel).
 
 ### Does the other person need to install anything?
 No, a modern web browser is enough.
@@ -245,15 +221,9 @@ Yes, iDispenser is open source under the MIT License.
 ### Is it safe on public Wi-Fi?
 By default other devices on the network have to enter the network PIN and get regular user rights. The local network uses plain HTTP, so someone able to intercept traffic could read it: prefer networks you trust.
 
-### Как передать файлы с компьютера на телефон по Wi-Fi?
-Запустите iDispenser на компьютере, подключите телефон к той же сети и откройте адрес `Local Wi-Fi` или отсканируйте QR-код. Кабель и приложение на телефоне не нужны.
-
-### Як передати файли з комп'ютера на телефон через Wi-Fi?
-Запустіть iDispenser на комп'ютері, підключіть телефон до тієї ж мережі та відкрийте адресу `Local Wi-Fi` або відскануйте QR-код.
-
 ---
 
-## 💛 Support the Developer / Поддержка
+## 💛 Support the Developer
 
 If you like **iDispenser** and find it useful, you can support future development and new features via PayPal:
 
